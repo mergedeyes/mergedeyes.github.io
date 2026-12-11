@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klar/src/report_misuse.rs — Klar — Jan</title>
+  <link rel="stylesheet" href="../../styles.css?v=5cc89f13" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="layout">
+    <header class="rail h-card" id="rail">
+<div class="rail__top">
+<a class="brand" href="../../index.html#top">
+<span class="brand__name p-name">Jan</span>
+<span class="brand__meta p-note">systems &amp; infrastructure<br/>Code, Code &amp; Code</span>
+</a>
+<!-- h-card: canonical URL of this identity (microformats, not shown) -->
+<a aria-hidden="true" class="u-url u-uid" hidden="" href="https://mergedcloud.de/" tabindex="-1"></a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Toggle menu" class="menu-toggle" id="menuToggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+<nav aria-label="Sections" class="nav" id="nav">
+<a data-path="~/projects" href="../../index.html#projects">Projects</a>
+<a data-path="~/work" href="../../index.html#work">Work</a>
+<a data-path="~/education" href="../../index.html#education">Education</a>
+<a data-path="~/skills" href="../../index.html#skills">Skills</a>
+<a data-path="~/about" href="../../index.html#about">About Me</a>
+<a data-path="~/log" href="https://blog.mergedcloud.de/">Blog</a>
+<a data-path="~/contact" href="../../index.html#contact">Contact</a>
+</nav>
+<div class="rail__status">
+<span aria-hidden="true" class="dot"></span>
+<span>open to work</span>
+</div>
+</header>
+    <nav class="file-tree" data-tree-key="klar-stack"><p class="file-tree__title">Files</p><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">Klar/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">migrations/</span><ul class="tree"><li class="tree-file"><a href="Klar--migrations--20260425000000_create_users.sql.html">20260425000000_create_users.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425010000_add_password_hash.sql.html">20260425010000_add_password_hash.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425020000_create_posts.sql.html">20260425020000_create_posts.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425020100_create_follows.sql.html">20260425020100_create_follows.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425030000_create_likes.sql.html">20260425030000_create_likes.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425030100_create_comments.sql.html">20260425030100_create_comments.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425040000_add_edited_at.sql.html">20260425040000_add_edited_at.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425050000_create_media_assets.sql.html">20260425050000_create_media_assets.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425060000_add_profile_fields.sql.html">20260425060000_add_profile_fields.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425070000_add_email_verification.sql.html">20260425070000_add_email_verification.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260425080000_create_refresh_tokens.sql.html">20260425080000_create_refresh_tokens.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260502000000_create_blocks.sql.html">20260502000000_create_blocks.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260503000000_create_comment_likes.sql.html">20260503000000_create_comment_likes.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260529000000_create_notifications.sql.html">20260529000000_create_notifications.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260604000000_add_username_changed_at.sql.html">20260604000000_add_username_changed_at.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260615000000_add_chat_tables.sql.html">20260615000000_add_chat_tables.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260615001000_upgrade_chats.sql.html">20260615001000_upgrade_chats.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260616140136_add_missing_index_to_posts.sql.html">20260616140136_add_missing_index_to_posts.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260717000100_add_keyset_pagination_index.sql.html">20260717000100_add_keyset_pagination_index.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000000_uuidv7_function.sql.html">20260720000000_uuidv7_function.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000100_users.sql.html">20260720000100_users.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000200_posts.sql.html">20260720000200_posts.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000300_follows_blocks.sql.html">20260720000300_follows_blocks.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000400_media_assets.sql.html">20260720000400_media_assets.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000500_comments.sql.html">20260720000500_comments.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000600_likes_partitioned.sql.html">20260720000600_likes_partitioned.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000700_auth_tokens.sql.html">20260720000700_auth_tokens.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000800_notifications_partitioned.sql.html">20260720000800_notifications_partitioned.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720000900_feed_items.sql.html">20260720000900_feed_items.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720001000_post_events_partitioned.sql.html">20260720001000_post_events_partitioned.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260720001100_chats.sql.html">20260720001100_chats.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260723000000_private_accounts.sql.html">20260723000000_private_accounts.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260723000100_follow_request_notification_types.sql.html">20260723000100_follow_request_notification_types.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260723010000_reports_and_moderation.sql.html">20260723010000_reports_and_moderation.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260723020000_add_report_review_note.sql.html">20260723020000_add_report_review_note.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260825000000_add_terms_accepted_at.sql.html">20260825000000_add_terms_accepted_at.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260929000000_email_case_insensitive.sql.html">20260929000000_email_case_insensitive.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260929000100_chat_deleted_user.sql.html">20260929000100_chat_deleted_user.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260929000200_reports_keep_on_reporter_delete.sql.html">20260929000200_reports_keep_on_reporter_delete.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930000000_delete_messages_with_sender.sql.html">20260930000000_delete_messages_with_sender.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930010000_evidence.sql.html">20260930010000_evidence.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930020000_moderation_decisions.sql.html">20260930020000_moderation_decisions.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930030000_feedback.sql.html">20260930030000_feedback.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930040000_rights_claims.sql.html">20260930040000_rights_claims.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930050000_feedback_screenshots.sql.html">20260930050000_feedback_screenshots.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930060000_keep_account.sql.html">20260930060000_keep_account.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930070000_account_standing.sql.html">20260930070000_account_standing.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930080000_more_report_reasons.sql.html">20260930080000_more_report_reasons.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930090000_account_locks.sql.html">20260930090000_account_locks.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930100000_account_review.sql.html">20260930100000_account_review.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930110000_legal_updates.sql.html">20260930110000_legal_updates.sql</a></li><li class="tree-file"><a href="Klar--migrations--20260930120000_evidence_event_time.sql.html">20260930120000_evidence_event_time.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261001000000_official_account_renames.sql.html">20261001000000_official_account_renames.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261001100000_moderation_enum_values.sql.html">20261001100000_moderation_enum_values.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261001100100_moderation_workflow.sql.html">20261001100100_moderation_workflow.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261001100200_drop_post_events.sql.html">20261001100200_drop_post_events.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261001100300_repair_counters.sql.html">20261001100300_repair_counters.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261002100000_post_events.sql.html">20261002100000_post_events.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261002110000_decision_source.sql.html">20261002110000_decision_source.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261002120000_audit_exports.sql.html">20261002120000_audit_exports.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261009100000_activity_indices.sql.html">20261009100000_activity_indices.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261017100000_guide_seen.sql.html">20261017100000_guide_seen.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261017120000_user_locale.sql.html">20261017120000_user_locale.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261018100000_whats_new_seen.sql.html">20261018100000_whats_new_seen.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261204120000_report_misuse_enum.sql.html">20261204120000_report_misuse_enum.sql</a></li><li class="tree-file"><a href="Klar--migrations--20261204120100_report_misuse.sql.html">20261204120100_report_misuse.sql</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">src/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">handlers/</span><ul class="tree"><li class="tree-file"><a href="Klar--src--handlers--account_lock.rs.html">account_lock.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--account_review.rs.html">account_review.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--activity.rs.html">activity.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--audit_export.rs.html">audit_export.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--auth.rs.html">auth.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--blocks.rs.html">blocks.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--chats.rs.html">chats.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--comment_likes.rs.html">comment_likes.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--comments.rs.html">comments.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--events.rs.html">events.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--evidence.rs.html">evidence.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--feed.rs.html">feed.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--feedback.rs.html">feedback.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--follows.rs.html">follows.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--health.rs.html">health.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--legal_updates.rs.html">legal_updates.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--likes.rs.html">likes.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--mod.rs.html">mod.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--moderation.rs.html">moderation.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--notices.rs.html">notices.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--notifications.rs.html">notifications.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--official_accounts.rs.html">official_accounts.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--posts.rs.html">posts.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--profile_moderation.rs.html">profile_moderation.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--report_misuse.rs.html">report_misuse.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--reports.rs.html">reports.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--rights.rs.html">rights.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--standing.rs.html">standing.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--test_phase.rs.html">test_phase.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--uploads.rs.html">uploads.rs</a></li><li class="tree-file"><a href="Klar--src--handlers--users.rs.html">users.rs</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">integration_tests/</span><ul class="tree"><li class="tree-file"><a href="Klar--src--integration_tests--account_lock.rs.html">account_lock.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--account_review.rs.html">account_review.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--accounts.rs.html">accounts.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--activity.rs.html">activity.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--audit_export.rs.html">audit_export.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--chats.rs.html">chats.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--db_errors.rs.html">db_errors.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--evidence.rs.html">evidence.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--feedback.rs.html">feedback.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--guide.rs.html">guide.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--legal_updates.rs.html">legal_updates.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--locale.rs.html">locale.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--mod.rs.html">mod.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--moderation.rs.html">moderation.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--notices.rs.html">notices.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--official_accounts.rs.html">official_accounts.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--post_events.rs.html">post_events.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--previews.rs.html">previews.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--privacy.rs.html">privacy.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--profile_moderation.rs.html">profile_moderation.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--report_misuse.rs.html">report_misuse.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--reports.rs.html">reports.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--retention.rs.html">retention.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--rights.rs.html">rights.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--sessions.rs.html">sessions.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--social.rs.html">social.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--standing.rs.html">standing.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--support.rs.html">support.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--test_phase.rs.html">test_phase.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--uptime.rs.html">uptime.rs</a></li><li class="tree-file"><a href="Klar--src--integration_tests--whats_new.rs.html">whats_new.rs</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">models/</span><ul class="tree"><li class="tree-file"><a href="Klar--src--models--chat.rs.html">chat.rs</a></li><li class="tree-file"><a href="Klar--src--models--comment.rs.html">comment.rs</a></li><li class="tree-file"><a href="Klar--src--models--like.rs.html">like.rs</a></li><li class="tree-file"><a href="Klar--src--models--media.rs.html">media.rs</a></li><li class="tree-file"><a href="Klar--src--models--mod.rs.html">mod.rs</a></li><li class="tree-file"><a href="Klar--src--models--post.rs.html">post.rs</a></li><li class="tree-file"><a href="Klar--src--models--report.rs.html">report.rs</a></li><li class="tree-file"><a href="Klar--src--models--user.rs.html">user.rs</a></li></ul></li><li class="tree-file"><a href="Klar--src--alerts.rs.html">alerts.rs</a></li><li class="tree-file"><a href="Klar--src--auth.rs.html">auth.rs</a></li><li class="tree-file"><a href="Klar--src--config.rs.html">config.rs</a></li><li class="tree-file"><a href="Klar--src--db.rs.html">db.rs</a></li><li class="tree-file"><a href="Klar--src--email.rs.html">email.rs</a></li><li class="tree-file"><a href="Klar--src--errors.rs.html">errors.rs</a></li><li class="tree-file"><a href="Klar--src--evidence.rs.html">evidence.rs</a></li><li class="tree-file"><a href="Klar--src--evidence_crypto.rs.html">evidence_crypto.rs</a></li><li class="tree-file"><a href="Klar--src--i18n.rs.html">i18n.rs</a></li><li class="tree-file"><a href="Klar--src--main.rs.html">main.rs</a></li><li class="tree-file"><a href="Klar--src--media.rs.html">media.rs</a></li><li class="tree-file"><a href="Klar--src--moderation.rs.html">moderation.rs</a></li><li class="tree-file"><a href="Klar--src--rate_limit.rs.html">rate_limit.rs</a></li><li class="tree-file"><a href="Klar--src--redis_retry.rs.html">redis_retry.rs</a></li><li class="tree-file tree-file--active"><a href="Klar--src--report_misuse.rs.html">report_misuse.rs</a></li><li class="tree-file"><a href="Klar--src--retention.rs.html">retention.rs</a></li><li class="tree-file"><a href="Klar--src--routes.rs.html">routes.rs</a></li><li class="tree-file"><a href="Klar--src--standing.rs.html">standing.rs</a></li><li class="tree-file"><a href="Klar--src--storage.rs.html">storage.rs</a></li><li class="tree-file"><a href="Klar--src--uptime.rs.html">uptime.rs</a></li><li class="tree-file"><a href="Klar--src--utils.rs.html">utils.rs</a></li><li class="tree-file"><a href="Klar--src--validation.rs.html">validation.rs</a></li></ul></li></ul></li><li class="tree-dir"><span class="tree-dir__name">klar-web/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">src/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">app/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">admin/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">audit/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--audit--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">cases/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">new/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--cases--new--page.tsx.html">page.tsx</a></li></ul></li></ul></li><li class="tree-dir"><span class="tree-dir__name">decisions/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--decisions--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">evidence/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[id]/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--evidence--[id]--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-file"><a href="klar-web--src--app--admin--evidence--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">feedback/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--feedback--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">legal-updates/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--legal-updates--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">moderation/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--moderation--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">official/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--official--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">report-misuse/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--report-misuse--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">reports/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--reports--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">review/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[username]/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--review--[username]--page.tsx.html">page.tsx</a></li></ul></li></ul></li><li class="tree-dir"><span class="tree-dir__name">rights/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--rights--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">security/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--security--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">standing/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[username]/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--admin--standing--[username]--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-file"><a href="klar-web--src--app--admin--standing--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-file"><a href="klar-web--src--app--admin--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">api/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">health/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--api--health--route.ts.html">route.ts</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">site-access/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--api--site-access--route.ts.html">route.ts</a></li></ul></li></ul></li><li class="tree-dir"><span class="tree-dir__name">app-icons/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[id]/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">manifest.webmanifest/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--app-icons--[id]--manifest.webmanifest--route.ts.html">route.ts</a></li></ul></li></ul></li></ul></li><li class="tree-dir"><span class="tree-dir__name">chats/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--chats--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">datenschutz/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--datenschutz--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">feed/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">discovery/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--feed--discovery--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-file"><a href="klar-web--src--app--feed--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">feedback/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--feedback--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">follow-requests/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--follow-requests--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">forgot-password/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--forgot-password--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">impressum/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--impressum--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">login/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--login--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">moderation/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">decisions/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[id]/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--moderation--decisions--[id]--page.tsx.html">page.tsx</a></li></ul></li></ul></li><li class="tree-file"><a href="klar-web--src--app--moderation--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">notices/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">status/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[id]/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--notices--status--[id]--page.tsx.html">page.tsx</a></li></ul></li></ul></li><li class="tree-file"><a href="klar-web--src--app--notices--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">nutzungsbedingungen/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--nutzungsbedingungen--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">posts/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[id]/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--posts--[id]--PostPageClient.tsx.html">PostPageClient.tsx</a></li><li class="tree-file"><a href="klar-web--src--app--posts--[id]--page.tsx.html">page.tsx</a></li></ul></li></ul></li><li class="tree-dir"><span class="tree-dir__name">register/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--register--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">resend-verification/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--resend-verification--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">reset-password/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--reset-password--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">rights/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">status/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[id]/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--rights--status--[id]--page.tsx.html">page.tsx</a></li></ul></li></ul></li><li class="tree-file"><a href="klar-web--src--app--rights--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">search/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--search--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">settings/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">account/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--settings--account--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">activity/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--settings--activity--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">appearance/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--settings--appearance--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">blocked/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--settings--blocked--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">discovery/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--settings--discovery--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">password/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--settings--password--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">profile/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--settings--profile--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-file"><a href="klar-web--src--app--settings--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">transparenz/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--transparenz--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">users/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">[username]/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--users--[username]--page.tsx.html">page.tsx</a></li></ul></li></ul></li><li class="tree-dir"><span class="tree-dir__name">verify-email/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--verify-email--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">welcome/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--welcome--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">whats-new/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app--whats-new--page.tsx.html">page.tsx</a></li></ul></li><li class="tree-file"><a href="klar-web--src--app--globals.css.html">globals.css</a></li><li class="tree-file"><a href="klar-web--src--app--layout.tsx.html">layout.tsx</a></li><li class="tree-file"><a href="klar-web--src--app--page.tsx.html">page.tsx</a></li><li class="tree-file"><a href="klar-web--src--app--robots.ts.html">robots.ts</a></li><li class="tree-file"><a href="klar-web--src--app--sitemap.ts.html">sitemap.ts</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">app-icons/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--app-icons--catalog.json.html">catalog.json</a></li><li class="tree-file"><a href="klar-web--src--app-icons--cookie.ts.html">cookie.ts</a></li><li class="tree-file"><a href="klar-web--src--app-icons--index.ts.html">index.ts</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">components/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">feedback/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--components--feedback--FeedbackScreenshots.tsx.html">FeedbackScreenshots.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">moderation/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--components--moderation--ClosedReports.tsx.html">ClosedReports.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--moderation--StandingCard.tsx.html">StandingCard.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--moderation--StandingScore.tsx.html">StandingScore.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">settings/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--components--settings--AppearanceSettings.tsx.html">AppearanceSettings.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--settings--KeepAccountRow.tsx.html">KeepAccountRow.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--settings--PersonalizationCard.tsx.html">PersonalizationCard.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">ui/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--components--ui--button.tsx.html">button.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--ui--card.tsx.html">card.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--ui--form.tsx.html">form.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--ui--input.tsx.html">input.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--ui--label.tsx.html">label.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--ui--switch.tsx.html">switch.tsx</a></li></ul></li><li class="tree-file"><a href="klar-web--src--components--ChatWindow.tsx.html">ChatWindow.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--CreatePostModal.tsx.html">CreatePostModal.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--EdgeToEdge.tsx.html">EdgeToEdge.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--EditedBadge.tsx.html">EditedBadge.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--EvidenceStatus.tsx.html">EvidenceStatus.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--Footer.tsx.html">Footer.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--LegalUpdateNotice.tsx.html">LegalUpdateNotice.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--LocaleSync.tsx.html">LocaleSync.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--NewChatModal.tsx.html">NewChatModal.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--NewPostsPill.tsx.html">NewPostsPill.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--PostCard.tsx.html">PostCard.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--PostModal.tsx.html">PostModal.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--PostView.tsx.html">PostView.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--PullToRefresh.tsx.html">PullToRefresh.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--ReportModal.tsx.html">ReportModal.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--ShareButton.tsx.html">ShareButton.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--SmartBackButton.tsx.html">SmartBackButton.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--TopNav.tsx.html">TopNav.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--UserListModal.tsx.html">UserListModal.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--VerifyEmailBanner.tsx.html">VerifyEmailBanner.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--WelcomeGuide.tsx.html">WelcomeGuide.tsx</a></li><li class="tree-file"><a href="klar-web--src--components--WhatsNew.tsx.html">WhatsNew.tsx</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">hooks/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--hooks--use-new-posts.ts.html">use-new-posts.ts</a></li><li class="tree-file"><a href="klar-web--src--hooks--use-notifications.ts.html">use-notifications.ts</a></li><li class="tree-file"><a href="klar-web--src--hooks--use-smart-back.ts.html">use-smart-back.ts</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">i18n/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--i18n--config.ts.html">config.ts</a></li><li class="tree-file"><a href="klar-web--src--i18n--cookie.ts.html">cookie.ts</a></li><li class="tree-file"><a href="klar-web--src--i18n--messages.ts.html">messages.ts</a></li><li class="tree-file"><a href="klar-web--src--i18n--request.ts.html">request.ts</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">lib/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">server/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--lib--server--uptime.ts.html">uptime.ts</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">utils/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--lib--utils--media.ts.html">media.ts</a></li><li class="tree-file"><a href="klar-web--src--lib--utils--time.ts.html">time.ts</a></li></ul></li><li class="tree-file"><a href="klar-web--src--lib--api.ts.html">api.ts</a></li><li class="tree-file"><a href="klar-web--src--lib--auth-context.tsx.html">auth-context.tsx</a></li><li class="tree-file"><a href="klar-web--src--lib--moderation.ts.html">moderation.ts</a></li><li class="tree-file"><a href="klar-web--src--lib--utils.ts.html">utils.ts</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">whats-new/</span><ul class="tree"><li class="tree-file"><a href="klar-web--src--whats-new--releases.ts.html">releases.ts</a></li></ul></li><li class="tree-file"><a href="klar-web--src--env.ts.html">env.ts</a></li><li class="tree-file"><a href="klar-web--src--global.d.ts.html">global.d.ts</a></li><li class="tree-file"><a href="klar-web--src--instrumentation.ts.html">instrumentation.ts</a></li><li class="tree-file"><a href="klar-web--src--proxy.ts.html">proxy.ts</a></li></ul></li></ul></li></ul></nav><script>
+(function () {
+  var tree = document.currentScript.previousElementSibling;
+  var key = "file-tree-scroll:" + tree.dataset.treeKey;
+  var saved = null;
+  try {
+    saved = sessionStorage.getItem(key);
+    sessionStorage.removeItem(key);
+  } catch (e) {}
+
+  if (saved !== null) {
+    tree.scrollTop = +saved;
+  } else {
+    var active = tree.querySelector(".tree-file--active");
+    if (active) {
+      var a = active.getBoundingClientRect();
+      var t = tree.getBoundingClientRect();
+      if (a.bottom > t.bottom) {
+        tree.scrollTop += a.top - t.top - (tree.clientHeight - a.height) / 2;
+      }
+    }
+  }
+
+  tree.addEventListener("click", function (e) {
+    if (!e.target.closest("a")) return;
+    try { sessionStorage.setItem(key, String(tree.scrollTop)); } catch (err) {}
+  });
+})();
+</script>
+    <main class="main" id="main">
+      <section class="section source-page">
+        <p class="section__path">
+          <a href="../../index.html#projects" class="link">~/projects</a> /
+          <a href="../klar-stack.html" class="link">Klar-Stack</a> / source
+        </p>
+        <div class="source-page__head">
+          <h1 class="section__title">Klar/src/report_misuse.rs</h1>
+          <a href="../klar-stack.html" class="link">← Back to Klar</a>
+        </div>
+        <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span>
+<span class="normal">428</span>
+<span class="normal">429</span>
+<span class="normal">430</span>
+<span class="normal">431</span>
+<span class="normal">432</span>
+<span class="normal">433</span>
+<span class="normal">434</span>
+<span class="normal">435</span>
+<span class="normal">436</span>
+<span class="normal">437</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">//! Misuse of the reporting channels (DSA Art. 23(2)-(4)).</span>
+<span class="sd">//!</span>
+<span class="sd">//! An admin who dismisses a report (or declines a rights claim) can mark it</span>
+<span class="sd">//! as manifestly unfounded: no violation, and none it could recognisably</span>
+<span class="sd">//! have shown. Only those count here; a report filed in good faith that</span>
+<span class="sd">//! simply found nothing never does.</span>
+<span class="sd">//!</span>
+<span class="sd">//! The counts lead to a suggestion, never to an automatic measure: Art.</span>
+<span class="sd">//! 23(3) asks for a case-by-case assessment (how many, what share, how</span>
+<span class="sd">//! grave, with what intent), so an admin sees the numbers and decides. Two</span>
+<span class="sd">//! manifestly unfounded reports in 30 days suggest a warning; a third,</span>
+<span class="sd">//! after a warning, suggests suspending the person's reports for 30 days.</span>
+<span class="sd">//! A suspension needs a prior warning (Art. 23(2)).</span>
+<span class="sd">//!</span>
+<span class="sd">//! While suspended, reports are refused, except those about child sexual</span>
+<span class="sd">//! abuse material and terrorism: they still reach the queue, without any</span>
+<span class="sd">//! automatic restriction, because missing a real one weighs more than the</span>
+<span class="sd">//! extra review. Everything else on Klar stays usable.</span>
+<span class="sd">//!</span>
+<span class="sd">//! Accounts get the measure as a moderation decision (statement of reasons</span>
+<span class="sd">//! in the app and by email, objection on the statement page). People who</span>
+<span class="sd">//! only use the public forms are identified by their email address and get</span>
+<span class="sd">//! the statement by email; their objection comes back by email</span>
+<span class="sd">//! (notifier_measures).</span>
+<span class="sd">//!</span>
+<span class="sd">//! ⚖️ Thresholds, the 30-day suspension, the exemption for CSAM and</span>
+<span class="sd">//! terrorism, and the email-based objection pending legal review.</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">chrono</span><span class="p">::{</span><span class="n">DateTime</span><span class="p">,</span><span class="w"> </span><span class="n">Duration</span><span class="p">,</span><span class="w"> </span><span class="n">Utc</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">serde</span><span class="p">::</span><span class="n">Serialize</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">sqlx</span><span class="p">::</span><span class="n">PgConnection</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">uuid</span><span class="p">::</span><span class="n">Uuid</span><span class="p">;</span>
+
+<span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">errors</span><span class="p">::</span><span class="n">AppError</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">moderation</span><span class="p">::</span><span class="n">PendingNotices</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">utils</span><span class="p">::</span><span class="n">DbResultExt</span><span class="p">;</span>
+
+<span class="sd">/// The window the counts look back over.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">WINDOW_DAYS</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="sd">/// Manifestly unfounded reports in the window that suggest a warning.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">WARN_AT</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="sd">/// ... and, after a warning, a suspension.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SUSPEND_AT</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SUSPENSION_DAYS</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="sd">/// A warning older than this no longer counts as the prior warning a</span>
+<span class="sd">/// suspension needs; the person starts over with a warning.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">WARNING_VALID_DAYS</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">180</span><span class="p">;</span>
+
+<span class="sd">/// The ground every statement cites.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">GROUND</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Nutzungsbedingungen Abschnitt 5 (Missbrauch der Meldewege); Art. 23 Digital Services Act"</span><span class="p">;</span>
+
+<span class="sd">/// Who filed the reports: an account (in-app reports, and public notices</span>
+<span class="sd">/// sent while signed in) or an email address (public notices and rights</span>
+<span class="sd">/// claims).</span>
+<span class="cp">#[derive(Clone, Copy, Debug)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="nc">Reporter</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Account</span><span class="p">(</span><span class="n">Uuid</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Email</span><span class="p">(</span><span class="o">&amp;'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="cp">#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]</span>
+<span class="cp">#[serde(rename_all = </span><span class="s">"snake_case"</span><span class="cp">)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="nc">Measure</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Warning</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Suspension</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Measure</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="bp">Self</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"warning"</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="bp">Self</span><span class="p">::</span><span class="n">Warning</span><span class="p">),</span>
+<span class="w">            </span><span class="s">"suspension"</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="bp">Self</span><span class="p">::</span><span class="n">Suspension</span><span class="p">),</span>
+<span class="w">            </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="sd">/// What the admin weighs (Art. 23(3)): the counts in the window, the</span>
+<span class="sd">/// current warning and suspension, and the suggestion that follows.</span>
+<span class="cp">#[derive(Clone, Debug, Serialize)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Record</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">unfounded</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span>
+<span class="w">    </span><span class="sd">/// Manifestly unfounded reports decided after the current warning.</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">unfounded_since_warning</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">warned_at</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">suspended_until</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">suggestion</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Measure</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Record</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="sd">/// Whether this record is worth the admin's attention in the list.</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">notable</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">unfounded</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">WARN_AT</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">suspended_until</span><span class="p">.</span><span class="n">is_some</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">suggest</span><span class="p">(</span><span class="n">unfounded</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span><span class="w"> </span><span class="n">since_warning</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span><span class="w"> </span><span class="n">warned</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">suspended</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Measure</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">suspended</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">None</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">warned</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">unfounded</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">SUSPEND_AT</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">since_warning</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">warned</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">unfounded</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">WARN_AT</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="n">Measure</span><span class="p">::</span><span class="n">Warning</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">None</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="sd">/// The reporter's record right now.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">record</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span><span class="w"> </span><span class="n">reporter</span><span class="p">:</span><span class="w"> </span><span class="nc">Reporter</span><span class="o">&lt;'</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Record</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">warned_at</span><span class="p">,</span><span class="w"> </span><span class="n">suspended_until</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current_measures</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">reporter</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">unfounded</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">,</span><span class="w"> </span><span class="n">since_warning</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">reporter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Reporter</span><span class="p">::</span><span class="n">Account</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query_as</span><span class="p">::</span><span class="o">&lt;</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">i64</span><span class="p">,</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span><span class="w"> </span><span class="kt">i64</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">            </span><span class="s">r#"</span>
+<span class="s">            SELECT</span>
+<span class="s">                COUNT(*) FILTER (WHERE r.manifestly_unfounded AND r.reviewed_at &gt; NOW() - make_interval(days =&gt; $2)),</span>
+<span class="s">                COUNT(*) FILTER (WHERE r.created_at &gt; NOW() - make_interval(days =&gt; $2)),</span>
+<span class="s">                COUNT(*) FILTER (WHERE r.manifestly_unfounded AND $3::timestamptz IS NOT NULL AND r.reviewed_at &gt; $3)</span>
+<span class="s">            FROM reports r</span>
+<span class="s">            LEFT JOIN content_notices n ON n.id = r.notice_id</span>
+<span class="s">            WHERE r.reporter_id = $1 OR n.notifier_user_id = $1</span>
+<span class="s">            "#</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">WINDOW_DAYS</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">warned_at</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">fetch_one</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">conn</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">)</span><span class="o">?</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Reporter</span><span class="p">::</span><span class="n">Email</span><span class="p">(</span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query_as</span><span class="p">::</span><span class="o">&lt;</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">i64</span><span class="p">,</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span><span class="w"> </span><span class="kt">i64</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">            </span><span class="s">r#"</span>
+<span class="s">            WITH filed AS (</span>
+<span class="s">                SELECT r.manifestly_unfounded AS unfounded, r.reviewed_at AS decided_at, r.created_at</span>
+<span class="s">                FROM reports r JOIN content_notices n ON n.id = r.notice_id</span>
+<span class="s">                WHERE LOWER(n.notifier_email) = LOWER($1)</span>
+<span class="s">                UNION ALL</span>
+<span class="s">                SELECT manifestly_unfounded, decided_at, created_at</span>
+<span class="s">                FROM rights_claims WHERE LOWER(claimant_email) = LOWER($1)</span>
+<span class="s">            )</span>
+<span class="s">            SELECT</span>
+<span class="s">                COUNT(*) FILTER (WHERE unfounded AND decided_at &gt; NOW() - make_interval(days =&gt; $2)),</span>
+<span class="s">                COUNT(*) FILTER (WHERE created_at &gt; NOW() - make_interval(days =&gt; $2)),</span>
+<span class="s">                COUNT(*) FILTER (WHERE unfounded AND $3::timestamptz IS NOT NULL AND decided_at &gt; $3)</span>
+<span class="s">            FROM filed</span>
+<span class="s">            "#</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">WINDOW_DAYS</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">warned_at</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">fetch_one</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">conn</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">)</span><span class="o">?</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">Record</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">unfounded</span><span class="p">,</span>
+<span class="w">        </span><span class="n">total</span><span class="p">,</span>
+<span class="w">        </span><span class="n">unfounded_since_warning</span><span class="p">:</span><span class="w"> </span><span class="nc">since_warning</span><span class="p">,</span>
+<span class="w">        </span><span class="n">warned_at</span><span class="p">,</span>
+<span class="w">        </span><span class="n">suspended_until</span><span class="p">,</span>
+<span class="w">        </span><span class="n">suggestion</span><span class="p">:</span><span class="w"> </span><span class="nc">suggest</span><span class="p">(</span><span class="n">unfounded</span><span class="p">,</span><span class="w"> </span><span class="n">since_warning</span><span class="p">,</span><span class="w"> </span><span class="n">warned_at</span><span class="p">.</span><span class="n">is_some</span><span class="p">(),</span><span class="w"> </span><span class="n">suspended_until</span><span class="p">.</span><span class="n">is_some</span><span class="p">()),</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="p">}</span>
+
+<span class="sd">/// The warning still in force (not lifted by an objection, not older than</span>
+<span class="sd">/// WARNING_VALID_DAYS) and the end of a running suspension.</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">current_measures</span><span class="p">(</span>
+<span class="w">    </span><span class="n">conn</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span>
+<span class="w">    </span><span class="n">reporter</span><span class="p">:</span><span class="w"> </span><span class="nc">Reporter</span><span class="o">&lt;'</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">),</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">reporter</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Reporter</span><span class="p">::</span><span class="n">Account</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query_as</span><span class="p">::</span><span class="o">&lt;</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">            </span><span class="s">r#"</span>
+<span class="s">            SELECT</span>
+<span class="s">                (SELECT MAX(d.created_at) FROM moderation_decisions d</span>
+<span class="s">                 WHERE d.target_type = 'user' AND d.target_id = $1 AND d.restriction = 'reports_warning'</span>
+<span class="s">                   AND d.lifted_at IS NULL AND d.created_at &gt; NOW() - make_interval(days =&gt; $2)),</span>
+<span class="s">                (SELECT u.reports_suspended_until FROM users u</span>
+<span class="s">                 WHERE u.id = $1 AND u.reports_suspended_until &gt; NOW())</span>
+<span class="s">            "#</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">WARNING_VALID_DAYS</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">fetch_one</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">conn</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Reporter</span><span class="p">::</span><span class="n">Email</span><span class="p">(</span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query_as</span><span class="p">::</span><span class="o">&lt;</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">            </span><span class="s">r#"</span>
+<span class="s">            SELECT</span>
+<span class="s">                MAX(created_at) FILTER (WHERE measure = 'warning' AND created_at &gt; NOW() - make_interval(days =&gt; $2)),</span>
+<span class="s">                MAX(suspended_until) FILTER (WHERE measure = 'suspension' AND suspended_until &gt; NOW())</span>
+<span class="s">            FROM notifier_measures</span>
+<span class="s">            WHERE LOWER(email) = LOWER($1) AND lifted_at IS NULL</span>
+<span class="s">            "#</span><span class="p">,</span>
+<span class="w">        </span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">WARNING_VALID_DAYS</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">fetch_one</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">conn</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="sd">/// Reports about these still reach the queue during a suspension.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">exempt</span><span class="p">(</span><span class="n">reason</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">matches!</span><span class="p">(</span><span class="n">reason</span><span class="p">,</span><span class="w"> </span><span class="s">"csam"</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s">"terrorism"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="sd">/// Until when the reporter's reports are suspended, if they are.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">suspended_until</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span><span class="w"> </span><span class="n">reporter</span><span class="p">:</span><span class="w"> </span><span class="nc">Reporter</span><span class="o">&lt;'</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">current_measures</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">reporter</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">.</span><span class="mi">1</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="sd">/// The refusal while suspended.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">suspended_error</span><span class="p">(</span><span class="n">until</span><span class="p">:</span><span class="w"> </span><span class="nc">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">AppError</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">AppError</span><span class="p">::</span><span class="n">forbidden</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Your reports are suspended until {} because several of them were manifestly unfounded. Reports of child \</span>
+<span class="s">         sexual abuse material or terrorism still reach us."</span><span class="p">,</span>
+<span class="w">        </span><span class="n">until</span><span class="p">.</span><span class="n">format</span><span class="p">(</span><span class="s">"%Y-%m-%d %H:%M UTC"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="sd">/// Refuses a report while the reporter is suspended, unless its reason is</span>
+<span class="sd">/// exempt. Returns whether the reporter is suspended (then an exempt report</span>
+<span class="sd">/// goes ahead, but without automatic restrictions).</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">conn</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span><span class="w"> </span><span class="n">reporter</span><span class="p">:</span><span class="w"> </span><span class="nc">Reporter</span><span class="o">&lt;'</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">reason</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">suspended_until</span><span class="p">(</span><span class="n">conn</span><span class="p">,</span><span class="w"> </span><span class="n">reporter</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="n">until</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">exempt</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">suspended_error</span><span class="p">(</span><span class="n">until</span><span class="p">)),</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Ok</span><span class="p">(</span><span class="kc">true</span><span class="p">),</span>
+<span class="w">        </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Ok</span><span class="p">(</span><span class="kc">false</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">date_de</span><span class="p">(</span><span class="n">at</span><span class="p">:</span><span class="w"> </span><span class="nc">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">at</span><span class="p">.</span><span class="n">format</span><span class="p">(</span><span class="s">"%d.%m.%Y"</span><span class="p">).</span><span class="n">to_string</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="sd">/// The statement, in German like every other one.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">statement</span><span class="p">(</span><span class="n">measure</span><span class="p">:</span><span class="w"> </span><span class="nc">Measure</span><span class="p">,</span><span class="w"> </span><span class="n">rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Record</span><span class="p">,</span><span class="w"> </span><span class="n">explanation</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">until</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">DateTime</span><span class="o">&lt;</span><span class="n">Utc</span><span class="o">&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">measure</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Measure</span><span class="p">::</span><span class="n">Warning</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">parts</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"Von deinen Meldungen der letzten {} Tage hat unser Team {} als offensichtlich unbegründet eingestuft: Sie \</span>
+<span class="s">             betrafen nichts, was gegen das Gesetz oder unsere Nutzungsbedingungen verstößt, und das war auch ohne \</span>
+<span class="s">             nähere Prüfung erkennbar. Insgesamt hast du in dieser Zeit {} Meldungen abgegeben."</span><span class="p">,</span>
+<span class="w">            </span><span class="n">WINDOW_DAYS</span><span class="p">,</span><span class="w"> </span><span class="n">rec</span><span class="p">.</span><span class="n">unfounded</span><span class="p">,</span><span class="w"> </span><span class="n">rec</span><span class="p">.</span><span class="n">total</span>
+<span class="w">        </span><span class="p">)),</span>
+<span class="w">        </span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">parts</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"Trotz unserer Verwarnung{} hat unser Team weitere Meldungen von dir als offensichtlich unbegründet \</span>
+<span class="s">             eingestuft, in den letzten {} Tagen {} von insgesamt {}."</span><span class="p">,</span>
+<span class="w">            </span><span class="n">rec</span><span class="p">.</span><span class="n">warned_at</span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">at</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">" vom {}"</span><span class="p">,</span><span class="w"> </span><span class="n">date_de</span><span class="p">(</span><span class="n">at</span><span class="p">))).</span><span class="n">unwrap_or_default</span><span class="p">(),</span>
+<span class="w">            </span><span class="n">WINDOW_DAYS</span><span class="p">,</span>
+<span class="w">            </span><span class="n">rec</span><span class="p">.</span><span class="n">unfounded</span><span class="p">,</span>
+<span class="w">            </span><span class="n">rec</span><span class="p">.</span><span class="n">total</span>
+<span class="w">        </span><span class="p">)),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">explanation</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">explanation</span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="kt">str</span><span class="p">::</span><span class="n">trim</span><span class="p">).</span><span class="n">filter</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="o">!</span><span class="n">e</span><span class="p">.</span><span class="n">is_empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">parts</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">explanation</span><span class="p">.</span><span class="n">to_string</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">parts</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="k">match</span><span class="w"> </span><span class="p">(</span><span class="n">measure</span><span class="p">,</span><span class="w"> </span><span class="n">until</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">(</span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">until</span><span class="p">))</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"Deshalb bearbeiten wir deine Meldungen bis zum {} nicht. Meldungen wegen Darstellungen sexuellen \</span>
+<span class="s">             Missbrauchs von Minderjährigen oder wegen Terrorismus erreichen uns weiterhin. Alles andere kannst du wie \</span>
+<span class="s">             bisher nutzen."</span><span class="p">,</span>
+<span class="w">            </span><span class="n">date_de</span><span class="p">(</span><span class="n">until</span><span class="p">)</span>
+<span class="w">        </span><span class="p">),</span>
+<span class="w">        </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"Wir verwarnen dich deshalb. Sind weitere Meldungen offensichtlich unbegründet, können wir deine Meldungen \</span>
+<span class="s">             für {} Tage nicht mehr bearbeiten. Meldungen, mit denen du in gutem Glauben auf einen möglichen Verstoß \</span>
+<span class="s">             hinweist, sind davon nicht betroffen, auch wenn wir am Ende keinen feststellen."</span><span class="p">,</span>
+<span class="w">            </span><span class="n">SUSPENSION_DAYS</span>
+<span class="w">        </span><span class="p">),</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="n">parts</span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="s">"</span><span class="se">\n\n</span><span class="s">"</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="sd">/// Records a measure against an account as a moderation decision and</span>
+<span class="sd">/// applies a suspension. Returns the notices to send after commit.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">measure_account</span><span class="p">(</span>
+<span class="w">    </span><span class="n">tx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span>
+<span class="w">    </span><span class="n">user_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Uuid</span><span class="p">,</span>
+<span class="w">    </span><span class="n">measure</span><span class="p">:</span><span class="w"> </span><span class="nc">Measure</span><span class="p">,</span>
+<span class="w">    </span><span class="n">rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Record</span><span class="p">,</span>
+<span class="w">    </span><span class="n">explanation</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">admin_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Uuid</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">PendingNotices</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="p">).</span><span class="n">then</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">Utc</span><span class="p">::</span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Duration</span><span class="p">::</span><span class="n">days</span><span class="p">(</span><span class="n">SUSPENSION_DAYS</span><span class="p">));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">decision_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query_scalar</span><span class="p">::</span><span class="o">&lt;</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">Uuid</span><span class="o">&gt;</span><span class="p">(</span>
+<span class="w">        </span><span class="s">r#"</span>
+<span class="s">        INSERT INTO moderation_decisions</span>
+<span class="s">            (target_type, target_id, affected_user_id, restriction, automated, reason, ground_type, ground,</span>
+<span class="s">             explanation, decided_by, delivered_at, suspension_days, source)</span>
+<span class="s">        VALUES ('user', $1, $1, $2, FALSE, 'report_misuse', 'terms', $3, $4, $5, NOW(), $6, 'own_initiative')</span>
+<span class="s">        RETURNING id</span>
+<span class="s">        "#</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="k">match</span><span class="w"> </span><span class="n">measure</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Measure</span><span class="p">::</span><span class="n">Warning</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"reports_warning"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"reports_suspended"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">GROUND</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">statement</span><span class="p">(</span><span class="n">measure</span><span class="p">,</span><span class="w"> </span><span class="n">rec</span><span class="p">,</span><span class="w"> </span><span class="n">explanation</span><span class="p">,</span><span class="w"> </span><span class="n">until</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">admin_id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">((</span><span class="n">measure</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="p">).</span><span class="n">then_some</span><span class="p">(</span><span class="n">SUSPENSION_DAYS</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="p">))</span>
+<span class="w">    </span><span class="p">.</span><span class="n">fetch_one</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">tx</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="k">await</span>
+<span class="w">    </span><span class="p">.</span><span class="n">db_err_ctx</span><span class="p">(</span><span class="s">"Failed to record the measure"</span><span class="p">,</span><span class="w"> </span><span class="s">"Database error"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">until</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query</span><span class="p">(</span><span class="s">"UPDATE users SET reports_suspended_until = $2, reports_suspension_decision_id = $3 WHERE id = $1"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">until</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">decision_id</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">tx</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="k">await</span>
+<span class="w">            </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">tracing</span><span class="p">::</span><span class="n">info</span><span class="o">!</span><span class="p">(</span><span class="s">"Report misuse: {:?} {} for user {} by admin {}"</span><span class="p">,</span><span class="w"> </span><span class="n">measure</span><span class="p">,</span><span class="w"> </span><span class="n">decision_id</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">admin_id</span><span class="p">);</span>
+<span class="w">    </span><span class="k">crate</span><span class="p">::</span><span class="n">moderation</span><span class="p">::</span><span class="n">deliver_notice</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">decision_id</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">).</span><span class="k">await</span>
+<span class="p">}</span>
+
+<span class="sd">/// Records a measure against an email address. Returns the statement to</span>
+<span class="sd">/// email after commit.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">measure_email</span><span class="p">(</span>
+<span class="w">    </span><span class="n">tx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span>
+<span class="w">    </span><span class="n">email</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span>
+<span class="w">    </span><span class="n">measure</span><span class="p">:</span><span class="w"> </span><span class="nc">Measure</span><span class="p">,</span>
+<span class="w">    </span><span class="n">rec</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Record</span><span class="p">,</span>
+<span class="w">    </span><span class="n">explanation</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">admin_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Uuid</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">until</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">measure</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="p">).</span><span class="n">then</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">Utc</span><span class="p">::</span><span class="n">now</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Duration</span><span class="p">::</span><span class="n">days</span><span class="p">(</span><span class="n">SUSPENSION_DAYS</span><span class="p">));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">statement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">statement</span><span class="p">(</span><span class="n">measure</span><span class="p">,</span><span class="w"> </span><span class="n">rec</span><span class="p">,</span><span class="w"> </span><span class="n">explanation</span><span class="p">,</span><span class="w"> </span><span class="n">until</span><span class="p">);</span>
+<span class="w">    </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query</span><span class="p">(</span>
+<span class="w">        </span><span class="s">r#"</span>
+<span class="s">        INSERT INTO notifier_measures (email, measure, suspended_until, statement, unfounded_count, decided_by)</span>
+<span class="s">        VALUES (LOWER($1), $2, $3, $4, $5, $6)</span>
+<span class="s">        "#</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="k">match</span><span class="w"> </span><span class="n">measure</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Measure</span><span class="p">::</span><span class="n">Warning</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"warning"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"suspension"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">until</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">statement</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">rec</span><span class="p">.</span><span class="n">unfounded</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">admin_id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">tx</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="k">await</span>
+<span class="w">    </span><span class="p">.</span><span class="n">db_err_ctx</span><span class="p">(</span><span class="s">"Failed to record the measure"</span><span class="p">,</span><span class="w"> </span><span class="s">"Database error"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">tracing</span><span class="p">::</span><span class="n">info</span><span class="o">!</span><span class="p">(</span><span class="s">"Report misuse: {:?} for a notifier email by admin {}"</span><span class="p">,</span><span class="w"> </span><span class="n">measure</span><span class="p">,</span><span class="w"> </span><span class="n">admin_id</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">statement</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="sd">/// Ends an account's report suspension early (admin) or after an accepted</span>
+<span class="sd">/// objection; `decision_id` limits it to the suspension that decision</span>
+<span class="sd">/// imposed. Returns whether one ended.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">end_account_suspension</span><span class="p">(</span><span class="n">tx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Uuid</span><span class="p">,</span><span class="w"> </span><span class="n">decision_id</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Uuid</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">end_account_suspension_by</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">decision_id</span><span class="p">,</span><span class="w"> </span><span class="nb">None</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">.</span><span class="n">is_some</span><span class="p">())</span>
+<span class="p">}</span>
+
+<span class="sd">/// Ends an account's report suspension early on an admin's decision; the</span>
+<span class="sd">/// decision record keeps who lifted it. Returns the decision, if one ended.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">lift_account_suspension</span><span class="p">(</span><span class="n">tx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Uuid</span><span class="p">,</span><span class="w"> </span><span class="n">admin_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Uuid</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Uuid</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">end_account_suspension_by</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">admin_id</span><span class="p">)).</span><span class="k">await</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">end_account_suspension_by</span><span class="p">(</span>
+<span class="w">    </span><span class="n">tx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span>
+<span class="w">    </span><span class="n">user_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Uuid</span><span class="p">,</span>
+<span class="w">    </span><span class="n">decision_id</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Uuid</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">admin_id</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Uuid</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Uuid</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query_scalar</span><span class="p">::</span><span class="o">&lt;</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Uuid</span><span class="o">&gt;&gt;</span><span class="p">(</span>
+<span class="w">        </span><span class="s">r#"</span>
+<span class="s">        SELECT reports_suspension_decision_id FROM users</span>
+<span class="s">        WHERE id = $1 AND reports_suspended_until &gt; NOW()</span>
+<span class="s">          AND ($2::uuid IS NULL OR reports_suspension_decision_id = $2)</span>
+<span class="s">        FOR UPDATE</span>
+<span class="s">        "#</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">decision_id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">fetch_optional</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">tx</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="k">await</span>
+<span class="w">    </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">current</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">Ok</span><span class="p">(</span><span class="nb">None</span><span class="p">)</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query</span><span class="p">(</span><span class="s">"UPDATE users SET reports_suspended_until = NULL, reports_suspension_decision_id = NULL WHERE id = $1"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">tx</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Lifted early by an admin: the decision record says so, and by whom.</span>
+<span class="w">    </span><span class="c1">// (An accepted objection sets lifted_at itself.)</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="nb">Some</span><span class="p">(</span><span class="n">admin_id</span><span class="p">),</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">current</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">admin_id</span><span class="p">,</span><span class="w"> </span><span class="n">current</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query</span><span class="p">(</span><span class="s">"UPDATE moderation_decisions SET lifted_at = COALESCE(lifted_at, NOW()), lifted_by = $2 WHERE id = $1"</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">admin_id</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">tx</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="k">await</span>
+<span class="w">            </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">current</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="sd">/// Ends an email address's running suspension early, with the admin's</span>
+<span class="sd">/// note. Returns how many were lifted.</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">lift_email</span><span class="p">(</span><span class="n">tx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">PgConnection</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">admin_id</span><span class="p">:</span><span class="w"> </span><span class="nc">Uuid</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">u64</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">sqlx</span><span class="p">::</span><span class="n">query</span><span class="p">(</span>
+<span class="w">        </span><span class="s">r#"</span>
+<span class="s">        UPDATE notifier_measures SET lifted_at = NOW(), lifted_by = $2, lift_note = $3</span>
+<span class="s">        WHERE LOWER(email) = LOWER($1) AND lifted_at IS NULL AND suspended_until &gt; NOW()</span>
+<span class="s">        "#</span><span class="p">,</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">admin_id</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">bind</span><span class="p">(</span><span class="n">note</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="o">*</span><span class="n">tx</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="k">await</span>
+<span class="w">    </span><span class="p">.</span><span class="n">db_err</span><span class="p">(</span><span class="s">"Database error"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">r</span><span class="o">|</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">rows_affected</span><span class="p">())</span>
+<span class="p">}</span>
+
+<span class="cp">#[cfg(test)]</span>
+<span class="k">mod</span><span class="w"> </span><span class="nn">tests</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">warns_first_then_suspends_only_after_more_since_the_warning</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">suggest</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="nb">None</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">suggest</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Measure</span><span class="p">::</span><span class="n">Warning</span><span class="p">));</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">suggest</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Measure</span><span class="p">::</span><span class="n">Warning</span><span class="p">));</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">suggest</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="nb">None</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">suggest</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Measure</span><span class="p">::</span><span class="n">Suspension</span><span class="p">));</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">suggest</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">),</span><span class="w"> </span><span class="nb">None</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">suggest</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">),</span><span class="w"> </span><span class="nb">None</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">only_csam_and_terrorism_get_through_a_suspension</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert!</span><span class="p">(</span><span class="n">exempt</span><span class="p">(</span><span class="s">"csam"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">exempt</span><span class="p">(</span><span class="s">"terrorism"</span><span class="p">));</span>
+<span class="w">        </span><span class="fm">assert!</span><span class="p">(</span><span class="o">!</span><span class="n">exempt</span><span class="p">(</span><span class="s">"spam"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">exempt</span><span class="p">(</span><span class="s">"ncii"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">exempt</span><span class="p">(</span><span class="s">"hate_speech"</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div></td></tr></table></div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>
