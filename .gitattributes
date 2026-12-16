@@ -1,0 +1,13 @@
+# Steers GitHub's language stats (github-linguist) - the bar in the repo
+# sidebar, and also the language tags on this site's project cards, which
+# generate_project_pages.py takes from the same stats.
+#
+# The generated project pages are a full HTML page per README, source file
+# and commit list of every project, which made this repo read as 99.9%
+# HTML. Marked generated, they stop counting as this repo's own code
+# (GitHub also collapses them in diffs, which suits the bot commits).
+projects/** linguist-generated
+# linguist treats everything under .github/ as vendored and leaves it out -
+# but the scripts there (the project page generator, the visitor counter)
+# are the Python half of this site, not third-party code.
+.github/scripts/** -linguist-vendored

@@ -4,7 +4,9 @@ Generates a standalone HTML page under /projects for every project card in
 index.html that has a "Repository" link pointing at GitHub. Each page gets:
   - the project title
   - its README, fetched pre-rendered as HTML via the GitHub API
-  - its tags (languages/stack) and license badge, copied from the card
+  - its tags and license badge, copied from the card - except the
+    language tags, which come straight from GitHub (see "Language tags"
+    below)
   - a link back to the repository
   - a "Commit history" page listing every commit (title, short id, date,
     author), each card linking straight out to that commit on GitHub -
@@ -47,6 +49,25 @@ previously-rendered cards - instead of re-walking the whole history every
 time. See fetch_commits_since()'s docstring for exactly how that degrades
 if a repo's history is ever rewritten (force-push/rebase) or an API call
 fails outright.
+
+Language tags (added 2026-12-17): a card's tags used to be entirely
+hand-written, so the language ones drifted - a repo picked up Svelte or
+dropped Bash and the card never found out. Now a card has two kinds of
+tag: <span class="tag tag--lang"> ones, owned by this script and
+rewritten every run from GitHub's own language breakdown (the same one
+shown in the repo's sidebar, see fetch_repo_languages), and plain
+<span class="tag"> ones, which are hand-written and never touched -
+that's where everything GitHub can't know goes: "Infrastructure",
+"Docker", data formats like TOML/YAML (GitHub's breakdown leaves those
+out on purpose). Unlike everything else above, this writes back into
+index.html itself (see patch_card_languages), so the home page's cards
+stay current too, not only the generated pages - the workflow commits
+index.html along with projects/ for that. The languages are re-fetched on
+every run instead of riding on the pushed_at cache: GitHub recomputes the
+breakdown asynchronously after a push, so the first run after a push can
+still see the old numbers, and caching those until the next push would
+leave them stale for days on a quiet repo. One cheap call per repo; a
+failed call just keeps the card's current language tags.
 
 Run from the repository root (that's how the workflow invokes it):
     python .github/scripts/generate_project_pages.py
@@ -98,6 +119,13 @@ README_FORMAT = 3
 # 2: links to repo files kept as blob URLs, made local by link_repo_files
 MARKDOWN_FORMAT = 2
 MARKDOWN_EXTENSIONS = (".md", ".markdown")
+# A language has to make up at least this share of a repo's code (by
+# bytes, as GitHub counts it) to get a tag. Without a floor every repo
+# collects a tail of incidental languages - a Dockerfile, an install
+# script, the CSS of a tiny web UI - that are true but say nothing about
+# what the project is written in. 2% keeps Klar's Shell (4%) and
+# Terminaal's Fluent translations (5%) while dropping the sub-1% noise.
+MIN_LANGUAGE_SHARE = 0.02
 
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "")
 # GITHUB_SHA is set automatically by every GitHub Actions run (no wiring
@@ -266,7 +294,12 @@ def extract_projects(html: str):
         title_el = card.select_one(".card__title")
         title = title_el.get_text(strip=True) if title_el else None
 
-        tags = [t.get_text(strip=True) for t in card.select(".card__head .tag")]
+        # Two kinds of tag (see "Language tags" in the module docstring):
+        # .tag--lang ones are this script's own output from the last run -
+        # read back only as the fallback for when GitHub can't be reached
+        # this time - and everything else is hand-written and kept as is.
+        languages = [t.get_text(strip=True) for t in card.select(".card__head .tag.tag--lang")]
+        custom_tags = [t.get_text(strip=True) for t in card.select(".card__head .tag:not(.tag--lang)")]
 
         repo_url = None
         for a in card.select(".card__links a, .card__foot > a"):
@@ -306,7 +339,8 @@ def extract_projects(html: str):
 
         projects.append({
             "title": title,
-            "tags": tags,
+            "languages": languages,
+            "custom_tags": custom_tags,
             "owner": owner,
             "repo": repo,
             "repo_url": repo_url,
@@ -333,6 +367,114 @@ def fetch_repo_meta(owner: str, repo: str):
         return {"pushed_at": data.get("pushed_at"), "default_branch": data.get("default_branch")}
     except (requests.RequestException, ValueError):
         return None
+
+
+def fetch_repo_languages(owner: str, repo: str):
+    """Returns the repo's languages as GitHub counts them (the bar in the
+    repo's sidebar, from github-linguist), biggest first, minus anything
+    under MIN_LANGUAGE_SHARE. That's linguist's call on what counts, so
+    its exclusions apply too: vendored and generated files don't count
+    (a repo can steer that with linguist-* attributes in .gitattributes,
+    which this site's own repo does), and neither do data formats like
+    JSON/YAML/TOML - which is why those stay hand-written tags.
+    Returns None on any failure, which callers treat as "keep the tags
+    the card already has" - an API hiccup shouldn't strip every card."""
+    url = f"https://api.github.com/repos/{owner}/{repo}/languages"
+    try:
+        resp = requests.get(url, headers=API_HEADERS_JSON, timeout=15)
+        resp.raise_for_status()
+        data = resp.json()
+    except (requests.RequestException, ValueError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    total = sum(data.values())
+    if not total:
+        return []  # empty repo, or nothing linguist recognizes as code
+    ranked = sorted(data.items(), key=lambda item: item[1], reverse=True)
+    return [name for name, size in ranked if size / total >= MIN_LANGUAGE_SHARE]
+
+
+def card_tags(project: dict) -> list:
+    """The tags a card shows, as (name, is_language) pairs: GitHub's
+    languages first (biggest first), then the hand-written tags in their
+    written order. A hand-written tag that names one of the languages
+    wins over the generated one (compared case-insensitively, so a
+    hand-written "Typescript" counts) and stays where it was written -
+    so a language can always be pinned in place or spelled differently by
+    simply writing it as a normal tag, without this script fighting it.
+    Used for both the index.html cards and the generated project pages,
+    so the two always show the same list."""
+    custom_lower = {t.lower() for t in project["custom_tags"]}
+    tags = [(lang, True) for lang in project["languages"] if lang.lower() not in custom_lower]
+    tags += [(t, False) for t in project["custom_tags"]]
+    return tags
+
+
+def render_tag(name: str, is_language: bool) -> str:
+    cls = "tag tag--lang" if is_language else "tag"
+    return f'<span class="{cls}">{html_escape(name, quote=False)}</span>'
+
+
+# The #projects section of index.html, one card in it, a card's tag list,
+# and one generated language tag in that list (with the line break and
+# indentation in front of it, so removing it leaves no blank line). See
+# patch_card_languages for why these are regexes and not BeautifulSoup.
+PROJECTS_SECTION_RE = re.compile(r'<section\b[^>]*\bid="projects"[^>]*>.*?</section>', re.S)
+CARD_RE = re.compile(r'<article\b[^>]*\bclass="card\b[^"]*"[^>]*>.*?</article>', re.S)
+CARD_TAGS_RE = re.compile(r'(<div class="card__tags">)(.*?)(\s*</div>)', re.S)
+LANG_TAG_RE = re.compile(r'\s*<span class="tag tag--lang">[^<]*</span>')
+REPO_LINK_RE = re.compile(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>\s*Repository\s*</a>', re.I)
+
+
+def patch_card_languages(html: str, projects: list) -> str:
+    """Rewrites the language tags of every card in index.html to match
+    each project's current "languages", leaving everything else in the
+    file byte-for-byte alone. Done with targeted regex edits instead of
+    re-serializing a BeautifulSoup tree on purpose: index.html is
+    hand-written and hand-formatted, and a parser round trip would
+    reformat all of it (attribute quoting, whitespace, self-closing
+    tags) - a noisy bot diff on every run, for a change of a few spans.
+    update_visitor_count.py patches the footer counter the same way.
+
+    Per card: every existing tag--lang span is dropped, the new ones go
+    in at the top of the list at the same indentation as the others, and
+    the hand-written tags stay as they are. A card is matched to its
+    project by its Repository link, like extract_projects does; a card
+    with no card__tags div is left alone rather than given one, since
+    where it would go is a markup decision. Returns the html unchanged
+    (same string) when nothing differs, so the caller can skip the write."""
+    by_repo = {(p["owner"].lower(), p["repo"].lower()): p for p in projects}
+
+    def patch_tags(match, project):
+        opening, inner, closing = match.groups()
+        inner = LANG_TAG_RE.sub("", inner)
+        # Indent like the hand-written tags; with none left, one step
+        # deeper than the closing </div>.
+        indent_match = re.search(r"\n([ \t]*)<span", inner)
+        indent = indent_match.group(1) if indent_match else closing.split("\n")[-1].replace("</div>", "") + "  "
+        new_tags = "".join(
+            f"\n{indent}{render_tag(name, True)}"
+            for name, is_language in card_tags(project) if is_language
+        )
+        return opening + new_tags + inner + closing
+
+    def patch_card(match):
+        card = match.group(0)
+        link = REPO_LINK_RE.search(card)
+        parsed = parse_github_repo(html_unescape(link.group(1))) if link else None
+        project = by_repo.get((parsed[0].lower(), parsed[1].lower())) if parsed else None
+        if not project:
+            return card
+        return CARD_TAGS_RE.sub(lambda m: patch_tags(m, project), card, count=1)
+
+    section = PROJECTS_SECTION_RE.search(html)
+    if not section:
+        return html
+    patched_section = CARD_RE.sub(patch_card, section.group(0))
+    if patched_section == section.group(0):
+        return html
+    return html[:section.start()] + patched_section + html[section.end():]
 
 
 def fetch_readme_html(owner: str, repo: str, branch) -> str:
@@ -1050,7 +1192,7 @@ COMMITS_PAGE_TEMPLATE = """<!DOCTYPE html>
 
 
 def render_page(project: dict, rail_html: str, has_source: bool, readme_html: str, commit_count: int) -> str:
-    tags_html = "\n          ".join(f'<span class="tag">{t}</span>' for t in project["tags"])
+    tags_html = "\n          ".join(render_tag(name, is_language) for name, is_language in card_tags(project))
     license_html = (
         f'<span class="license-badge">{project["license"]}</span>'
         if project["license"] else ""
@@ -1275,6 +1417,15 @@ def main():
         print(f"  -> {project['title']} ({owner}/{repo}) -> {out_path.relative_to(SITE_ROOT)}"
               + (" (repo unchanged since last build)" if repo_unchanged else ""))
 
+        # ---------------------------------------------------------- languages
+        # Fetched every run, unchanged repo or not (see "Language tags" in
+        # the module docstring for why the pushed_at cache doesn't cover it).
+        languages = fetch_repo_languages(owner, repo)
+        if languages is None:
+            print(f"  ! '{project['title']}': could not fetch languages - keeping the card's current ones")
+        else:
+            project["languages"] = languages
+
         # ---------------------------------------------------------- README
         readme_current = repo_unchanged and cache_entry.get("readme_format") == README_FORMAT
         readme_html = extract_readme_html(out_path) if readme_current else None
@@ -1395,6 +1546,15 @@ def main():
             }
 
     print(f"Generated {len(projects)} project page(s).")
+
+    # Same languages back onto the home page's cards. Only written when a
+    # tag actually changed, so a quiet run leaves index.html untouched and
+    # the workflow's commit step finds nothing to commit for it.
+    patched_html = patch_card_languages(html, projects)
+    if patched_html != html:
+        INDEX_HTML.write_text(patched_html, encoding="utf-8")
+        print("Updated the language tags on the index.html cards.")
+
     cleanup_stale_files(PROJECTS_DIR, written, SITE_ROOT)
     save_cache(cache)
 
