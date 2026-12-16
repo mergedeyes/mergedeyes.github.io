@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>.github/scripts/update_visitor_count.py — Personal Website — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=94847156" />
+  <link rel="stylesheet" href="../../styles.css?v=bb55fdf2" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -277,7 +277,50 @@
 <span class="normal">201</span>
 <span class="normal">202</span>
 <span class="normal">203</span>
-<span class="normal">204</span></pre></div></td><td class="code"><div><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span></pre></div></td><td class="code"><div><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="sd">"""</span>
 <span class="sd">Updates the site's visitor counter using GoatCounter analytics.</span>
 
@@ -320,6 +363,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">urllib.error</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
@@ -335,6 +379,32 @@
 <span class="c1"># cover "how long can a day's count still be changing after it started" --</span>
 <span class="c1"># 3 days is generous headroom for that, not a meaningful history depth.</span>
 <span class="n">LOOKBACK_DAYS</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="c1"># GoatCounter answers the first authenticated API call that comes &gt;= 24h</span>
+<span class="c1"># after the token was last used with `404 {"error":"not found"}`, and every</span>
+<span class="c1"># call after that (for the next 24h) normally. That was a third of all runs</span>
+<span class="c1"># failing by Dec 2026 (one failure per 24h, and GitHub only starts 2-3 of the</span>
+<span class="c1"># scheduled runs per day). Server-side cause, verified against GoatCounter's</span>
+<span class="c1"># source: auth() calls APIToken.Touch() once a day to bump last_used_at;</span>
+<span class="c1"># Touch() goes through zdb.Update(), which first runs APIToken.Defaults() --</span>
+<span class="c1"># an insert-time helper that resets the in-memory UserID to that of the</span>
+<span class="c1"># (not yet set) context user, i.e. 0. The UPDATE itself still succeeds (so</span>
+<span class="c1"># the 24h timer restarts), but auth() then looks up user 0, gets</span>
+<span class="c1"># sql.ErrNoRows, and zhttp renders that as a 404. Upstream issue for the</span>
+<span class="c1"># symptom: arp242/goatcounter#948 (also #925).</span>
+<span class="c1">#</span>
+<span class="c1"># Because the failing call has already bumped last_used_at, an immediate</span>
+<span class="c1"># second call skips Touch() and succeeds -- so ONE retry, and only on 404,</span>
+<span class="c1"># fully covers it. Not more: a second 404 in a row is not this bug any more</span>
+<span class="c1"># but something real (wrong GOATCOUNTER_DOMAIN, site deleted, ...) and should</span>
+<span class="c1"># fail loudly. Other errors (401/403 bad token, 5xx, network) aren't retried</span>
+<span class="c1"># either; none of them showed up in 3.5 months of run history, so retrying</span>
+<span class="c1"># them would only hide a new problem.</span>
+<span class="c1">#</span>
+<span class="c1"># The pause isn't required by the mechanism above (the UPDATE is done before</span>
+<span class="c1"># the 404 is sent), it's just cheap insurance in case goatcounter.com ever</span>
+<span class="c1"># reads from a lagging replica.</span>
+<span class="n">RETRY_ON_404_DELAY_SECONDS</span> <span class="o">=</span> <span class="mi">2</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">fetch_recent_stats</span><span class="p">(</span><span class="n">token</span><span class="p">):</span>
@@ -360,16 +430,32 @@
             <span class="s2">"User-Agent"</span><span class="p">:</span> <span class="s2">"mergedcloud-visitor-counter"</span>
         <span class="p">},</span>
     <span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stats"</span><span class="p">,</span> <span class="p">[])</span>
-    <span class="k">except</span> <span class="n">urllib</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">HTTPError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="n">body</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"replace"</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GoatCounter API request failed: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">reason</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">except</span> <span class="n">urllib</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">URLError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GoatCounter API request failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">None</span>
+    <span class="c1"># Two attempts at most: the second exists only for GoatCounter's</span>
+    <span class="c1"># once-a-day 404 (see RETRY_ON_404_DELAY_SECONDS for why exactly one).</span>
+    <span class="k">for</span> <span class="n">attempt</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stats"</span><span class="p">,</span> <span class="p">[])</span>
+        <span class="k">except</span> <span class="n">urllib</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">HTTPError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">body</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"replace"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">code</span> <span class="o">==</span> <span class="mi">404</span> <span class="ow">and</span> <span class="n">attempt</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="c1"># stdout, not stderr, and worded as a note: this is the</span>
+                <span class="c1"># expected daily case, not a failure. Still logged so the</span>
+                <span class="c1"># retry stays visible in the Actions log (and so it's easy to</span>
+                <span class="c1"># tell once GoatCounter fixes it upstream -- this line would</span>
+                <span class="c1"># then stop appearing).</span>
+                <span class="nb">print</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"GoatCounter API returned 404 (</span><span class="si">{</span><span class="n">body</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="si">}</span><span class="s2">), most likely its "</span>
+                    <span class="s2">"once-a-day API token touch bug -- retrying once in "</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">RETRY_ON_404_DELAY_SECONDS</span><span class="si">}</span><span class="s2">s"</span>
+                <span class="p">)</span>
+                <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="n">RETRY_ON_404_DELAY_SECONDS</span><span class="p">)</span>
+                <span class="k">continue</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GoatCounter API request failed: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">code</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">reason</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">body</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">except</span> <span class="n">urllib</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">URLError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"GoatCounter API request failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">None</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">load_state</span><span class="p">():</span>
