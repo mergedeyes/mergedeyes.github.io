@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>.github/workflows/generate-project-pages.yml — Personal Website — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=6786ba3b" />
+  <link rel="stylesheet" href="../../styles.css?v=94847156" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -134,7 +134,15 @@
 <span class="normal">58</span>
 <span class="normal">59</span>
 <span class="normal">60</span>
-<span class="normal">61</span></pre></div></td><td class="code"><div><pre><span></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Generate project pages</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span></pre></div></td><td class="code"><div><pre><span></span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Generate project pages</span>
 
 <span class="nt">on</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">workflow_run</span><span class="p">:</span>
@@ -192,9 +200,17 @@
 <span class="w">      </span><span class="c1"># point of it. commit_and_push.sh rebases onto main before pushing</span>
 <span class="w">      </span><span class="c1"># (see its header for why), so a push landing mid-run doesn't fail</span>
 <span class="w">      </span><span class="c1"># this one.</span>
+<span class="w">      </span><span class="c1">#</span>
+<span class="w">      </span><span class="c1"># index.html is in the list because the generator also rewrites the</span>
+<span class="w">      </span><span class="c1"># language tags (&lt;span class="tag tag--lang"&gt;) on its project cards</span>
+<span class="w">      </span><span class="c1"># from GitHub's language stats - see "Language tags" in the</span>
+<span class="w">      </span><span class="c1"># generator's docstring. It only writes the file when a tag actually</span>
+<span class="w">      </span><span class="c1"># changed, so most runs commit nothing for it; and only those spans</span>
+<span class="w">      </span><span class="c1"># are touched, so -X theirs in commit_and_push.sh can't clobber a</span>
+<span class="w">      </span><span class="c1"># hand edit elsewhere in the file.</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Commit generated pages</span>
 <span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">          </span><span class="no">.github/scripts/commit_and_push.sh "chore: regenerate project pages" 'projects/*.html' .github/data/project-pages-cache.json</span>
+<span class="w">          </span><span class="no">.github/scripts/commit_and_push.sh "chore: regenerate project pages" 'projects/*.html' .github/data/project-pages-cache.json index.html</span>
 </pre></div></td></tr></table></div>
 
       </section>
