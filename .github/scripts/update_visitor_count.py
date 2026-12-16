@@ -41,6 +41,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.request
 import urllib.error
 import datetime
@@ -56,6 +57,32 @@ GOATCOUNTER_DOMAIN = "mergedeyes.goatcounter.com"
 # cover "how long can a day's count still be changing after it started" --
 # 3 days is generous headroom for that, not a meaningful history depth.
 LOOKBACK_DAYS = 3
+
+# GoatCounter answers the first authenticated API call that comes >= 24h
+# after the token was last used with `404 {"error":"not found"}`, and every
+# call after that (for the next 24h) normally. That was a third of all runs
+# failing by Dec 2026 (one failure per 24h, and GitHub only starts 2-3 of the
+# scheduled runs per day). Server-side cause, verified against GoatCounter's
+# source: auth() calls APIToken.Touch() once a day to bump last_used_at;
+# Touch() goes through zdb.Update(), which first runs APIToken.Defaults() --
+# an insert-time helper that resets the in-memory UserID to that of the
+# (not yet set) context user, i.e. 0. The UPDATE itself still succeeds (so
+# the 24h timer restarts), but auth() then looks up user 0, gets
+# sql.ErrNoRows, and zhttp renders that as a 404. Upstream issue for the
+# symptom: arp242/goatcounter#948 (also #925).
+#
+# Because the failing call has already bumped last_used_at, an immediate
+# second call skips Touch() and succeeds -- so ONE retry, and only on 404,
+# fully covers it. Not more: a second 404 in a row is not this bug any more
+# but something real (wrong GOATCOUNTER_DOMAIN, site deleted, ...) and should
+# fail loudly. Other errors (401/403 bad token, 5xx, network) aren't retried
+# either; none of them showed up in 3.5 months of run history, so retrying
+# them would only hide a new problem.
+#
+# The pause isn't required by the mechanism above (the UPDATE is done before
+# the 404 is sent), it's just cheap insurance in case goatcounter.com ever
+# reads from a lagging replica.
+RETRY_ON_404_DELAY_SECONDS = 2
 
 
 def fetch_recent_stats(token):
@@ -81,16 +108,32 @@ def fetch_recent_stats(token):
             "User-Agent": "mergedcloud-visitor-counter"
         },
     )
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            return json.load(resp).get("stats", [])
-    except urllib.error.HTTPError as e:
-        body = e.read().decode("utf-8", "replace")
-        print(f"GoatCounter API request failed: {e.code} {e.reason}\n{body}", file=sys.stderr)
-        return None
-    except urllib.error.URLError as e:
-        print(f"GoatCounter API request failed: {e}", file=sys.stderr)
-        return None
+    # Two attempts at most: the second exists only for GoatCounter's
+    # once-a-day 404 (see RETRY_ON_404_DELAY_SECONDS for why exactly one).
+    for attempt in (1, 2):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.load(resp).get("stats", [])
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")
+            if e.code == 404 and attempt == 1:
+                # stdout, not stderr, and worded as a note: this is the
+                # expected daily case, not a failure. Still logged so the
+                # retry stays visible in the Actions log (and so it's easy to
+                # tell once GoatCounter fixes it upstream -- this line would
+                # then stop appearing).
+                print(
+                    f"GoatCounter API returned 404 ({body.strip()}), most likely its "
+                    "once-a-day API token touch bug -- retrying once in "
+                    f"{RETRY_ON_404_DELAY_SECONDS}s"
+                )
+                time.sleep(RETRY_ON_404_DELAY_SECONDS)
+                continue
+            print(f"GoatCounter API request failed: {e.code} {e.reason}\n{body}", file=sys.stderr)
+            return None
+        except urllib.error.URLError as e:
+            print(f"GoatCounter API request failed: {e}", file=sys.stderr)
+            return None
 
 
 def load_state():
