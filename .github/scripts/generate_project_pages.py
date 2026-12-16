@@ -115,32 +115,39 @@ API_HEADERS_HTML = {**AUTH_HEADERS, "Accept": "application/vnd.github.html+json"
 API_HEADERS_RAW = {**AUTH_HEADERS, "Accept": "application/vnd.github.raw+json"}
 
 
-class InstrumentPanelStyle(Style):
+class ColortestStyle(Style):
     """Matches the site's own palette (see styles.css :root) instead of
-    importing a generic Pygments theme - keyword gold reuses --accent,
-    strings/types reuse --signal teal, everything else stays within
-    --text/--text-dim/--muted. No new hues introduced."""
-    background_color = "#151922"  # --surface
+    importing a generic Pygments theme: the dark terminal panel (--term-bg)
+    with the brighter --term-* variants of the six colortest hues -
+    keywords magenta, strings green, types/operators cyan, numbers yellow,
+    functions/builtins blue, tags red. No new hues introduced.
+
+    The formatter only emits CSS classes (no inline styles), so it's the
+    static `.highlight .x` rules in styles.css that actually color the
+    code; this class is the reference those rules were taken from. Change
+    both together."""
+    background_color = "#1F1D3A"  # --term-bg
     styles = {
-        Token:                  "#AEB6C2",  # --text-dim (default)
-        Comment:                "italic #7E8794",  # --muted
-        Comment.Preproc:        "italic #7E8794",
-        Keyword:                "bold #E3AC57",   # --accent
-        Keyword.Constant:       "#E3AC57",
-        Keyword.Declaration:    "bold #E3AC57",
-        Keyword.Type:           "#5FB8A6",        # --signal
-        Token.Literal.String:   "#5FB8A6",        # --signal
-        Token.Literal.String.Escape: "bold #5FB8A6",
-        Token.Literal.Number:   "#E9EDF2",        # --text
-        Name:                   "#E9EDF2",
-        Name.Function:          "#E9EDF2",
-        Name.Class:             "bold #5FB8A6",
-        Name.Builtin:           "#E3AC57",
-        Name.Decorator:         "#E3AC57",
-        Name.Attribute:         "#AEB6C2",
-        Operator:               "#AEB6C2",
-        Operator.Word:          "bold #E3AC57",
-        Punctuation:            "#7E8794",
+        Token:                  "#B5B2CE",        # --term-dim (default)
+        Comment:                "italic #8C89AA", # --term-muted
+        Comment.Preproc:        "italic #8C89AA",
+        Keyword:                "bold #DC9EFF",   # --term-magenta
+        Keyword.Constant:       "#DC9EFF",
+        Keyword.Declaration:    "bold #DC9EFF",
+        Keyword.Type:           "bold #5FDCE8",   # --term-cyan
+        Token.Literal.String:   "#6EE0A0",        # --term-green
+        Token.Literal.String.Escape: "bold #6EE0A0",
+        Token.Literal.Number:   "#FFD166",        # --term-yellow
+        Name:                   "#ECEAF7",        # --term-text
+        Name.Function:          "#8FB0FF",        # --term-blue
+        Name.Class:             "bold #5FDCE8",
+        Name.Builtin:           "#8FB0FF",
+        Name.Decorator:         "#FFD166",
+        Name.Attribute:         "#FFD166",
+        Name.Tag:               "#FF8A7F",        # --term-red
+        Operator:               "#5FDCE8",
+        Operator.Word:          "bold #DC9EFF",
+        Punctuation:            "#8C89AA",
     }
 
 
@@ -569,7 +576,7 @@ def fetch_highlighted_source(owner: str, repo: str, path: str) -> str:
     except ClassNotFound:
         lexer = TextLexer()
 
-    formatter = HtmlFormatter(cssclass="highlight", style=InstrumentPanelStyle, linenos="table")
+    formatter = HtmlFormatter(cssclass="highlight", style=ColortestStyle, linenos="table")
     return highlight(code, lexer, formatter)
 
 
