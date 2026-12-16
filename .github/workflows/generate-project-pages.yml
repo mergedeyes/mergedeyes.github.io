@@ -56,6 +56,14 @@ jobs:
       # point of it. commit_and_push.sh rebases onto main before pushing
       # (see its header for why), so a push landing mid-run doesn't fail
       # this one.
+      #
+      # index.html is in the list because the generator also rewrites the
+      # language tags (<span class="tag tag--lang">) on its project cards
+      # from GitHub's language stats - see "Language tags" in the
+      # generator's docstring. It only writes the file when a tag actually
+      # changed, so most runs commit nothing for it; and only those spans
+      # are touched, so -X theirs in commit_and_push.sh can't clobber a
+      # hand edit elsewhere in the file.
       - name: Commit generated pages
         run: |
-          .github/scripts/commit_and_push.sh "chore: regenerate project pages" 'projects/*.html' .github/data/project-pages-cache.json
+          .github/scripts/commit_and_push.sh "chore: regenerate project pages" 'projects/*.html' .github/data/project-pages-cache.json index.html
