@@ -25,7 +25,7 @@
   <link rel="webmention" href="https://webmention.io/mergedcloud.de/webmention" />
   <link rel="alternate" type="application/atom+xml" title="~/log" href="https://blog.mergedcloud.de/feed.xml" />
 
-  <link rel="stylesheet" href="styles.css?v=20261126" />
+  <link rel="stylesheet" href="styles.css?v=20261217" />
 
   <!-- Structured data for search engines / AI crawlers - see llms.txt,
        robots.txt, and sitemap.xml alongside this file for the rest of
@@ -55,7 +55,7 @@
   </script>
   <script data-goatcounter="https://mergedeyes.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="layout">
@@ -97,16 +97,31 @@
       <section class="hero" id="top">
         <p class="eyebrow">~/jan</p>
         <h1 class="hero__title">Building things<br />close to the metal.</h1>
-        <p class="hero__lead">
-          I'm a systems engineer and Rust developer. I care about the parts of a
-          system most people never see; the layers where reliability, performance,
-          and correctness are decided.
-        </p>
-        <p class="hero__lead">I live inside the shell and Sublime Text.</p>
-        <p class="statusline">
-          <span class="statusline__label">status</span>
-          <span class="statusline__value">shipping, learning, and building platforms<span class="cursor" aria-hidden="true"></span></span>
-        </p>
+        <div class="hero__text">
+          <p class="hero__lead">
+            I'm a systems engineer and Rust developer. I care about the parts of a
+            system most people never see; the layers where reliability, performance,
+            and correctness are decided.
+          </p>
+          <p class="hero__lead">I live inside the shell and in <a class="inline-link hue-blue" href="projects/mainframe.html">Mainframe</a>.</p>
+        </div>
+
+        <!-- neofetch-style card: the six color blocks at the bottom are the
+             site's whole palette, in the same order as the nav and the
+             sections below (see the hue assignment block in styles.css). -->
+        <figure class="term" aria-label="Quick facts, laid out like neofetch output in a terminal">
+          <p class="term__cmd"><span class="term__user">jan</span>@<span class="term__host">mergedcloud</span>:<span class="term__dir">~</span>$ neofetch</p>
+          <dl class="term__facts">
+            <dt>role</dt>   <dd>systems engineer</dd>
+            <dt>lang</dt>   <dd>Rust · Python · Bash</dd>
+            <dt>editor</dt> <dd>Sublime Text</dd>
+            <dt>home</dt>   <dd>the shell</dd>
+            <dt>status</dt> <dd>shipping, learning, and building platforms<span class="cursor" aria-hidden="true"></span></dd>
+          </dl>
+          <div class="term__blocks hue-cycle" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </figure>
       </section>
 
       <!-- ══════════════════════  PROJECTS  ══════════════════════ -->
@@ -116,7 +131,7 @@
           <h2 class="section__title">Projects</h2>
         </div>
 
-        <div class="cards">
+        <div class="cards hue-cycle">
           <article class="card reveal" data-href="projects/klar-stack.html" data-source-file="Klar/src/main.rs, Klar/migrations/*, Klar/src/*, klar-web/src/*">
             <div class="card__head">
               <div class="card__tags">
@@ -306,7 +321,7 @@
               <span class="license-badge">GPL-3.0</span>
             </div>
           </article>
-          <p>More on: <a class="link" href="https://github.com/mergedeyes">Github.com</a>.</p>
+          <p class="cards__more">More on: <a class="link" href="https://github.com/mergedeyes">Github.com</a>.</p>
         </div>
       </section>
 
@@ -442,30 +457,35 @@
           <h2 class="section__title">About Me</h2>
         </div>
 
-        <div class="prose reveal">
-          <p>
-            I work in IT systems engineering and I'm moving toward a DevOps role
-            where I still get to write real code. Rust is my primary language; I
-            reach for Python and Bash when the job calls for them.
-          </p>
-          <p>
-            I like understanding the <em>why</em> behind a design decision, not just
-            the how; and I'd rather sit with a hard problem than paper over it. Lately
-            that curiosity has been pulling me toward developing a socialmedia platform.
-          </p>
-          <p>
-            Outside of that, I run and maintain a few things of my own, and I'm always
-            happy to talk about systems, infrastructure, and the trade-offs underneath.
-          </p>
-          <p>
-            Apart from IT, my hobbies do include but are not limited to:
-          </p>
-          <ul>
-            <li>Doing city trips</li>
-            <li>Meeting new people</li>
-            <li>Listening to a lot of music</li>
-            <li>Meeting up with friends</li>
-          </ul>
+        <div class="about">
+          <div class="prose reveal">
+            <p>
+              I work in IT systems engineering and I'm moving toward a DevOps role
+              where I still get to write real code. Rust is my primary language; I
+              reach for Python and Bash when the job calls for them.
+            </p>
+            <p>
+              I like understanding the <em>why</em> behind a design decision, not just
+              the how; and I'd rather sit with a hard problem than paper over it. Lately
+              that curiosity has been pulling me toward developing a socialmedia platform.
+            </p>
+            <p>
+              Outside of that, I run and maintain a few things of my own, and I'm always
+              happy to talk about systems, infrastructure, and the trade-offs underneath.
+            </p>
+          </div>
+
+          <div class="hobbies reveal">
+            <p>
+              Apart from IT, my hobbies do include but are not limited to:
+            </p>
+            <ul class="hue-cycle">
+              <li>Doing city trips</li>
+              <li>Meeting new people</li>
+              <li>Listening to a lot of music</li>
+              <li>Meeting up with friends</li>
+            </ul>
+          </div>
         </div>
       </section>
 

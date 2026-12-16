@@ -9,25 +9,63 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <title>404 — not found</title>
+  <!-- Self-contained on purpose: GitHub Pages serves this file for ANY
+       missing path, at any depth, so a relative styles.css link would break
+       on e.g. /projects/foo/bar. The few tokens it needs are copied from
+       styles.css :root - keep them in step by hand. -->
   <style>
-    :root { --bg:#0E1116; --text:#E9EDF2; --muted:#7E8794; --accent:#E3AC57; }
+    :root {
+      --bg:#EFEDF8; --ink:#1F1D3A; --ink-dim:#4B4868;
+      --red:#FF6B5E; --yellow:#FFC23D; --green:#3CC97E; --cyan:#2CC3D2; --blue:#5C8BFF; --magenta:#C47BFF;
+      --blue-ink:#2B4DC2;
+      --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    }
     * { box-sizing: border-box; }
     body {
-      margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+      margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       display:flex; flex-direction:column; align-items:center; justify-content:center;
       gap:1rem; padding:2rem; text-align:center;
     }
-    .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color:var(--accent); font-size:.85rem; }
-    h1 { font-size:clamp(2.5rem,8vw,4rem); margin:0; letter-spacing:-0.02em; }
-    p { color:var(--muted); margin:0; }
-    a {
-      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color:var(--text); font-size:.85rem;
-      text-decoration:none; border-bottom:1px solid var(--accent); padding-bottom:2px; margin-top:.5rem;
+    /* The site's six color blocks - with one gone missing, which is the
+       whole joke: something that should be here isn't. */
+    .blocks { display:flex; gap:8px; margin-bottom:.9rem; }
+    /* clay lumps: highlight top-left, shade bottom-right (same recipe as
+       the hero's blocks in styles.css) */
+    .blocks span { width:2.6rem; height:1.8rem; border-radius:9px;
+      box-shadow: inset 2px 2px 4px rgba(255,255,255,.55), inset -2px -3px 5px rgba(0,0,0,.2), 0 8px 14px -8px rgba(31,29,58,.45); }
+    .blocks span:nth-child(1) { background:var(--red); }
+    .blocks span:nth-child(2) { background:var(--yellow); }
+    .blocks span:nth-child(3) { background:var(--green); }
+    /* the missing one: an empty dent pressed into the page */
+    .blocks span:nth-child(4) { box-shadow: inset 2px 3px 5px rgba(31,29,58,.18), inset -2px -2px 4px rgba(255,255,255,.9); }
+    .blocks span:nth-child(5) { background:var(--blue); }
+    .blocks span:nth-child(6) { background:var(--magenta); }
+    .code {
+      font-family:var(--mono); font-size:.8rem; font-weight:500;
+      color:var(--blue-ink); background:#E1E9FF; padding:.35rem .9rem; border-radius:999px; margin:0;
+      box-shadow: inset 2px 3px 5px rgba(255,255,255,.7), inset -2px -3px 6px rgba(43,77,194,.2), 0 6px 12px -5px rgba(43,77,194,.38);
     }
+    h1 {
+      font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+      font-size:clamp(3.5rem,12vw,6.5rem); font-weight:800; margin:0; letter-spacing:-0.04em; line-height:1;
+    }
+    p { color:var(--ink-dim); margin:0; }
+    /* "cd ~/" is a raised white clay button that presses in while held */
+    a {
+      font-family:var(--mono); color:var(--ink); font-size:.9rem; font-weight:600; text-decoration:none;
+      margin-top:.8rem; padding:.55rem 1.2rem; border-radius:999px; background:#fff;
+      box-shadow: inset 2px 3px 5px rgba(255,255,255,.7), inset -2px -3px 6px rgba(31,29,58,.14), 0 8px 16px -6px rgba(31,29,58,.35);
+      transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+    }
+    a:hover { transform: translateY(-2px); }
+    a:active { transform: translateY(1px); box-shadow: inset 2px 3px 5px rgba(31,29,58,.18), inset -2px -2px 4px rgba(255,255,255,.9); }
+    @media (prefers-reduced-motion: reduce) { a { transition:none; } a:hover, a:active { transform:none; } }
+    a:focus-visible { outline:2.5px solid var(--ink); outline-offset:3px; }
   </style>
 </head>
 <body>
+  <div class="blocks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <p class="code">error: path not found</p>
   <h1>404</h1>
   <p>This page doesn't exist.</p>
