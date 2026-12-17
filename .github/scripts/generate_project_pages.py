@@ -1056,7 +1056,7 @@ def render_tree_html(tree: dict, prefix: str, current_path: str, base: str) -> s
 # the page itself - on <=900px the tree is a static block above the code
 # (see styles.css), and the page jumping down to it on load would be its
 # own bug. It's inlined right after the <nav> (not in script.js, which
-# generated pages don't load) so it runs before the code below it is
+# only runs at the end of the page) so it runs before the code below it is
 # parsed and the tree never visibly flashes at the top first; the
 # render-blocking stylesheet in <head> guarantees layout is ready by then.
 FILE_TREE_SCROLL_SCRIPT = """<script>
@@ -1090,6 +1090,16 @@ FILE_TREE_SCROLL_SCRIPT = """<script>
 </script>"""
 
 
+# Every generated page ends by loading the site's script.js, the same one
+# index.html and the skill pages load, for the rail extract_rail() copies
+# in: on <=900px the rail is a top bar whose menu only opens through
+# script.js's toggle - without it the menu button did nothing on every
+# project, source and commit page (it was simply never loaded here). The
+# rest of script.js has nothing to act on on these pages (no .reveal
+# elements, no data-href cards) and is written to be a no-op then. It goes
+# at the end of <body> like on the hand-written pages: it runs straight
+# away and needs the rail to exist. Cache-busted with ASSET_VERSION like
+# styles.css, so it needs no manual ?v= bump here.
 PAGE_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1123,6 +1133,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
       </section>
     </main>
   </div>
+  <script src="../script.js?v={asset_version}"></script>
 </body>
 </html>
 """
@@ -1162,6 +1173,7 @@ SOURCE_PAGE_TEMPLATE = """<!DOCTYPE html>
       </section>
     </main>
   </div>
+  <script src="{up}script.js?v={asset_version}"></script>
 </body>
 </html>
 """
@@ -1200,6 +1212,7 @@ COMMITS_PAGE_TEMPLATE = """<!DOCTYPE html>
       </section>
     </main>
   </div>
+  <script src="../script.js?v={asset_version}"></script>
 </body>
 </html>
 """
