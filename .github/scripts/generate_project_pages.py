@@ -95,10 +95,11 @@ import requests
 from bs4 import BeautifulSoup
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
-from pygments.lexers import TextLexer, get_lexer_for_filename
+from pygments.lexer import bygroups, inherit, using
+from pygments.lexers import HtmlLexer, TextLexer, TypeScriptLexer, get_lexer_for_filename
 from pygments.style import Style
 from pygments.util import ClassNotFound
-from pygments.token import Comment, Keyword, Name, Operator, Punctuation, Token
+from pygments.token import Comment, Keyword, Name, Operator, Punctuation, String, Text, Token
 
 # Sits next to this file in .github/scripts/ - importable as-is, since
 # Python puts the running script's own directory first on sys.path.
@@ -128,6 +129,15 @@ README_FORMAT = 3
 # 2: links to repo files kept as blob URLs, made local by link_repo_files
 MARKDOWN_FORMAT = 2
 MARKDOWN_EXTENSIONS = (".md", ".markdown")
+# And for highlighted code, per file extension: the version of how files
+# with that extension get highlighted. A file is only reused from its
+# published page if its extension's entry is the same as on the build that
+# published it (recorded in the cache as "highlight_formats"), so a lexer
+# change re-fetches exactly the files it affects - every .svelte file in
+# every project, say - and nothing else. Extensions not listed are 0, so
+# adding one here never re-fetches the others.
+# .svelte 1: SvelteLexer (before: plain text - Pygments has no Svelte lexer)
+HIGHLIGHT_FORMATS = {".svelte": 1}
 # A language has to make up at least this share of a repo's code (by
 # bytes, as GitHub counts it) to get a tag. Without a floor every repo
 # collects a tail of incidental languages - a Dockerfile, an install
@@ -707,6 +717,108 @@ def link_repo_files(html: str, project: dict, nested: bool) -> str:
     return blob_re.sub(repl, html)
 
 
+# A balanced {...}, up to three levels deep - a Svelte template expression
+# such as {items.map((x) => ({ id: x }))} or {#each list as { id, name }}.
+# Single characters, not runs, in the repetitions: [^{}]+ inside (...)*
+# would make the match ambiguous, and an unclosed "{" would then backtrack
+# exponentially instead of just failing.
+SVELTE_EXPRESSION = r"\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
+# {#if ...}, {:else}, {/each}, {@html ...}, {@render ...}, {#snippet ...}
+SVELTE_BLOCK_TAG_RE = re.compile(r"(\s*)([#:/@][a-z]+)")
+_TYPESCRIPT_LEXER = TypeScriptLexer()
+
+
+def _svelte_expression(lexer, match):
+    """Lexes one {...} of a Svelte template: the braces as punctuation, a
+    leading block tag ({#each, {:else, {/if, {@render) as a keyword - so
+    code_nav.py can see `{#snippet name(...)}` define `name` - and
+    everything else as TypeScript, as one piece. Lexing it in one go
+    rather than through rules that stop at every brace is what keeps an
+    expression with its own braces in it (an arrow function returning an
+    object, a destructuring {#each}) tokenized as the TypeScript it is."""
+    start, text = match.start(), match.group(0)
+    yield start, Punctuation, "{"
+    inner, offset = text[1:-1], start + 1
+    tag = SVELTE_BLOCK_TAG_RE.match(inner)
+    if tag:
+        if tag.group(1):
+            yield offset, Text.Whitespace, tag.group(1)
+        yield offset + tag.start(2), Keyword, tag.group(2)
+        inner, offset = inner[tag.end():], offset + tag.end()
+    for index, token, value in _TYPESCRIPT_LEXER.get_tokens_unprocessed(inner):
+        yield offset + index, token, value
+    yield match.end() - 1, Punctuation, "}"
+
+
+class SvelteLexer(HtmlLexer):
+    """Svelte components (.svelte), which Pygments has no lexer for - they
+    used to be shown as plain text, so code navigation had no tokens to
+    work with either. A component is HTML with a <script> and a <style>,
+    so this is Pygments' own HtmlLexer with three changes:
+      - the <script> is TypeScript rather than JavaScript (`lang="ts"` is
+        the norm, and TypeScript lexes plain JavaScript just as well)
+      - every {...} in the markup is a TypeScript expression (see
+        _svelte_expression): text content ({count}), attribute values
+        (onclick={handler}, class="row {active ? 'on' : ''}"), and the
+        attribute shorthands ({value}, {...props})
+      - block tags ({#if}, {:else}, {/each}, {@render}) are keywords
+    <style> stays CSS, as in HtmlLexer. A "{" that doesn't close within
+    three levels of nesting just falls back to plain text, as before."""
+    name = "Svelte"
+    aliases = ["svelte"]
+    filenames = ["*.svelte"]
+
+    tokens = {
+        "root": [
+            (SVELTE_EXPRESSION, _svelte_expression),
+            (r"[^<&{]+", Text),
+            inherit,
+        ],
+        "tag": [
+            (SVELTE_EXPRESSION, _svelte_expression),
+            inherit,
+        ],
+        "attr": [
+            (SVELTE_EXPRESSION, _svelte_expression, "#pop"),
+            # A quoted value with an expression in it - plain quoted
+            # values are still the single String token HtmlLexer makes.
+            (r'"(?=[^"]*\{)', String, "attr-double"),
+            (r"'(?=[^']*\{)", String, "attr-single"),
+            inherit,
+        ],
+        "attr-double": [
+            (r'"', String, "#pop:2"),  # this state and "attr"
+            (SVELTE_EXPRESSION, _svelte_expression),
+            (r'[^"{]+|\{', String),
+        ],
+        "attr-single": [
+            (r"'", String, "#pop:2"),
+            (SVELTE_EXPRESSION, _svelte_expression),
+            (r"[^'{]+|\{", String),
+        ],
+        "script-content": [
+            (r"(<)(\s*)(/)(\s*)(script)(\s*)(>)",
+             bygroups(Punctuation, Text, Punctuation, Text, Name.Tag, Text, Punctuation), "#pop"),
+            (r".+?(?=<\s*/\s*script\s*>)", using(TypeScriptLexer)),
+            # no closing tag: same fallbacks as HtmlLexer's
+            (r".+?\n", using(TypeScriptLexer), "#pop"),
+            (r".+", using(TypeScriptLexer), "#pop"),
+        ],
+    }
+
+
+# Lexers this script brings along itself, for file types Pygments doesn't
+# know (get_lexer_for_filename would fall back to plain text for them).
+# A change to how one of these highlights needs a HIGHLIGHT_FORMATS bump
+# for its extension, or reused pages keep the old output.
+LOCAL_LEXERS = {".svelte": SvelteLexer}
+
+
+def file_extension(path: str) -> str:
+    """"src/App.svelte" -> ".svelte"; "Dockerfile" -> ""."""
+    return posixpath.splitext(path)[1].lower()
+
+
 def fetch_highlighted_source(owner: str, repo: str, path: str) -> str:
     """Fetches one file's raw content and returns it pre-highlighted as
     HTML (Pygments, at build time) - no client-side highlighter needed
@@ -723,7 +835,8 @@ def fetch_highlighted_source(owner: str, repo: str, path: str) -> str:
 
     code = resp.text
     try:
-        lexer = get_lexer_for_filename(path, code)
+        local = LOCAL_LEXERS.get(file_extension(path))
+        lexer = local() if local else get_lexer_for_filename(path, code)
     except ClassNotFound:
         lexer = TextLexer()
 
@@ -1336,7 +1449,7 @@ def write_code_nav_index(project: dict, files: list, pages: dict, highlighted_by
     return f"{path.name}?v={hashlib.sha256(text.encode('utf-8')).hexdigest()[:10]}"
 
 
-def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_html_nested: str, out_dir: Path, site_root: Path, blob_shas: dict, cached_files: dict, branch, markdown_current: bool) -> set:
+def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_html_nested: str, out_dir: Path, site_root: Path, blob_shas: dict, cached_files: dict, branch, markdown_current: bool, highlight_formats: dict) -> set:
     """Writes <slug>-source.html (and, for multiple files, <slug>-source/
     per-file pages plus a file-tree sidebar on every one of them).
 
@@ -1348,7 +1461,9 @@ def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_h
     cache) - so within one repo, only the files that actually changed
     get re-fetched, not the whole source browser at once. Markdown files
     additionally need markdown_current (last build used this
-    MARKDOWN_FORMAT) to be reused.
+    MARKDOWN_FORMAT) to be reused, and code files need their extension's
+    entry in highlight_formats (the HIGHLIGHT_FORMATS last build recorded
+    in the cache) to match this build's.
 
     Returns the set of resolved paths it wrote, so main() can tell
     cleanup_stale_files which files in projects/ are still current and
@@ -1365,7 +1480,15 @@ def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_h
     def get_highlighted(file_path: str, existing_page_path: Path) -> str:
         old_sha = cached_files.get(file_path)
         new_sha = blob_shas.get(file_path)
-        format_ok = markdown_current or not is_markdown(file_path)
+        if is_markdown(file_path):
+            format_ok = markdown_current
+        else:
+            # Missing on both sides means 0 == 0, so an extension that has
+            # never been bumped keeps being reused - and so does every file
+            # of a cache entry written before highlight_formats existed,
+            # except the extensions listed in HIGHLIGHT_FORMATS.
+            ext = file_extension(file_path)
+            format_ok = highlight_formats.get(ext, 0) == HIGHLIGHT_FORMATS.get(ext, 0)
         if old_sha and new_sha and old_sha == new_sha and format_ok:
             cached = extract_highlighted(existing_page_path)
             if cached is not None:
@@ -1604,7 +1727,8 @@ def main():
 
         if files:
             markdown_current = cache_entry.get("markdown_format") == MARKDOWN_FORMAT
-            written |= generate_source_pages(project, files, rail_html_top, rail_html_nested, PROJECTS_DIR, SITE_ROOT, blob_shas, cached_files, default_branch, markdown_current)
+            highlight_formats = cache_entry.get("highlight_formats", {})
+            written |= generate_source_pages(project, files, rail_html_top, rail_html_nested, PROJECTS_DIR, SITE_ROOT, blob_shas, cached_files, default_branch, markdown_current, highlight_formats)
 
         if commit_count and commit_cards_html is not None:
             commits_page = render_commits_page(project, rail_html_top, commit_cards_html)
@@ -1624,6 +1748,7 @@ def main():
                 "pushed_at": pushed_at,
                 "readme_format": README_FORMAT,
                 "markdown_format": MARKDOWN_FORMAT,
+                "highlight_formats": HIGHLIGHT_FORMATS,
                 "source_entries": project["source_entries"],
                 "files": blob_shas,
                 "source_entries_format": SOURCE_ENTRIES_FORMAT,
