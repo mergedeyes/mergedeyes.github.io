@@ -218,6 +218,9 @@
 
     function nameOf(tok) {
       if (family === "css") return tok.cls === "nv" && CSS_VAR_RE.test(tok.text) ? tok.text : null;
+      // A tag name only when capitalized: <Chart /> is a component, <span>
+      // an HTML element (Tok.is_ident in code_nav.py, same rule).
+      if (tok.cls === "nt" && !/^[A-Z]/.test(tok.text)) return null;
       return IDENT_CLASSES[tok.cls] && IDENT_RE.test(tok.text) ? norm(tok.text) : null;
     }
 

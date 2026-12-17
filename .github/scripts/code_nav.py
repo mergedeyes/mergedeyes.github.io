@@ -44,6 +44,7 @@ need to invalidate any cache - the index is rebuilt from scratch on every
 run anyway.
 """
 import json
+import posixpath
 import re
 from html import unescape
 
@@ -53,12 +54,16 @@ INDEX_FORMAT = 1
 # File extension -> language family. Names are only matched within one
 # family: a SQL table called `users` mustn't become the "definition" of
 # every Rust variable called `users`. JavaScript and TypeScript share one,
-# since they import each other freely. A file whose extension isn't here
-# still gets line anchors from code-nav.js, just no symbols.
+# since they import each other freely - and Svelte components with them:
+# their <script> and template expressions are TypeScript (see SvelteLexer
+# in generate_project_pages.py), importing from .ts files and imported by
+# them. A file whose extension isn't here still gets line anchors from
+# code-nav.js, just no symbols.
 FAMILIES = {
     ".rs": "rust",
     ".ts": "ts", ".tsx": "ts", ".mts": "ts", ".cts": "ts",
     ".js": "ts", ".jsx": "ts", ".mjs": "ts", ".cjs": "ts",
+    ".svelte": "ts",
     ".py": "python",
     ".java": "java",
     ".sql": "sql",
@@ -66,6 +71,10 @@ FAMILIES = {
     ".proto": "proto",
     ".wgsl": "wgsl",
 }
+
+# File types whose files each define one component, named after the file
+# (see component_name).
+COMPONENT_EXTENSIONS = (".svelte",)
 
 # SQL identifiers are case-insensitive (unquoted ones, which is all these
 # migrations use) - `CREATE TABLE Users` defines `users` too. Names in such
@@ -82,6 +91,11 @@ CASE_INSENSITIVE = ("sql",)
 # lexer calls Result/Option/String builtins even when the repo defines its
 # own `type Result<T> = ...`. Neither causes false hits: a token only
 # becomes a reference when a definition with its exact name exists.
+# Name.Tag ("nt") is a JSX/Svelte tag name, and counts only capitalized
+# (see is_ident): `<ActionLayer />` uses a component, while `<span>` or
+# `<label>` is a plain HTML element - both JSX and Svelte draw the line
+# exactly there - that would otherwise "use" every variable called
+# `label`, which in a Svelte project with forms is hundreds of false hits.
 IDENT_CLASSES = frozenset({
     "n", "nx", "nf", "fm", "nc", "nn", "nv", "no", "nl", "py",
     "vc", "vg", "vi", "vm", "nt", "nb", "kt", "ne",
@@ -127,6 +141,8 @@ class Tok:
         self.is_def = False
 
     def is_ident(self, name_re=IDENT_RE):
+        if self.cls == "nt" and not self.text[:1].isupper():
+            return False
         return self.cls in IDENT_CLASSES and bool(name_re.match(self.text))
 
 
@@ -226,7 +242,7 @@ class _Frame:
         self.parens = parens
 
 
-def _brace_defs(sig: list, keywords: dict, containers: set, skip=(), top_level_vars=(),
+def _brace_defs(sig: list, keywords: dict, containers: set, skip=(), top_level_vars=(), aliases=(),
                 rust_impl=False, class_methods=False, object_members=False, trust_nf=False):
     """The shared walker for the brace languages (Rust, TypeScript/JS,
     Java, WGSL, protobuf). Tracks open braces so a definition knows what
@@ -237,6 +253,10 @@ def _brace_defs(sig: list, keywords: dict, containers: set, skip=(), top_level_v
       top_level_vars  - keywords that define something only at the top
                         level of the file (`const` in TypeScript - the same
                         word inside a function is a local variable)
+      aliases         - keywords that only define when an "=" (or a
+                        generic's "<") follows the name: TypeScript's
+                        `type X = ...` - while in `import { type X }` the
+                        same keyword only marks an import as type-only
       rust_impl       - `impl [Trait for] Type {` makes Type the container
       class_methods   - `name(` directly in a class body is a method (TS)
       object_members  - `key:` directly in a top-level `const X = {` is a
@@ -351,6 +371,8 @@ def _brace_defs(sig: list, keywords: dict, containers: set, skip=(), top_level_v
             if j is None:
                 continue
             name_tok = sig[j]
+            if text in aliases and not (j + 1 < len(sig) and sig[j + 1].text.startswith(("=", "<"))):
+                continue
             if kind == "fn" and top is not None and top.name:
                 kind = "method"
             defs.append((name_tok, kind, top.name if top is not None else ""))
@@ -406,6 +428,9 @@ def _defs_rust(sig):
 TS_KEYWORDS = {
     "function": "function", "class": "class", "interface": "interface", "type": "type",
     "enum": "enum", "const": "const", "let": "let", "var": "var",
+    # Svelte's `{#snippet row(item)}` defines a piece of template that
+    # `{@render row(x)}` uses - the block tag is one keyword token there.
+    "#snippet": "snippet",
 }
 TS_MODIFIERS = ("*", "async", "static", "public", "private", "protected", "readonly",
                 "override", "abstract", "get", "set", "declare")
@@ -413,7 +438,8 @@ TS_MODIFIERS = ("*", "async", "static", "public", "private", "protected", "reado
 
 def _defs_ts(sig):
     return _brace_defs(sig, TS_KEYWORDS, containers={"class", "enum"}, skip=TS_MODIFIERS,
-                       top_level_vars=("const", "let", "var"), class_methods=True, object_members=True)
+                       top_level_vars=("const", "let", "var"), aliases=("type",),
+                       class_methods=True, object_members=True)
 
 
 JAVA_KEYWORDS = {"class": "class", "interface": "interface", "enum": "enum", "record": "record"}
@@ -626,6 +652,21 @@ def _ref_name(tok: Tok, family: str):
     return tok.text.lower() if family in CASE_INSENSITIVE else tok.text
 
 
+def component_name(path: str):
+    """The component a single-file component defines, named after its
+    file: web/src/lib/ActionLayer.svelte is `ActionLayer` - that's the
+    name `import ActionLayer from './ActionLayer.svelte'` binds and
+    `<ActionLayer />` uses (a capitalized Name.Tag, see Tok.is_ident). Only
+    capitalized names, as Svelte requires of components: lowercase file
+    names are things like SvelteKit's +page.svelte routes, which nothing
+    refers to by name."""
+    base = posixpath.basename(path)
+    stem, ext = posixpath.splitext(base)
+    if ext.lower() in COMPONENT_EXTENSIONS and IDENT_RE.match(stem) and stem[0].isupper():
+        return stem
+    return None
+
+
 def build_index(files: list, pages: dict, highlighted_by_file: dict) -> dict:
     """Builds one project's code-navigation index.
 
@@ -663,6 +704,12 @@ def build_index(files: list, pages: dict, highlighted_by_file: dict) -> dict:
         tokens, lines = result
         sig = significant(tokens)
         parsed[fi] = (family, sig)
+        component = component_name(path)
+        if component:
+            # Defined by the file itself, not by any token in it, so
+            # there's no name token to mark - it simply points at line 1.
+            defs.setdefault(family, {}).setdefault(component, []).append(
+                [fi, 1, "component", "", posixpath.basename(path)])
         for tok, kind, container in RULES[family](sig):
             tok.is_def = True
             name = tok.text.lower() if family in CASE_INSENSITIVE else tok.text
