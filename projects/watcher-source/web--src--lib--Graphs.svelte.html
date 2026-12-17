@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/Graphs.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/Graphs.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/Graphs.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -216,153 +216,153 @@
 <span class="normal">139</span>
 <span class="normal">140</span>
 <span class="normal">141</span>
-<span class="normal">142</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- The graphs panel of a service: one chart per series, with time ranges. --&gt;
-&lt;script lang="ts"&gt;
-	import type { Snippet } from 'svelte';
-	import { api, ApiError, type Series } from './api.ts';
-	import Chart from './Chart.svelte';
-	import { live } from './live.svelte.ts';
+<span class="normal">142</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- The graphs panel of a service: one chart per series, with time ranges. --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Snippet</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">ApiError</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Series</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Chart</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./Chart.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./live.svelte.ts'</span><span class="p">;</span>
 
-	interface Props {
-		host: string;
-		service: string;
-		/** Changes when new data may be there. */
-		tick: number;
-		/** Extra controls in the panel title, e.g. a service picker. */
-		controls?: Snippet;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Changes when new data may be there. */</span>
+<span class="w">		</span><span class="nx">tick</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Extra controls in the panel title, e.g. a service picker. */</span>
+<span class="w">		</span><span class="nx">controls?</span><span class="o">:</span><span class="w"> </span><span class="kt">Snippet</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { host, service, tick, controls }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">service</span><span class="p">,</span><span class="w"> </span><span class="nx">tick</span><span class="p">,</span><span class="w"> </span><span class="nx">controls</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let series = $state&lt;Series[]&gt;([]);
-	/** Set when the hub has no database: there is no history to show. */
-	let noHistory = $state(false);
-	/** Time ranges for the graphs, in seconds. */
-	const RANGES: [string, number][] = [
-		['30s', 30],
-		['1m', 60],
-		['5m', 300],
-		['15m', 900],
-		['30m', 1800],
-		['1h', 3600],
-		['6h', 21600],
-		['24h', 86400],
-		['7d', 604800],
-		['30d', 2592000]
-	];
-	const DEFAULT_MAX = 900;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">series</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Series</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="cm">/** Set when the hub has no database: there is no history to show. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">noHistory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** Time ranges for the graphs, in seconds. */</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">RANGES</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">][]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'30s'</span><span class="p">,</span><span class="w"> </span><span class="mf">30</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'1m'</span><span class="p">,</span><span class="w"> </span><span class="mf">60</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'5m'</span><span class="p">,</span><span class="w"> </span><span class="mf">300</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'15m'</span><span class="p">,</span><span class="w"> </span><span class="mf">900</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'30m'</span><span class="p">,</span><span class="w"> </span><span class="mf">1800</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'1h'</span><span class="p">,</span><span class="w"> </span><span class="mf">3600</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'6h'</span><span class="p">,</span><span class="w"> </span><span class="mf">21600</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'24h'</span><span class="p">,</span><span class="w"> </span><span class="mf">86400</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'7d'</span><span class="p">,</span><span class="w"> </span><span class="mf">604800</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'30d'</span><span class="p">,</span><span class="w"> </span><span class="mf">2592000</span><span class="p">]</span>
+<span class="w">	</span><span class="p">];</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">DEFAULT_MAX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">900</span><span class="p">;</span>
 
-	/** Range picked by the user; null means automatic. */
-	let chosen = $state&lt;string | null&gt;(null);
+<span class="w">	</span><span class="cm">/** Range picked by the user; null means automatic. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">chosen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
 
-	/** When the oldest sample of this service was taken (ms), null without data. */
-	let oldest = $derived.by(() =&gt; {
-		const times = series.map((s) =&gt; (s.first ? Date.parse(s.first) : NaN)).filter((t) =&gt; !isNaN(t));
-		return times.length &gt; 0 ? Math.min(...times) : null;
-	});
+<span class="w">	</span><span class="cm">/** When the oldest sample of this service was taken (ms), null without data. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">oldest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">.</span><span class="nx">by</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">times</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">first</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">first</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">NaN</span><span class="p">)).</span><span class="nx">filter</span><span class="p">((</span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="o">!</span><span class="nb">isNaN</span><span class="p">(</span><span class="nx">t</span><span class="p">));</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">times</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(...</span><span class="nx">times</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// The smallest range holding all data. Larger ones would show the same
-	// samples in coarser buckets, so they are disabled.
-	let cover = $derived.by(() =&gt; {
-		const span = oldest === null ? 0 : (live.now - oldest) / 1000;
-		return RANGES.find(([, secs]) =&gt; secs &gt;= span) ?? RANGES[RANGES.length - 1]!;
-	});
+<span class="w">	</span><span class="c1">// The smallest range holding all data. Larger ones would show the same</span>
+<span class="w">	</span><span class="c1">// samples in coarser buckets, so they are disabled.</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">cover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">.</span><span class="nx">by</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">span</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">oldest</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">live</span><span class="p">.</span><span class="nx">now</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">oldest</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">RANGES</span><span class="p">.</span><span class="nx">find</span><span class="p">(([,</span><span class="w"> </span><span class="nx">secs</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">secs</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="nx">span</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">RANGES</span><span class="p">[</span><span class="nx">RANGES</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">]</span><span class="o">!</span><span class="p">;</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function enabled(secs: number) {
-		return oldest !== null &amp;&amp; secs &lt;= cover[1];
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">enabled</span><span class="p">(</span><span class="nx">secs</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">oldest</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">secs</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">cover</span><span class="p">[</span><span class="mf">1</span><span class="p">];</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let range = $derived.by(() =&gt; {
-		const pick = RANGES.find(([label]) =&gt; label === chosen);
-		if (pick &amp;&amp; enabled(pick[1])) return pick;
-		// Automatic: all data, but no more than 15m.
-		return cover[1] &lt;= DEFAULT_MAX ? cover : RANGES.find(([, secs]) =&gt; secs === DEFAULT_MAX)!;
-	});
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">.</span><span class="nx">by</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">pick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">RANGES</span><span class="p">.</span><span class="nx">find</span><span class="p">(([</span><span class="nx">label</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">label</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">chosen</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">pick</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">enabled</span><span class="p">(</span><span class="nx">pick</span><span class="p">[</span><span class="mf">1</span><span class="p">]))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">pick</span><span class="p">;</span>
+<span class="w">		</span><span class="c1">// Automatic: all data, but no more than 15m.</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">cover</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">DEFAULT_MAX</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">cover</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">RANGES.find</span><span class="p">(([,</span><span class="w"> </span><span class="nx">secs</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">secs</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">DEFAULT_MAX</span><span class="p">)</span><span class="o">!</span><span class="p">;</span>
+<span class="w">	</span><span class="p">});</span>
 
-	$effect(() =&gt; {
-		// Again after a reload: the thresholds may have changed.
-		void live.reloads;
-		const [h, s] = [host, service];
-		api.series(h, s).then(
-			(list) =&gt; (series = list),
-			(e) =&gt; (noHistory = e instanceof ApiError &amp;&amp; e.noDatabase)
-		);
-	});
-&lt;/script&gt;
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="c1">// Again after a reload: the thresholds may have changed.</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">reloads</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">h</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">service</span><span class="p">];</span>
+<span class="w">		</span><span class="nx">api</span><span class="p">.</span><span class="nx">series</span><span class="p">(</span><span class="nx">h</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">list</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">series</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">list</span><span class="p">),</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">noHistory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">noDatabase</span><span class="p">)</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;section class="panel"&gt;
-	&lt;div class="panel-title"&gt;
+<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>
 		Graphs
-		{@render controls?.()}
-		{#if !noHistory &amp;&amp; series.length &gt; 0}
-			&lt;span class="ranges" role="group" aria-label="Time range"&gt;
-				{#each RANGES as [label, secs] (label)}
-					&lt;button
-						type="button"
-						aria-pressed={range[0] === label}
-						disabled={!enabled(secs)}
-						title={enabled(secs) ? undefined : 'Not enough data'}
-						onclick={() =&gt; (chosen = label)}&gt;{label}&lt;/button
-					&gt;
-				{/each}
-			&lt;/span&gt;
-		{/if}
-	&lt;/div&gt;
-	{#if noHistory}
-		&lt;div class="empty"&gt;No database configured.&lt;/div&gt;
-	{:else if series.length === 0}
-		&lt;div class="empty"&gt;No performance data.&lt;/div&gt;
-	{:else}
-		&lt;div class="graphs"&gt;
-			{#each series as s (s.id)}
-				&lt;Chart series={s} range={range[0]} rangeSecs={range[1]} {tick} /&gt;
-			{/each}
-		&lt;/div&gt;
-	{/if}
-&lt;/section&gt;
+		<span class="p">{</span><span class="k">@render</span><span class="w"> </span><span class="nx">controls</span><span class="o">?</span><span class="p">.()}</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">noHistory</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"ranges"</span> <span class="na">role</span><span class="o">=</span><span class="s">"group"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Time range"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">RANGES</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">[</span><span class="nx">label</span><span class="p">,</span><span class="w"> </span><span class="nx">secs</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nx">label</span><span class="p">)}</span>
+					<span class="p">&lt;</span><span class="nt">button</span>
+						<span class="na">type</span><span class="o">=</span><span class="s">"button"</span>
+						<span class="na">aria-pressed</span><span class="o">=</span><span class="p">{</span><span class="nx">range</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">label</span><span class="p">}</span>
+						<span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">enabled</span><span class="p">(</span><span class="nx">secs</span><span class="p">)}</span>
+						<span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">enabled</span><span class="p">(</span><span class="nx">secs</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Not enough data'</span><span class="p">}</span>
+						<span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">chosen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">label</span><span class="p">)}&gt;{</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">button</span>
+					<span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">noHistory</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;</span>No database configured.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;</span>No performance data.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"graphs"</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">series</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">id</span><span class="p">)}</span>
+				<span class="p">&lt;</span><span class="nt">Chart</span> <span class="na">series</span><span class="o">=</span><span class="p">{</span><span class="nx">s</span><span class="p">}</span> <span class="na">range</span><span class="o">=</span><span class="p">{</span><span class="nx">range</span><span class="p">[</span><span class="mf">0</span><span class="p">]}</span> <span class="na">rangeSecs</span><span class="o">=</span><span class="p">{</span><span class="nx">range</span><span class="p">[</span><span class="mf">1</span><span class="p">]}</span> <span class="p">{</span><span class="nx">tick</span><span class="p">}</span> <span class="p">/&gt;</span>
+			<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.ranges {
-		display: inline-flex;
-		flex-wrap: wrap;
-		gap: 2px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">ranges</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.ranges button {
-		font: inherit;
-		font-size: 11px;
-		font-weight: 600;
-		padding: 2px 7px;
-		color: var(--muted);
-		background: var(--panel);
-		border: 1px solid var(--line);
-		border-radius: 3px;
-		cursor: pointer;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">ranges</span><span class="w"> </span><span class="nt">button</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font</span><span class="p">:</span><span class="w"> </span><span class="kc">inherit</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">7</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.ranges button[aria-pressed='true'] {
-		background: var(--link);
-		border-color: var(--link);
-		color: #fff;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">ranges</span><span class="w"> </span><span class="nt">button</span><span class="o">[</span><span class="nt">aria-pressed</span><span class="o">=</span><span class="s1">'true'</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.ranges button:disabled {
-		opacity: 0.35;
-		cursor: not-allowed;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">ranges</span><span class="w"> </span><span class="nt">button</span><span class="p">:</span><span class="nd">disabled</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">opacity</span><span class="p">:</span><span class="w"> </span><span class="mf">0.35</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">not-allowed</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.graphs {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
-		gap: 12px;
-		padding: 12px;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">graphs</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="kc">auto</span><span class="nv">-fill</span><span class="p">,</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="nf">min</span><span class="p">(</span><span class="mi">100</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="mi">480</span><span class="kt">px</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">));</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

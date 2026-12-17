@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/HostServices.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/HostServices.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/HostServices.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -304,241 +304,241 @@
 <span class="normal">227</span>
 <span class="normal">228</span>
 <span class="normal">229</span>
-<span class="normal">230</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { untrack } from 'svelte';
-	import Combobox from '#lib/Combobox.svelte';
-	import { SERVICE_ROW_KEYS, type ServiceRow } from '#lib/schema.ts';
-	import type { Suggest } from '#lib/suggest.ts';
+<span class="normal">230</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">untrack</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Combobox</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Combobox.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">SERVICE_ROW_KEYS</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">ServiceRow</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/schema.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Suggest</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/suggest.ts'</span><span class="p">;</span>
 
-	interface Props {
-		rows: ServiceRow[];
-		/** Where each row comes from: `servicegroup linux`, `host check`, ... */
-		from: (row: ServiceRow) =&gt; string;
-		/** The interval that applies when the row sets none. */
-		interval: (name: string) =&gt; string;
-		/** The entries as written, for keys the form doesn't show. */
-		written: Record&lt;string, unknown&gt;;
-		suggest: Suggest;
-		/** A row to open and scroll to (`?focus=` from a service page). */
-		focus: string | null;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">rows</span><span class="o">:</span><span class="w"> </span><span class="kt">ServiceRow</span><span class="p">[];</span>
+<span class="w">		</span><span class="cm">/** Where each row comes from: `servicegroup linux`, `host check`, ... */</span>
+<span class="w">		</span><span class="kr">from</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">row</span><span class="o">:</span><span class="w"> </span><span class="kt">ServiceRow</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** The interval that applies when the row sets none. */</span>
+<span class="w">		</span><span class="nx">interval</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** The entries as written, for keys the form doesn't show. */</span>
+<span class="w">		</span><span class="nx">written</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">unknown</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">suggest</span><span class="o">:</span><span class="w"> </span><span class="kt">Suggest</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** A row to open and scroll to (`?focus=` from a service page). */</span>
+<span class="w">		</span><span class="nx">focus</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { rows = $bindable(), from, interval, written, suggest, focus }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$bindable</span><span class="p">(),</span><span class="w"> </span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="nx">interval</span><span class="p">,</span><span class="w"> </span><span class="nx">written</span><span class="p">,</span><span class="w"> </span><span class="nx">suggest</span><span class="p">,</span><span class="w"> </span><span class="nx">focus</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	// Opened once, when the page opens with a focus; later the user decides.
-	let open = $state&lt;string[]&gt;(untrack(() =&gt; (focus ? [focus] : [])));
+<span class="w">	</span><span class="c1">// Opened once, when the page opens with a focus; later the user decides.</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">untrack</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">focus</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[</span><span class="nx">focus</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[])));</span>
 
-	function toggle(name: string) {
-		open = open.includes(name) ? open.filter((n) =&gt; n !== name) : [...open, name];
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">toggle</span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">open</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">open</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[...</span><span class="nx">open</span><span class="p">,</span><span class="w"> </span><span class="nx">name</span><span class="p">];</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** How many settings a row has, for the closed row. */
-	function count(row: ServiceRow): number {
-		return (row.interval.trim() ? 1 : 0) + row.vars.filter(([k]) =&gt; k.trim()).length + row.thresholds.filter(([m]) =&gt; m.trim()).length;
-	}
+<span class="w">	</span><span class="cm">/** How many settings a row has, for the closed row. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">count</span><span class="p">(</span><span class="nx">row</span><span class="o">:</span><span class="w"> </span><span class="kt">ServiceRow</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">interval</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">vars</span><span class="p">.</span><span class="nx">filter</span><span class="p">(([</span><span class="nx">k</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">k</span><span class="p">.</span><span class="nx">trim</span><span class="p">()).</span><span class="nx">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">thresholds</span><span class="p">.</span><span class="nx">filter</span><span class="p">(([</span><span class="nx">m</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">trim</span><span class="p">()).</span><span class="nx">length</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Keys of the entry the form doesn't show: kept as written. */
-	function kept(row: ServiceRow): string[] {
-		const entry = written[row.orig];
-		if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) return [];
-		return Object.keys(entry).filter((k) =&gt; !SERVICE_ROW_KEYS.includes(k));
-	}
+<span class="w">	</span><span class="cm">/** Keys of the entry the form doesn't show: kept as written. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">kept</span><span class="p">(</span><span class="nx">row</span><span class="o">:</span><span class="w"> </span><span class="kt">ServiceRow</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">written</span><span class="p">[</span><span class="nx">row</span><span class="p">.</span><span class="nx">orig</span><span class="p">];</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">entry</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'object'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">entry</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">entry</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">entry</span><span class="p">).</span><span class="nx">filter</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="o">!</span><span class="nx">SERVICE_ROW_KEYS</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">k</span><span class="p">));</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const DURATIONS = ['30s', '1m', '2m', '5m', '10m', '15m', '30m', '1h'];
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">DURATIONS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'30s'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1m'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2m'</span><span class="p">,</span><span class="w"> </span><span class="s1">'5m'</span><span class="p">,</span><span class="w"> </span><span class="s1">'10m'</span><span class="p">,</span><span class="w"> </span><span class="s1">'15m'</span><span class="p">,</span><span class="w"> </span><span class="s1">'30m'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1h'</span><span class="p">];</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="table"&gt;
-	{#if rows.length === 0}
-		&lt;p class="muted none"&gt;No services yet: add some above.&lt;/p&gt;
-	{:else}
-		&lt;div class="row head"&gt;&lt;span&gt;Service&lt;/span&gt;&lt;span&gt;From&lt;/span&gt;&lt;span&gt;Enabled&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
-	{/if}
-	{#each rows as row (row.name)}
-		{@const isOpen = open.includes(row.name)}
-		&lt;div class="item" class:focused={focus === row.name}&gt;
-			&lt;div class="row"&gt;
-				&lt;button type="button" class="name mono" aria-expanded={isOpen} onclick={() =&gt; toggle(row.name)}&gt;
-					&lt;span class="caret"&gt;{isOpen ? '▾' : '▸'}&lt;/span&gt;{row.name}
-					{#if count(row) &gt; 0}&lt;span class="set"&gt;{count(row)} set&lt;/span&gt;{/if}
-				&lt;/button&gt;
-				&lt;span class="from muted"&gt;{from(row)}&lt;/span&gt;
-				&lt;select bind:value={row.enabled} aria-label="Enabled on this host"&gt;
-					&lt;option value=""&gt;—&lt;/option&gt;
-					&lt;option value="yes"&gt;yes&lt;/option&gt;
-					&lt;option value="no"&gt;no&lt;/option&gt;
-				&lt;/select&gt;
-				{#if row.own}
-					&lt;button type="button" class="btn" aria-label="Remove {row.name}" title="Remove from this host"
-						onclick={() =&gt; (rows = rows.filter((r) =&gt; r !== row))}&gt;×&lt;/button&gt;
-				{:else}
-					&lt;span&gt;&lt;/span&gt;
-				{/if}
-			&lt;/div&gt;
-			{#if isOpen}
-				&lt;div class="settings"&gt;
-					&lt;label for="hs-{row.name}-interval"&gt;Check Interval&lt;/label&gt;
-					&lt;div&gt;
-						&lt;Combobox id="hs-{row.name}-interval" mono placeholder={interval(row.name)} bind:value={row.interval} options={DURATIONS} /&gt;
-					&lt;/div&gt;
-					&lt;span class="label"&gt;Variables&lt;/span&gt;
-					&lt;div class="rows"&gt;
-						{#each row.vars as v, i (i)}
-							&lt;div class="pair two"&gt;
-								&lt;Combobox mono placeholder="name" bind:value={v[0]} label="Variable name" options={suggest.varNames()} /&gt;
-								&lt;Combobox mono placeholder="value" bind:value={v[1]} label="Variable value" options={suggest.varValues(v[0])} /&gt;
-								&lt;button type="button" class="btn" aria-label="Remove" onclick={() =&gt; (row.vars = row.vars.filter((_, j) =&gt; j !== i))}&gt;×&lt;/button&gt;
-							&lt;/div&gt;
-						{/each}
-						&lt;button type="button" class="btn small" onclick={() =&gt; (row.vars = [...row.vars, ['', '']])}&gt;Add variable&lt;/button&gt;
-					&lt;/div&gt;
-					&lt;span class="label"&gt;Thresholds&lt;/span&gt;
-					&lt;div class="rows"&gt;
-						{#each row.thresholds as t, i (i)}
-							&lt;div class="pair three"&gt;
-								&lt;Combobox mono placeholder="metric" bind:value={t[0]} label="Metric" options={suggest.metrics()} /&gt;
-								&lt;Combobox mono placeholder="warn, e.g. &gt; 100" bind:value={t[1]} label="Warning" options={suggest.thresholds()} /&gt;
-								&lt;Combobox mono placeholder="crit, e.g. &gt; 500" bind:value={t[2]} label="Critical" options={suggest.thresholds()} /&gt;
-								&lt;button type="button" class="btn" aria-label="Remove" onclick={() =&gt; (row.thresholds = row.thresholds.filter((_, j) =&gt; j !== i))}&gt;×&lt;/button&gt;
-							&lt;/div&gt;
-						{/each}
-						&lt;button type="button" class="btn small" onclick={() =&gt; (row.thresholds = [...row.thresholds, ['', '', '']])}&gt;Add threshold&lt;/button&gt;
-					&lt;/div&gt;
-					{#if kept(row).length &gt; 0}
-						&lt;p class="muted kept"&gt;Also set in the file, kept as written: &lt;span class="mono"&gt;{kept(row).join(', ')}&lt;/span&gt;&lt;/p&gt;
-					{/if}
-				&lt;/div&gt;
-			{/if}
-		&lt;/div&gt;
-	{/each}
-&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"table"</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">rows</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted none"</span><span class="p">&gt;</span>No services yet: add some above.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"row head"</span><span class="p">&gt;&lt;</span><span class="nt">span</span><span class="p">&gt;</span>Service<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;</span><span class="nt">span</span><span class="p">&gt;</span>From<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;</span><span class="nt">span</span><span class="p">&gt;</span>Enabled<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">rows</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">row</span><span class="w"> </span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span>
+		<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">isOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">open</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"item"</span> <span class="na">class:focused</span><span class="o">=</span><span class="p">{</span><span class="nx">focus</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">}&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"row"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"name mono"</span> <span class="na">aria-expanded</span><span class="o">=</span><span class="p">{</span><span class="nx">isOpen</span><span class="p">}</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">toggle</span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">)}&gt;</span>
+					<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"caret"</span><span class="p">&gt;{</span><span class="nx">isOpen</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'▾'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'▸'</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">count</span><span class="p">(</span><span class="nx">row</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"set"</span><span class="p">&gt;{</span><span class="nx">count</span><span class="p">(</span><span class="nx">row</span><span class="p">)}</span> set<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"from muted"</span><span class="p">&gt;{</span><span class="kr">from</span><span class="p">(</span><span class="nx">row</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">select</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">row</span><span class="p">.</span><span class="nx">enabled</span><span class="p">}</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Enabled on this host"</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">""</span><span class="p">&gt;</span>—<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"yes"</span><span class="p">&gt;</span>yes<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"no"</span><span class="p">&gt;</span>no<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">own</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Remove </span><span class="p">{</span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span><span class="s">"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Remove from this host"</span>
+						<span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">rows</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">row</span><span class="p">))}&gt;</span>×<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">isOpen</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"settings"</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"hs-</span><span class="p">{</span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span><span class="s">-interval"</span><span class="p">&gt;</span>Check Interval<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">Combobox</span> <span class="na">id</span><span class="o">=</span><span class="s">"hs-</span><span class="p">{</span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span><span class="s">-interval"</span> <span class="na">mono</span> <span class="na">placeholder</span><span class="o">=</span><span class="p">{</span><span class="nx">interval</span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">row</span><span class="p">.</span><span class="nx">interval</span><span class="p">}</span> <span class="na">options</span><span class="o">=</span><span class="p">{</span><span class="nx">DURATIONS</span><span class="p">}</span> <span class="p">/&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"label"</span><span class="p">&gt;</span>Variables<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"rows"</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">vars</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">v</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"pair two"</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">Combobox</span> <span class="na">mono</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"name"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">v</span><span class="p">[</span><span class="mf">0</span><span class="p">]}</span> <span class="na">label</span><span class="o">=</span><span class="s">"Variable name"</span> <span class="na">options</span><span class="o">=</span><span class="p">{</span><span class="nx">suggest</span><span class="p">.</span><span class="nx">varNames</span><span class="p">()}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">Combobox</span> <span class="na">mono</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"value"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">v</span><span class="p">[</span><span class="mf">1</span><span class="p">]}</span> <span class="na">label</span><span class="o">=</span><span class="s">"Variable value"</span> <span class="na">options</span><span class="o">=</span><span class="p">{</span><span class="nx">suggest</span><span class="p">.</span><span class="nx">varValues</span><span class="p">(</span><span class="nx">v</span><span class="p">[</span><span class="mf">0</span><span class="p">])}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Remove"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">vars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">vars</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">j</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">j</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">i</span><span class="p">))}&gt;</span>×<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn small"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">vars</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[...</span><span class="nx">row</span><span class="p">.</span><span class="nx">vars</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">]])}&gt;</span>Add variable<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"label"</span><span class="p">&gt;</span>Thresholds<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"rows"</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">thresholds</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">t</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"pair three"</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">Combobox</span> <span class="na">mono</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"metric"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">t</span><span class="p">[</span><span class="mf">0</span><span class="p">]}</span> <span class="na">label</span><span class="o">=</span><span class="s">"Metric"</span> <span class="na">options</span><span class="o">=</span><span class="p">{</span><span class="nx">suggest</span><span class="p">.</span><span class="nx">metrics</span><span class="p">()}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">Combobox</span> <span class="na">mono</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"warn, e.g. &gt; 100"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">t</span><span class="p">[</span><span class="mf">1</span><span class="p">]}</span> <span class="na">label</span><span class="o">=</span><span class="s">"Warning"</span> <span class="na">options</span><span class="o">=</span><span class="p">{</span><span class="nx">suggest</span><span class="p">.</span><span class="nx">thresholds</span><span class="p">()}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">Combobox</span> <span class="na">mono</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"crit, e.g. &gt; 500"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">t</span><span class="p">[</span><span class="mf">2</span><span class="p">]}</span> <span class="na">label</span><span class="o">=</span><span class="s">"Critical"</span> <span class="na">options</span><span class="o">=</span><span class="p">{</span><span class="nx">suggest</span><span class="p">.</span><span class="nx">thresholds</span><span class="p">()}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Remove"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">thresholds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">row</span><span class="p">.</span><span class="nx">thresholds</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">j</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">j</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">i</span><span class="p">))}&gt;</span>×<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn small"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">row</span><span class="p">.</span><span class="nx">thresholds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[...</span><span class="nx">row</span><span class="p">.</span><span class="nx">thresholds</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">]])}&gt;</span>Add threshold<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">kept</span><span class="p">(</span><span class="nx">row</span><span class="p">).</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted kept"</span><span class="p">&gt;</span>Also set in the file, kept as written: <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">kept</span><span class="p">(</span><span class="nx">row</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.table {
-		display: grid;
-		gap: 2px;
-		max-width: 720px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">table</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">720</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.none {
-		margin: 0;
-		font-size: 12px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">none</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.row {
-		display: grid;
-		grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr) 70px 28px;
-		gap: 6px;
-		align-items: center;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">row</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.4</span><span class="n">fr</span><span class="p">)</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.4</span><span class="n">fr</span><span class="p">)</span><span class="w"> </span><span class="mi">70</span><span class="kt">px</span><span class="w"> </span><span class="mi">28</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.row.head {
-		font-size: 11px;
-		font-weight: 600;
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">row</span><span class="p">.</span><span class="nc">head</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.item {
-		border-top: 1px solid var(--line);
-		padding: 3px 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border-top</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.item.focused {
-		outline: 2px solid var(--link);
-		outline-offset: 2px;
-		border-radius: 2px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">item</span><span class="p">.</span><span class="nc">focused</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">outline</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">outline-offset</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.name {
-		display: flex;
-		gap: 6px;
-		align-items: baseline;
-		min-width: 0;
-		border: 0;
-		padding: 2px 0;
-		background: none;
-		color: inherit;
-		font-size: 13px;
-		text-align: left;
-		cursor: pointer;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">name</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">baseline</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">inherit</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">left</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">		</span><span class="k">overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">hidden</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">ellipsis</span><span class="p">;</span>
+<span class="w">		</span><span class="k">white-space</span><span class="p">:</span><span class="w"> </span><span class="kc">nowrap</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.caret {
-		width: 10px;
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">caret</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.set {
-		font-size: 11px;
-		color: var(--link);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">set</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.from {
-		font-size: 12px;
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">from</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">hidden</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">ellipsis</span><span class="p">;</span>
+<span class="w">		</span><span class="k">white-space</span><span class="p">:</span><span class="w"> </span><span class="kc">nowrap</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.settings {
-		display: grid;
-		grid-template-columns: 110px minmax(0, 1fr);
-		gap: 6px 10px;
-		align-items: start;
-		margin: 6px 0 6px 16px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">settings</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">110</span><span class="kt">px</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">);</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">start</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.settings label,
-	.settings .label {
-		font-size: 12px;
-		color: var(--muted);
-		padding-top: 5px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">settings</span><span class="w"> </span><span class="nt">label</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">settings</span><span class="w"> </span><span class="p">.</span><span class="nc">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">padding-top</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.rows {
-		display: grid;
-		gap: 4px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">rows</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.pair {
-		display: grid;
-		gap: 4px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">pair</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.pair.two {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">pair</span><span class="p">.</span><span class="nc">two</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">)</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">fr</span><span class="p">)</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.pair.three {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">pair</span><span class="p">.</span><span class="nc">three</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">)</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">)</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">)</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn.small {
-		justify-self: start;
-		font-size: 12px;
-		padding: 3px 8px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="p">.</span><span class="nc">small</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">justify-self</span><span class="p">:</span><span class="w"> </span><span class="kc">start</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.kept {
-		grid-column: 1 / -1;
-		margin: 0;
-		font-size: 12px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">kept</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">grid-column</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	@media (max-width: 720px) {
-		.settings {
-			grid-template-columns: 1fr;
-			margin-left: 0;
-		}
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">max-width</span><span class="o">:</span><span class="w"> </span><span class="nt">720px</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">settings</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">;</span>
+<span class="w">			</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/ServiceTable.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/ServiceTable.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/ServiceTable.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -188,125 +188,125 @@
 <span class="normal">111</span>
 <span class="normal">112</span>
 <span class="normal">113</span>
-<span class="normal">114</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	Service status details, as in Nagios: one row per service, the host name
-	only on the first row of each host when sorted by host. Sorts the rows
-	itself, or with `sorter` shows them as given (sorted on the server).
-	With `selection`, a checkbox column selects rows for commands.
---&gt;
-&lt;script module lang="ts"&gt;
-	export type ServiceSortKey = 'host' | 'service' | 'status' | 'last_check' | 'duration' | 'attempt';
-&lt;/script&gt;
+<span class="normal">114</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	Service status details, as in Nagios: one row per service, the host name</span>
+<span class="cm">	only on the first row of each host when sorted by host. Sorts the rows</span>
+<span class="cm">	itself, or with `sorter` shows them as given (sorted on the server).</span>
+<span class="cm">	With `selection`, a checkbox column selects rows for commands.</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">module</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">export</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">ServiceSortKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'host'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'service'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'status'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'last_check'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'duration'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'attempt'</span><span class="p">;</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;script lang="ts"&gt;
-	import { untrack } from 'svelte';
-	import { actions } from './actions.svelte.ts';
-	import { hostHref, serviceHref, type ServiceView } from './api.ts';
-	import Flags from './Flags.svelte';
-	import SelectBox from './SelectBox.svelte';
-	import type { Selection } from './selection.svelte.ts';
-	import { datetime, severity, since } from './format.ts';
-	import { live } from './live.svelte.ts';
-	import { Sorter } from './sort.svelte.ts';
-	import Status from './Status.svelte';
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">untrack</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actions</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./actions.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">hostHref</span><span class="p">,</span><span class="w"> </span><span class="nx">serviceHref</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">ServiceView</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Flags</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./Flags.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">SelectBox</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./SelectBox.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Selection</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./selection.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="p">,</span><span class="w"> </span><span class="nx">severity</span><span class="p">,</span><span class="w"> </span><span class="nx">since</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./live.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Sorter</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./sort.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./Status.svelte'</span><span class="p">;</span>
 
-	type Key = ServiceSortKey;
+<span class="w">	</span><span class="kr">type</span><span class="w"> </span><span class="nx">Key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ServiceSortKey</span><span class="p">;</span>
 
-	interface Props {
-		rows: ServiceView[];
-		showHost?: boolean;
-		/** Initial sort column. */
-		sort?: Key;
-		/** Sorted elsewhere: the rows are in this order already. */
-		sorter?: Sorter&lt;Key&gt;;
-		empty?: string;
-		selection?: Selection;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">rows</span><span class="o">:</span><span class="w"> </span><span class="kt">ServiceView</span><span class="p">[];</span>
+<span class="w">		</span><span class="nx">showHost?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Initial sort column. */</span>
+<span class="w">		</span><span class="nx">sort?</span><span class="o">:</span><span class="w"> </span><span class="kt">Key</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Sorted elsewhere: the rows are in this order already. */</span>
+<span class="w">		</span><span class="nx">sorter?</span><span class="o">:</span><span class="w"> </span><span class="kt">Sorter</span><span class="o">&lt;</span><span class="nx">Key</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">empty?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">selection?</span><span class="o">:</span><span class="w"> </span><span class="kt">Selection</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { rows, showHost = true, sort = 'host', sorter: outer, empty = 'No services.', selection }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">rows</span><span class="p">,</span><span class="w"> </span><span class="nx">showHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">sort</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'host'</span><span class="p">,</span><span class="w"> </span><span class="nx">sorter</span><span class="o">:</span><span class="w"> </span><span class="kt">outer</span><span class="p">,</span><span class="w"> </span><span class="nx">empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'No services.'</span><span class="p">,</span><span class="w"> </span><span class="nx">selection</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	// The initial sort only; the user changes it afterwards.
-	const own = untrack(() =&gt; new Sorter&lt;Key&gt;(sort, sort === 'status'));
-	let sorter = $derived(outer ?? own);
-	const time = (s: string | null) =&gt; (s ? Date.parse(s) : 0);
-	const text = (a: string, b: string) =&gt; a.localeCompare(b, undefined, { numeric: true });
+<span class="w">	</span><span class="c1">// The initial sort only; the user changes it afterwards.</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">own</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">untrack</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Sorter</span><span class="o">&lt;</span><span class="nx">Key</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">sort</span><span class="p">,</span><span class="w"> </span><span class="nx">sort</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'status'</span><span class="p">));</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">sorter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">outer</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">own</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">localeCompare</span><span class="p">(</span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">numeric</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
 
-	let sorted = $derived(
-		outer ? rows : sorter.apply(rows, {
-			host: (a, b) =&gt; text(a.host, b.host),
-			service: (a, b) =&gt; text(a.title ?? a.service, b.title ?? b.service),
-			status: (a, b) =&gt; severity(a.state) - severity(b.state),
-			last_check: (a, b) =&gt; time(a.last_check) - time(b.last_check),
-			// Longer duration = earlier change.
-			duration: (a, b) =&gt; time(b.last_change) - time(a.last_change),
-			attempt: (a, b) =&gt; (a.attempt ?? 0) - (b.attempt ?? 0)
-		})
-	);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">sorted</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span>
+<span class="w">		</span><span class="nx">outer</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">rows</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">sorter.apply</span><span class="p">(</span><span class="nx">rows</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">text</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">host</span><span class="p">),</span>
+<span class="w">			</span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">text</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nx">title</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">service</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">title</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">service</span><span class="p">),</span>
+<span class="w">			</span><span class="nx">status</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">severity</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nx">state</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">severity</span><span class="p">(</span><span class="nx">b</span><span class="p">.</span><span class="nx">state</span><span class="p">),</span>
+<span class="w">			</span><span class="nx">last_check</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">time</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nx">last_check</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">time</span><span class="p">(</span><span class="nx">b</span><span class="p">.</span><span class="nx">last_check</span><span class="p">),</span>
+<span class="w">			</span><span class="c1">// Longer duration = earlier change.</span>
+<span class="w">			</span><span class="nx">duration</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">time</span><span class="p">(</span><span class="nx">b</span><span class="p">.</span><span class="nx">last_change</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">time</span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nx">last_change</span><span class="p">),</span>
+<span class="w">			</span><span class="nx">attempt</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">a</span><span class="p">.</span><span class="nx">attempt</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nx">b</span><span class="p">.</span><span class="nx">attempt</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span>
+<span class="w">		</span><span class="p">})</span>
+<span class="w">	</span><span class="p">);</span>
 
-	const COLUMNS: [Key, string, string][] = [
-		['host', 'Host', ''],
-		['service', 'Service', ''],
-		['status', 'Status', ''],
-		['last_check', 'Last Check', 'hide-narrow'],
-		['duration', 'Duration', 'hide-narrow'],
-		['attempt', 'Attempt', 'hide-narrow']
-	];
-	let columns = $derived(COLUMNS.filter(([key]) =&gt; showHost || key !== 'host'));
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">COLUMNS</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">Key</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">][]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'host'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Host'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'service'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Service'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'status'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Status'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'last_check'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Last Check'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hide-narrow'</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'duration'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Duration'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hide-narrow'</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'attempt'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Attempt'</span><span class="p">,</span><span class="w"> </span><span class="s1">'hide-narrow'</span><span class="p">]</span>
+<span class="w">	</span><span class="p">];</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">columns</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">COLUMNS</span><span class="p">.</span><span class="nx">filter</span><span class="p">(([</span><span class="nx">key</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">showHost</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">key</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'host'</span><span class="p">));</span>
 
-	$effect(() =&gt; selection?.show(sorted.map((service) =&gt; ({ service }))));
-&lt;/script&gt;
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">selection</span><span class="o">?</span><span class="p">.</span><span class="nx">show</span><span class="p">(</span><span class="nx">sorted</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">service</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">service</span><span class="w"> </span><span class="p">}))));</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-{#if rows.length === 0}
-	&lt;div class="empty"&gt;{empty}&lt;/div&gt;
-{:else}
-	&lt;table class="grid"&gt;
-		&lt;thead&gt;
-			&lt;tr&gt;
-				{#if selection}&lt;th class="pick"&gt;&lt;SelectBox {selection} /&gt;&lt;/th&gt;{/if}
-				{#each columns as [key, label, cls] (key)}
-					&lt;th class={cls}&gt;
-						&lt;button type="button" onclick={() =&gt; sorter.toggle(key)}&gt;{label}{sorter.mark(key)}&lt;/button&gt;
-					&lt;/th&gt;
-				{/each}
-				&lt;th&gt;Status Information&lt;/th&gt;
-			&lt;/tr&gt;
-		&lt;/thead&gt;
-		&lt;tbody&gt;
-			{#each sorted as s, i (`${s.host}/${s.service}`)}
-				&lt;tr data-state={s.state} class:selected={selection?.has({ service: s })} oncontextmenu={(e) =&gt; actions.open(e, { service: s }, selection)}&gt;
-					{#if selection}&lt;td class="pick"&gt;&lt;SelectBox {selection} target={{ service: s }} /&gt;&lt;/td&gt;{/if}
-					{#if showHost}
-						&lt;td class="nowrap"&gt;
-							{#if sorter.key !== 'host' || i === 0 || sorted[i - 1]?.host !== s.host}
-								&lt;a href={hostHref(s.host)}&gt;{s.host}&lt;/a&gt;
-							{/if}
-						&lt;/td&gt;
-					{/if}
-					&lt;td class="nowrap"&gt;
-						&lt;a href={serviceHref(s.host, s.service)} title={s.title ? s.service : undefined}&gt;{s.title ?? s.service}&lt;/a&gt;
-						{#if s.passive}&lt;span class="tag"&gt;passive&lt;/span&gt;{/if}
-					&lt;/td&gt;
-					&lt;td class="nowrap"&gt;
-						&lt;Status state={s.state} /&gt;
-						{#if s.flapping}&lt;span class="tag flap" title="State changes too often; notifications held back"&gt;FLAPPING&lt;/span&gt;{/if}
-						&lt;Flags v={s} /&gt;
-					&lt;/td&gt;
-					&lt;td class="nowrap hide-narrow"&gt;{datetime(s.last_check)}&lt;/td&gt;
-					&lt;td class="nowrap hide-narrow"&gt;{since(s.last_change, live.now)}&lt;/td&gt;
-					&lt;td class="nowrap hide-narrow"&gt;
-						{#if s.attempt !== null}{s.attempt}/{s.max_attempts}{#if s.state_type === 'soft'}&amp;nbsp;&lt;span class="tag"&gt;SOFT&lt;/span&gt;{/if}{/if}
-					&lt;/td&gt;
-					&lt;td class="info"&gt;{s.output}&lt;/td&gt;
-				&lt;/tr&gt;
-			{/each}
-		&lt;/tbody&gt;
-	&lt;/table&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">rows</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;{</span><span class="nx">empty</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">selection</span><span class="p">}&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"pick"</span><span class="p">&gt;&lt;</span><span class="nt">SelectBox</span> <span class="p">{</span><span class="nx">selection</span><span class="p">}</span> <span class="p">/&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">columns</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">[</span><span class="nx">key</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="p">,</span><span class="w"> </span><span class="nx">cls</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nx">key</span><span class="p">)}</span>
+					<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="p">{</span><span class="nx">cls</span><span class="p">}&gt;</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">sorter</span><span class="p">.</span><span class="nx">toggle</span><span class="p">(</span><span class="nx">key</span><span class="p">)}&gt;{</span><span class="nx">label</span><span class="p">}{</span><span class="nx">sorter</span><span class="p">.</span><span class="nx">mark</span><span class="p">(</span><span class="nx">key</span><span class="p">)}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status Information<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">sorted</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">s</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">s</span><span class="p">.</span><span class="nx">host</span><span class="si">}</span><span class="sb">/</span><span class="si">${</span><span class="nx">s</span><span class="p">.</span><span class="nx">service</span><span class="si">}</span><span class="sb">`</span><span class="p">)}</span>
+				<span class="p">&lt;</span><span class="nt">tr</span> <span class="na">data-state</span><span class="o">=</span><span class="p">{</span><span class="nx">s</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="na">class:selected</span><span class="o">=</span><span class="p">{</span><span class="nx">selection</span><span class="o">?</span><span class="p">.</span><span class="nx">has</span><span class="p">({</span><span class="w"> </span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">s</span><span class="w"> </span><span class="p">})}</span> <span class="na">oncontextmenu</span><span class="o">=</span><span class="p">{(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="nx">e</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">s</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">selection</span><span class="p">)}&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">selection</span><span class="p">}&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"pick"</span><span class="p">&gt;&lt;</span><span class="nt">SelectBox</span> <span class="p">{</span><span class="nx">selection</span><span class="p">}</span> <span class="na">target</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">s</span><span class="w"> </span><span class="p">}}</span> <span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">showHost</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">sorter</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'host'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">sorted</span><span class="p">[</span><span class="nx">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">]</span><span class="o">?</span><span class="p">.</span><span class="nx">host</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">host</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">hostHref</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">host</span><span class="p">)}&gt;{</span><span class="nx">s</span><span class="p">.</span><span class="nx">host</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">serviceHref</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">service</span><span class="p">)}</span> <span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">s</span><span class="p">.</span><span class="nx">title</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">s.service</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">undefined</span><span class="p">}&gt;{</span><span class="nx">s</span><span class="p">.</span><span class="nx">title</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">service</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">passive</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span><span class="p">&gt;</span>passive<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">Status</span> <span class="na">state</span><span class="o">=</span><span class="p">{</span><span class="nx">s</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="p">/&gt;</span>
+						<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">flapping</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag flap"</span> <span class="na">title</span><span class="o">=</span><span class="s">"State changes too often; notifications held back"</span><span class="p">&gt;</span>FLAPPING<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">Flags</span> <span class="na">v</span><span class="o">=</span><span class="p">{</span><span class="nx">s</span><span class="p">}</span> <span class="p">/&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">last_check</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">since</span><span class="p">(</span><span class="nx">s</span><span class="p">.</span><span class="nx">last_change</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">now</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">attempt</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">}{</span><span class="nx">s</span><span class="p">.</span><span class="nx">attempt</span><span class="p">}</span>/<span class="p">{</span><span class="nx">s</span><span class="p">.</span><span class="nx">max_attempts</span><span class="p">}{</span><span class="k">#if</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">state_type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'soft'</span><span class="p">}</span><span class="ni">&amp;nbsp;</span><span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span><span class="p">&gt;</span>SOFT<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"info"</span><span class="p">&gt;{</span><span class="nx">s</span><span class="p">.</span><span class="nx">output</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

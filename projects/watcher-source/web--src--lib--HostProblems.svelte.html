@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/HostProblems.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/HostProblems.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/HostProblems.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -122,59 +122,59 @@
 <span class="normal">45</span>
 <span class="normal">46</span>
 <span class="normal">47</span>
-<span class="normal">48</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- Hosts that are DOWN, as in the Nagios host problems table; with `selection`, a checkbox column selects rows for commands. --&gt;
-&lt;script lang="ts"&gt;
-	import { actions } from './actions.svelte.ts';
-	import { hostHref, type HostView } from './api.ts';
-	import Flags from './Flags.svelte';
-	import SelectBox from './SelectBox.svelte';
-	import type { Selection } from './selection.svelte.ts';
-	import { datetime, since } from './format.ts';
-	import { live } from './live.svelte.ts';
-	import Status from './Status.svelte';
+<span class="normal">48</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- Hosts that are DOWN, as in the Nagios host problems table; with `selection`, a checkbox column selects rows for commands. --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actions</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./actions.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">hostHref</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">HostView</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Flags</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./Flags.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">SelectBox</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./SelectBox.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Selection</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./selection.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="p">,</span><span class="w"> </span><span class="nx">since</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./live.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./Status.svelte'</span><span class="p">;</span>
 
-	let { hosts, selection }: { hosts: HostView[]; selection?: Selection } = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">hosts</span><span class="p">,</span><span class="w"> </span><span class="nx">selection</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">hosts</span><span class="o">:</span><span class="w"> </span><span class="kt">HostView</span><span class="p">[];</span><span class="w"> </span><span class="nx">selection?</span><span class="o">:</span><span class="w"> </span><span class="kt">Selection</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	$effect(() =&gt; selection?.show(hosts.map((host) =&gt; ({ host }))));
-&lt;/script&gt;
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">selection</span><span class="o">?</span><span class="p">.</span><span class="nx">show</span><span class="p">(</span><span class="nx">hosts</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">host</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">host</span><span class="w"> </span><span class="p">}))));</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;table class="grid"&gt;
-	&lt;thead&gt;
-		&lt;tr&gt;
-			{#if selection}&lt;th class="pick"&gt;&lt;SelectBox {selection} /&gt;&lt;/th&gt;{/if}
-			&lt;th&gt;Host&lt;/th&gt;
-			&lt;th&gt;Status&lt;/th&gt;
-			&lt;th class="hide-narrow"&gt;Last Check&lt;/th&gt;
-			&lt;th class="hide-narrow"&gt;Duration&lt;/th&gt;
-			&lt;th class="hide-narrow"&gt;Attempt&lt;/th&gt;
-			&lt;th&gt;Status Information&lt;/th&gt;
-		&lt;/tr&gt;
-	&lt;/thead&gt;
-	&lt;tbody&gt;
-		{#each hosts as h (h.name)}
-			&lt;tr data-host={h.state} class:selected={selection?.has({ host: h })} oncontextmenu={(e) =&gt; actions.open(e, { host: h }, selection)}&gt;
-				{#if selection}&lt;td class="pick"&gt;&lt;SelectBox {selection} target={{ host: h }} /&gt;&lt;/td&gt;{/if}
-				&lt;td class="nowrap"&gt;&lt;a href={hostHref(h.name)}&gt;{h.name}&lt;/a&gt;&lt;/td&gt;
-				&lt;td class="nowrap"&gt;
-					&lt;Status state={h.state} /&gt;
-					{#if h.flapping}&lt;span class="tag flap"&gt;FLAPPING&lt;/span&gt;{/if}
-					&lt;Flags v={h} /&gt;
-				&lt;/td&gt;
-				&lt;td class="nowrap hide-narrow"&gt;{datetime(h.last_check)}&lt;/td&gt;
-				&lt;td class="nowrap hide-narrow"&gt;{since(h.last_change, live.now)}&lt;/td&gt;
-				&lt;td class="nowrap hide-narrow"&gt;
-					{#if h.attempt !== null}{h.attempt}/{h.max_attempts}{#if h.state_type === 'soft'}&amp;nbsp;&lt;span class="tag"&gt;SOFT&lt;/span&gt;{/if}{/if}
-				&lt;/td&gt;
-				&lt;td class="info"&gt;{h.output}&lt;/td&gt;
-			&lt;/tr&gt;
-		{/each}
-	&lt;/tbody&gt;
-&lt;/table&gt;
+<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">selection</span><span class="p">}&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"pick"</span><span class="p">&gt;&lt;</span><span class="nt">SelectBox</span> <span class="p">{</span><span class="nx">selection</span><span class="p">}</span> <span class="p">/&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Host<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Last Check<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Duration<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Attempt<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status Information<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">hosts</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">h</span><span class="w"> </span><span class="p">(</span><span class="nx">h</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span>
+			<span class="p">&lt;</span><span class="nt">tr</span> <span class="na">data-host</span><span class="o">=</span><span class="p">{</span><span class="nx">h</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="na">class:selected</span><span class="o">=</span><span class="p">{</span><span class="nx">selection</span><span class="o">?</span><span class="p">.</span><span class="nx">has</span><span class="p">({</span><span class="w"> </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">h</span><span class="w"> </span><span class="p">})}</span> <span class="na">oncontextmenu</span><span class="o">=</span><span class="p">{(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">open</span><span class="p">(</span><span class="nx">e</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">h</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">selection</span><span class="p">)}&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">selection</span><span class="p">}&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"pick"</span><span class="p">&gt;&lt;</span><span class="nt">SelectBox</span> <span class="p">{</span><span class="nx">selection</span><span class="p">}</span> <span class="na">target</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">h</span><span class="w"> </span><span class="p">}}</span> <span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">hostHref</span><span class="p">(</span><span class="nx">h</span><span class="p">.</span><span class="nx">name</span><span class="p">)}&gt;{</span><span class="nx">h</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">Status</span> <span class="na">state</span><span class="o">=</span><span class="p">{</span><span class="nx">h</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="p">/&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">h</span><span class="p">.</span><span class="nx">flapping</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag flap"</span><span class="p">&gt;</span>FLAPPING<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">Flags</span> <span class="na">v</span><span class="o">=</span><span class="p">{</span><span class="nx">h</span><span class="p">}</span> <span class="p">/&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">h</span><span class="p">.</span><span class="nx">last_check</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">since</span><span class="p">(</span><span class="nx">h</span><span class="p">.</span><span class="nx">last_change</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">now</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">h</span><span class="p">.</span><span class="nx">attempt</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">}{</span><span class="nx">h</span><span class="p">.</span><span class="nx">attempt</span><span class="p">}</span>/<span class="p">{</span><span class="nx">h</span><span class="p">.</span><span class="nx">max_attempts</span><span class="p">}{</span><span class="k">#if</span><span class="w"> </span><span class="nx">h</span><span class="p">.</span><span class="nx">state_type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'soft'</span><span class="p">}</span><span class="ni">&amp;nbsp;</span><span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span><span class="p">&gt;</span>SOFT<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"info"</span><span class="p">&gt;{</span><span class="nx">h</span><span class="p">.</span><span class="nx">output</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/config/files/edit/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/config/files/edit/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/config/files/edit/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -383,320 +383,320 @@
 <span class="normal">306</span>
 <span class="normal">307</span>
 <span class="normal">308</span>
-<span class="normal">309</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { beforeNavigate, goto } from '$app/navigation';
-	import { page } from '$app/state';
-	import { untrack } from 'svelte';
-	import { api, ApiError, type Change, type Changes, type ConfigFile, type Conflict, type Problem } from '#lib/api.ts';
-	import ApplyDialog from '#lib/ApplyDialog.svelte';
-	import { config, fileHref } from '#lib/config.svelte.ts';
-	import { FileLease } from '#lib/lease.svelte.ts';
-	import LockNotice from '#lib/LockNotice.svelte';
-	import TomlEditor from '#lib/TomlEditor.svelte';
+<span class="normal">309</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">beforeNavigate</span><span class="p">,</span><span class="w"> </span><span class="kr">goto</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'$app/navigation'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'$app/state'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">untrack</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">ApiError</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Change</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Changes</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">ConfigFile</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Conflict</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Problem</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">ApplyDialog</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/ApplyDialog.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">config</span><span class="p">,</span><span class="w"> </span><span class="nx">fileHref</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/config.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">FileLease</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/lease.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">LockNotice</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/LockNotice.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">TomlEditor</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/TomlEditor.svelte'</span><span class="p">;</span>
 
-	let path = $derived(page.url.searchParams.get('path') ?? '');
-	let line = $derived(Number(page.url.searchParams.get('line') ?? 0));
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">searchParams</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">'path'</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nb">Number</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">searchParams</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">'line'</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">));</span>
 
-	/** The file as last read; null for a new file. */
-	let file = $state&lt;ConfigFile | null&gt;(null);
-	let loaded = $state(false);
-	let text = $state('');
-	/** Hash the edit is based on. */
-	let base = $state&lt;string | null&gt;(null);
-	let problems = $state&lt;Problem[]&gt;([]);
-	let changes = $state&lt;Changes | null&gt;(null);
-	let conflict = $state&lt;Conflict | null&gt;(null);
-	let pending = $state&lt;Change[] | null&gt;(null);
-	let deleting = $state(false);
-	let error = $state&lt;string | null&gt;(null);
-	let saved = $state(false);
-	let editor = $state&lt;TomlEditor&gt;();
-	/** The edit lease on this file; editing needs it. */
-	let lease = $state&lt;FileLease | null&gt;(null);
-	let editable = $derived(config.writable &amp;&amp; lease?.held === true);
+<span class="w">	</span><span class="cm">/** The file as last read; null for a new file. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">ConfigFile</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** Hash the edit is based on. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">problems</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Problem</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">changes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Changes</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">conflict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Conflict</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Change</span><span class="p">[]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">deleting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">saved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">editor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">TomlEditor</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">	</span><span class="cm">/** The edit lease on this file; editing needs it. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">lease</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">FileLease</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">editable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">writable</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">lease</span><span class="o">?</span><span class="p">.</span><span class="nx">held</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
 
-	let dirty = $derived(loaded &amp;&amp; text !== (file?.text ?? ''));
-	let mine = $derived(problems.filter((p) =&gt; p.path === path));
-	let elsewhere = $derived(problems.filter((p) =&gt; p.path !== path));
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">dirty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">loaded</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="p">(</span><span class="nx">file</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">));</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">mine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">problems</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">p</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">path</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">path</span><span class="p">));</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">elsewhere</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">problems</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">p</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">path</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">path</span><span class="p">));</span>
 
-	async function load() {
-		error = null;
-		conflict = null;
-		try {
-			file = await api.configFile(path);
-		} catch (e) {
-			if (!(e instanceof ApiError &amp;&amp; e.status === 404)) {
-				error = e instanceof Error ? e.message : String(e);
-				return;
-			}
-			file = null;
-		}
-		text = file?.text ?? '';
-		base = file?.hash ?? null;
-		loaded = true;
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">load</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">conflict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">configFile</span><span class="p">(</span><span class="nx">path</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">404</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">				</span><span class="k">return</span><span class="p">;</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">			</span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">file</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">file</span><span class="o">?</span><span class="p">.</span><span class="nx">hash</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	$effect(() =&gt; {
-		void path;
-		loaded = false;
-		config.load();
-		load();
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">path</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">config</span><span class="p">.</span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="nx">load</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// Someone else may have changed the file while it was locked: read it again once free.
-	$effect(() =&gt; {
-		if (!config.writable) return;
-		const p = path;
-		const l = untrack(
-			() =&gt;
-				new FileLease(p, () =&gt; {
-					if (!dirty) load();
-				})
-		);
-		lease = l;
-		return () =&gt; l.stop();
-	});
+<span class="w">	</span><span class="c1">// Someone else may have changed the file while it was locked: read it again once free.</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">config</span><span class="p">.</span><span class="nx">writable</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">path</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">untrack</span><span class="p">(</span>
+<span class="w">			</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">				</span><span class="ow">new</span><span class="w"> </span><span class="nx">FileLease</span><span class="p">(</span><span class="nx">p</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">					</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">dirty</span><span class="p">)</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">				</span><span class="p">})</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">		</span><span class="nx">lease</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">l</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">l</span><span class="p">.</span><span class="nx">stop</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// Check while typing.
-	$effect(() =&gt; {
-		if (!loaded) return;
-		const change: Change = { path, base, text };
-		const timer = setTimeout(async () =&gt; {
-			try {
-				const p = await api.preview([change]);
-				problems = p.diagnostics;
-				changes = p.valid ? p.changes : null;
-			} catch (e) {
-				if (e instanceof ApiError &amp;&amp; e.status === 409) conflict = e.body as unknown as Conflict;
-				else error = e instanceof Error ? e.message : String(e);
-			}
-		}, 500);
-		return () =&gt; clearTimeout(timer);
-	});
+<span class="w">	</span><span class="c1">// Check while typing.</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">loaded</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">change</span><span class="o">:</span><span class="w"> </span><span class="kt">Change</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">base</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="p">};</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">preview</span><span class="p">([</span><span class="nx">change</span><span class="p">]);</span>
+<span class="w">				</span><span class="nx">problems</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">diagnostics</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">changes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">valid</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">p.changes</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">;</span>
+<span class="w">			</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">409</span><span class="p">)</span><span class="w"> </span><span class="nx">conflict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">body</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">unknown</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Conflict</span><span class="p">;</span>
+<span class="w">				</span><span class="k">else</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">},</span><span class="w"> </span><span class="mf">500</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">timer</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	beforeNavigate((nav) =&gt; {
-		if (dirty &amp;&amp; !saved &amp;&amp; nav.type !== 'leave' &amp;&amp; !confirm('Discard unsaved changes?')) nav.cancel();
-	});
+<span class="w">	</span><span class="nx">beforeNavigate</span><span class="p">((</span><span class="nx">nav</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">dirty</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">saved</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">nav</span><span class="p">.</span><span class="kr">type</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'leave'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">confirm</span><span class="p">(</span><span class="s1">'Discard unsaved changes?'</span><span class="p">))</span><span class="w"> </span><span class="nx">nav</span><span class="p">.</span><span class="nx">cancel</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function save() {
-		saved = false;
-		deleting = false;
-		pending = [{ path, base, text }];
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">save</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">saved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">deleting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">base</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="p">}];</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function remove() {
-		deleting = true;
-		pending = [{ path, base, text: null }];
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">remove</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">deleting</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">base</span><span class="p">,</span><span class="w"> </span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="w"> </span><span class="p">}];</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function closed(applied: boolean) {
-		pending = null;
-		if (!applied) return;
-		if (deleting) {
-			saved = true;
-			goto('/config/files');
-			return;
-		}
-		await load();
-		saved = true;
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">closed</span><span class="p">(</span><span class="nx">applied</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">applied</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">deleting</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">saved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">			</span><span class="kr">goto</span><span class="p">(</span><span class="s1">'/config/files'</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="k">await</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="nx">saved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Take the version on disk, dropping this edit. */
-	function theirs() {
-		if (!conflict) return;
-		text = conflict.current?.text ?? '';
-		file = conflict.current;
-		base = conflict.current?.hash ?? null;
-		conflict = null;
-	}
+<span class="w">	</span><span class="cm">/** Take the version on disk, dropping this edit. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">theirs</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">conflict</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conflict</span><span class="p">.</span><span class="nx">current</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conflict</span><span class="p">.</span><span class="nx">current</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conflict</span><span class="p">.</span><span class="nx">current</span><span class="o">?</span><span class="p">.</span><span class="nx">hash</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">conflict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Keep this edit; saving then replaces the version on disk. */
-	function keepMine() {
-		if (!conflict) return;
-		file = conflict.current;
-		base = conflict.current?.hash ?? null;
-		conflict = null;
-	}
+<span class="w">	</span><span class="cm">/** Keep this edit; saving then replaces the version on disk. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">keepMine</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">conflict</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conflict</span><span class="p">.</span><span class="nx">current</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">base</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">conflict</span><span class="p">.</span><span class="nx">current</span><span class="o">?</span><span class="p">.</span><span class="nx">hash</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">conflict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const DELTAS = ['hosts', 'services', 'contacts', 'sinks'] as const;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">DELTAS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'hosts'</span><span class="p">,</span><span class="w"> </span><span class="s1">'services'</span><span class="p">,</span><span class="w"> </span><span class="s1">'contacts'</span><span class="p">,</span><span class="w"> </span><span class="s1">'sinks'</span><span class="p">]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
 
-	function summary(c: Changes) {
-		return DELTAS.flatMap((k) =&gt; {
-			const d = c[k];
-			const parts = [
-				d.added.length ? `+${d.added.length}` : '',
-				d.changed.length ? `~${d.changed.length}` : '',
-				d.removed.length ? `−${d.removed.length}` : ''
-			].filter(Boolean);
-			return parts.length ? [`${k} ${parts.join(' ')}`] : [];
-		}).join(' · ');
-	}
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">summary</span><span class="p">(</span><span class="nx">c</span><span class="o">:</span><span class="w"> </span><span class="kt">Changes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">DELTAS</span><span class="p">.</span><span class="nx">flatMap</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">c</span><span class="p">[</span><span class="nx">k</span><span class="p">];</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">				</span><span class="nx">d</span><span class="p">.</span><span class="nx">added</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`+</span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">added</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span>
+<span class="w">				</span><span class="nx">d</span><span class="p">.</span><span class="nx">changed</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`~</span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">changed</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span>
+<span class="w">				</span><span class="nx">d</span><span class="p">.</span><span class="nx">removed</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`−</span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">removed</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span>
+<span class="w">			</span><span class="p">].</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">parts</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[</span><span class="sb">`</span><span class="si">${</span><span class="nx">k</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">parts</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">' '</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="p">}).</span><span class="nx">join</span><span class="p">(</span><span class="s1">' · '</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="content"&gt;
-	&lt;div class="page-head"&gt;
-		&lt;h1&gt;&lt;a href="/config/files"&gt;Files&lt;/a&gt; / &lt;span class="mono"&gt;{path}&lt;/span&gt;{dirty ? ' *' : ''}&lt;/h1&gt;
-		{#if config.writable}
-			&lt;div class="buttons"&gt;
-				{#if file}&lt;button type="button" class="btn danger" onclick={remove} disabled={!editable}&gt;Delete File&lt;/button&gt;{/if}
-				&lt;button type="button" class="btn" onclick={load} disabled={!dirty}&gt;Revert&lt;/button&gt;
-				&lt;button type="button" class="btn primary" onclick={save} disabled={!editable || (!dirty &amp;&amp; file !== null)}&gt;Save&lt;/button&gt;
-			&lt;/div&gt;
-		{/if}
-	&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"page-head"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/config/files"</span><span class="p">&gt;</span>Files<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> / <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">path</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="nx">dirty</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">' *'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">writable</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"buttons"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">file</span><span class="p">}&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn danger"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">remove</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">editable</span><span class="p">}&gt;</span>Delete File<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">load</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">dirty</span><span class="p">}&gt;</span>Revert<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">save</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">editable</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">dirty</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">)}&gt;</span>Save<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-	{#if error}&lt;p class="notice error" role="alert"&gt;{error}&lt;/p&gt;{/if}
-	{#if config.overview &amp;&amp; !config.overview.writable}
-		&lt;p class="notice"&gt;Read-only: &lt;code&gt;config_mode = "{config.overview.mode}"&lt;/code&gt;&lt;/p&gt;
-	{/if}
-	{#if lease}&lt;LockNotice {lease} /&gt;{/if}
-	{#if conflict}
-		&lt;div class="notice conflict" role="alert"&gt;
-			&lt;strong&gt;{conflict.current ? 'Changed on disk.' : 'Deleted on disk.'}&lt;/strong&gt;
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">error</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice error"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">overview</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">config</span><span class="p">.</span><span class="nx">overview</span><span class="p">.</span><span class="nx">writable</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Read-only: <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>config_mode = "<span class="p">{</span><span class="nx">config</span><span class="p">.</span><span class="nx">overview</span><span class="p">.</span><span class="nx">mode</span><span class="p">}</span>"<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">lease</span><span class="p">}&lt;</span><span class="nt">LockNotice</span> <span class="p">{</span><span class="nx">lease</span><span class="p">}</span> <span class="p">/&gt;{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">conflict</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice conflict"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;{</span><span class="nx">conflict</span><span class="p">.</span><span class="nx">current</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Changed on disk.'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Deleted on disk.'</span><span class="p">}&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
 			Differences to the disk version are marked; revert chunks, or:
-			&lt;button type="button" class="btn" onclick={theirs}&gt;Use Disk Version&lt;/button&gt;
-			&lt;button type="button" class="btn" onclick={keepMine}&gt;Keep Mine&lt;/button&gt;
-		&lt;/div&gt;
-	{/if}
-	{#if loaded &amp;&amp; !file}&lt;p class="notice"&gt;New file.&lt;/p&gt;{/if}
+			<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">theirs</span><span class="p">}&gt;</span>Use Disk Version<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">keepMine</span><span class="p">}&gt;</span>Keep Mine<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">loaded</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">file</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>New file.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
 
-	{#if loaded}
-		&lt;div class="editor"&gt;
-			&lt;TomlEditor
-				bind:this={editor}
-				bind:value={text}
-				readonly={!editable}
-				problems={mine}
-				original={conflict ? (conflict.current?.text ?? '') : null}
-				{line}
-			/&gt;
-		&lt;/div&gt;
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">loaded</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"editor"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">TomlEditor</span>
+				<span class="na">bind:this</span><span class="o">=</span><span class="p">{</span><span class="nx">editor</span><span class="p">}</span>
+				<span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">text</span><span class="p">}</span>
+				<span class="na">readonly</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">editable</span><span class="p">}</span>
+				<span class="na">problems</span><span class="o">=</span><span class="p">{</span><span class="nx">mine</span><span class="p">}</span>
+				<span class="na">original</span><span class="o">=</span><span class="p">{</span><span class="nx">conflict</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="nx">conflict</span><span class="p">.</span><span class="nx">current</span><span class="o">?</span><span class="p">.</span><span class="nx">text</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+				<span class="p">{</span><span class="nx">line</span><span class="p">}</span>
+			<span class="p">/&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-		&lt;div class="status"&gt;
-			{#if mine.length === 0 &amp;&amp; elsewhere.length === 0}
-				&lt;span class="ok"&gt;Config OK&lt;/span&gt;
-			{/if}
-			{#if changes &amp;&amp; dirty}
-				&lt;span class="muted"&gt;{summary(changes) || 'no effective changes'}&lt;/span&gt;
-			{/if}
-			{#if saved &amp;&amp; !dirty}&lt;span class="ok"&gt;Saved&lt;/span&gt;{/if}
-		&lt;/div&gt;
-		{#if problems.length &gt; 0}
-			&lt;ul class="problems"&gt;
-				{#each mine as p, i (i)}
-					&lt;li data-severity={p.severity}&gt;
-						&lt;button type="button" class="line mono" onclick={() =&gt; editor?.goto(p.line)}&gt;{p.line}&lt;/button&gt;
-						&lt;span class="sev"&gt;{p.severity.toUpperCase()}&lt;/span&gt;
-						{p.message}
-					&lt;/li&gt;
-				{/each}
-				{#each elsewhere as p, i (i)}
-					&lt;li data-severity={p.severity}&gt;
-						&lt;a class="line mono" href={p.path ? fileHref(p.path, p.line) : undefined}&gt;{p.path}:{p.line}&lt;/a&gt;
-						&lt;span class="sev"&gt;{p.severity.toUpperCase()}&lt;/span&gt;
-						{p.message}
-					&lt;/li&gt;
-				{/each}
-			&lt;/ul&gt;
-		{/if}
-	{/if}
-&lt;/div&gt;
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">mine</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">elsewhere</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"ok"</span><span class="p">&gt;</span>Config OK<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">changes</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">dirty</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">summary</span><span class="p">(</span><span class="nx">changes</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'no effective changes'</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">saved</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">dirty</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"ok"</span><span class="p">&gt;</span>Saved<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">problems</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"problems"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">mine</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">p</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+					<span class="p">&lt;</span><span class="nt">li</span> <span class="na">data-severity</span><span class="o">=</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">severity</span><span class="p">}&gt;</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"line mono"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">editor</span><span class="o">?</span><span class="p">.</span><span class="kr">goto</span><span class="p">(</span><span class="nx">p</span><span class="p">.</span><span class="nx">line</span><span class="p">)}&gt;{</span><span class="nx">p</span><span class="p">.</span><span class="nx">line</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"sev"</span><span class="p">&gt;{</span><span class="nx">p</span><span class="p">.</span><span class="nx">severity</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">()}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">message</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">elsewhere</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">p</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+					<span class="p">&lt;</span><span class="nt">li</span> <span class="na">data-severity</span><span class="o">=</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">severity</span><span class="p">}&gt;</span>
+						<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"line mono"</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">path</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">fileHref</span><span class="p">(</span><span class="nx">p</span><span class="p">.</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">line</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">undefined</span><span class="p">}&gt;{</span><span class="nx">p</span><span class="p">.</span><span class="nx">path</span><span class="p">}</span>:<span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">line</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"sev"</span><span class="p">&gt;{</span><span class="nx">p</span><span class="p">.</span><span class="nx">severity</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">()}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">message</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;ApplyDialog
-	changes={pending}
-	title={deleting ? `Delete ${path}` : `Save ${path}`}
-	onclose={closed}
-	onconflict={(c) =&gt; (conflict = c)}
-/&gt;
+<span class="p">&lt;</span><span class="nt">ApplyDialog</span>
+	<span class="na">changes</span><span class="o">=</span><span class="p">{</span><span class="nx">pending</span><span class="p">}</span>
+	<span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">deleting</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`Delete </span><span class="si">${</span><span class="nx">path</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sb">`Save </span><span class="si">${</span><span class="nx">path</span><span class="si">}</span><span class="sb">`</span><span class="p">}</span>
+	<span class="na">onclose</span><span class="o">=</span><span class="p">{</span><span class="nx">closed</span><span class="p">}</span>
+	<span class="na">onconflict</span><span class="o">=</span><span class="p">{(</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">conflict</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">c</span><span class="p">)}</span>
+<span class="p">/&gt;</span>
 
-&lt;style&gt;
-	.buttons {
-		display: flex;
-		gap: 8px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">buttons</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/* The editor scrolls inside; the page keeps its header. */
-	.editor {
-		height: max(360px, calc(100vh - 230px));
-	}
+<span class="w">	</span><span class="c">/* The editor scrolls inside; the page keeps its header. */</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">editor</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="mi">360</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="nb">calc</span><span class="p">(</span><span class="mi">100</span><span class="kt">vh</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">230</span><span class="kt">px</span><span class="p">));</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.status {
-		display: flex;
-		gap: 14px;
-		margin-top: 8px;
-		font-size: 12px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">status</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.ok {
-		color: var(--ok);
-		font-weight: 600;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.notice {
-		margin: 0 0 10px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">notice</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.error,
-	.conflict {
-		border-color: var(--crit);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">error</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">conflict</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.error,
-	.conflict strong {
-		color: var(--crit);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">error</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">conflict</span><span class="w"> </span><span class="nt">strong</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.conflict .btn {
-		margin-left: 6px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">conflict</span><span class="w"> </span><span class="p">.</span><span class="nc">btn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn.danger {
-		color: var(--crit);
-		border-color: var(--crit);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="p">.</span><span class="nc">danger</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.problems {
-		list-style: none;
-		margin: 8px 0 0;
-		padding: 0;
-		display: grid;
-		gap: 3px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">problems</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.line {
-		display: inline-block;
-		min-width: 40px;
-		font: inherit;
-		font-family: var(--mono);
-		font-size: 12px;
-		color: var(--link);
-		background: none;
-		border: 0;
-		padding: 0;
-		cursor: pointer;
-		text-align: left;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">line</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font</span><span class="p">:</span><span class="w"> </span><span class="kc">inherit</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--mono</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">left</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.sev {
-		display: inline-block;
-		min-width: 64px;
-		font-size: 11px;
-		font-weight: 700;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">sev</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	[data-severity='error'] .sev {
-		color: var(--crit);
-	}
+<span class="w">	</span><span class="o">[</span><span class="nt">data-severity</span><span class="o">=</span><span class="s1">'error'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">sev</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	[data-severity='warning'] .sev {
-		color: var(--unknown);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="o">[</span><span class="nt">data-severity</span><span class="o">=</span><span class="s1">'warning'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">sev</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--unknown</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

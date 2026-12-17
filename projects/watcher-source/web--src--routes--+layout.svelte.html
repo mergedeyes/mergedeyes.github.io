@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/+layout.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/+layout.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/+layout.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -434,371 +434,371 @@
 <span class="normal">357</span>
 <span class="normal">358</span>
 <span class="normal">359</span>
-<span class="normal">360</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { count } from '#lib/format.ts';
-	import '../app.css';
-	import { goto } from '$app/navigation';
-	import { page } from '$app/state';
-	import { onMount } from 'svelte';
-	import { api, setUnauthorizedHandler } from '#lib/api.ts';
-	import { auth } from '#lib/auth.svelte.ts';
-	import { live } from '#lib/live.svelte.ts';
-	import ActionLayer from '#lib/ActionLayer.svelte';
-	import { KINDS } from '#lib/schema.ts';
+<span class="normal">360</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="s1">'../app.css'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">goto</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'$app/navigation'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'$app/state'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onMount</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">setUnauthorizedHandler</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">auth</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/auth.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/live.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">ActionLayer</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/ActionLayer.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">KINDS</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/schema.ts'</span><span class="p">;</span>
 
-	let { children } = $props();
-	let unreachable = $state&lt;string | null&gt;(null);
-	let menuOpen = $state(false);
-	let instance = $state&lt;string | null&gt;(null);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">children</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">unreachable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">menuOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
 
-	onMount(async () =&gt; {
-		setUnauthorizedHandler(() =&gt; auth.expire());
-		try {
-			await auth.refresh();
-			instance = (await api.health()).instance ?? null;
-		} catch (e) {
-			unreachable = e instanceof Error ? e.message : String(e);
-		}
-	});
+<span class="w">	</span><span class="nx">onMount</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">setUnauthorizedHandler</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">expire</span><span class="p">());</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">refresh</span><span class="p">();</span>
+<span class="w">			</span><span class="nx">instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">health</span><span class="p">()).</span><span class="nx">instance</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">unreachable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// Load live data once allowed; otherwise stop it and go to the login page.
-	$effect(() =&gt; {
-		if (!auth.status) return;
-		if (auth.status.setup) {
-			if (page.url.pathname !== '/setup') goto('/setup', { replaceState: true });
-			return;
-		}
-		const onLogin = page.url.pathname === '/login';
-		if (auth.allowed) {
-			live.start();
-		} else {
-			live.stop();
-			if (!onLogin) {
-				const next = page.url.pathname + page.url.search;
-				goto(`/login?next=${encodeURIComponent(next)}`, { replaceState: true });
-			}
-		}
-	});
+<span class="w">	</span><span class="c1">// Load live data once allowed; otherwise stop it and go to the login page.</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">setup</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'/setup'</span><span class="p">)</span><span class="w"> </span><span class="kr">goto</span><span class="p">(</span><span class="s1">'/setup'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">replaceState</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
+<span class="w">			</span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">onLogin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'/login'</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">auth</span><span class="p">.</span><span class="nx">allowed</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">live</span><span class="p">.</span><span class="nx">start</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">live</span><span class="p">.</span><span class="nx">stop</span><span class="p">();</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">onLogin</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="kd">const</span><span class="w"> </span><span class="nx">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">search</span><span class="p">;</span>
+<span class="w">				</span><span class="kr">goto</span><span class="p">(</span><span class="sb">`/login?next=</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">next</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">replaceState</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// Close the mobile menu on navigation.
-	$effect(() =&gt; {
-		void page.url.pathname;
-		menuOpen = false;
-	});
+<span class="w">	</span><span class="c1">// Close the mobile menu on navigation.</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">menuOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">	</span><span class="p">});</span>
 
-	async function signOut() {
-		await api.logout();
-		auth.expire();
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">signOut</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">logout</span><span class="p">();</span>
+<span class="w">		</span><span class="nx">auth</span><span class="p">.</span><span class="nx">expire</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Unhandled problems: not acknowledged, not in a downtime. */
-	let problems = $derived(live.summary ? live.summary.services.unhandled + live.summary.hosts.unhandled : 0);
-	let bare = $derived(page.url.pathname === '/login' || page.url.pathname === '/setup' || !auth.allowed);
+<span class="w">	</span><span class="cm">/** Unhandled problems: not acknowledged, not in a downtime. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">problems</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">live</span><span class="p">.</span><span class="nx">summary</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">summary</span><span class="p">.</span><span class="nx">services</span><span class="p">.</span><span class="nx">unhandled</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">live.summary.hosts.unhandled</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">bare</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'/login'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'/setup'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="nx">auth</span><span class="p">.</span><span class="nx">allowed</span><span class="p">);</span>
 
-	const NAV = [
-		{
-			title: 'General',
-			items: [{ href: '/', label: 'Tactical Overview' }]
-		},
-		{
-			title: 'Current Status',
-			items: [
-				{ href: '/hosts', label: 'Hosts' },
-				{ href: '/services', label: 'Services' },
-				{ href: '/problems', label: 'Problems' },
-				{ href: '/hostgroups', label: 'Host Groups' },
-				{ href: '/servicegroups', label: 'Service Groups' },
-				{ href: '/alerts', label: 'Alerts' }
-			]
-		},
-		{
-			title: 'System',
-			items: [
-				{ href: '/downtimes', label: 'Downtimes' },
-				{ href: '/nodes', label: 'Nodes' },
-				{ href: '/process', label: 'Process Info' },
-				{ href: '/scheduler', label: 'Scheduling Queue' }
-			]
-		}
-	];
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">NAV</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s1">'General'</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Tactical Overview'</span><span class="w"> </span><span class="p">}]</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s1">'Current Status'</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/hosts'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Hosts'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/services'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Services'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/problems'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Problems'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/hostgroups'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Host Groups'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/servicegroups'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Service Groups'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/alerts'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Alerts'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">			</span><span class="p">]</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span>
+<span class="w">			</span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="s1">'System'</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/downtimes'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Downtimes'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/nodes'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Nodes'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/process'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Process Info'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/scheduler'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Scheduling Queue'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">			</span><span class="p">]</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">];</span>
 
-	let admin = $derived(auth.admin);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">admin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">auth</span><span class="p">.</span><span class="nx">admin</span><span class="p">);</span>
 
-	const CONFIG_NAV = [
-		...KINDS.map((k) =&gt; ({ href: `/config/${k.path}`, label: k.label })),
-		{ href: '/discovery', label: 'Discovery' },
-		{ href: '/config/files', label: 'Files' },
-		{ href: '/secrets', label: 'Secrets' }
-	];
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">CONFIG_NAV</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">		</span><span class="p">...</span><span class="nx">KINDS</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="sb">`/config/</span><span class="si">${</span><span class="nx">k</span><span class="p">.</span><span class="nx">path</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="kt">k.label</span><span class="w"> </span><span class="p">})),</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/discovery'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Discovery'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/config/files'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Files'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/secrets'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Secrets'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">	</span><span class="p">];</span>
 
-	function active(href: string) {
-		const path = page.url.pathname;
-		return href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">active</span><span class="p">(</span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">href</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'/'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'/'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">href</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">path</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">href</span><span class="si">}</span><span class="sb">/`</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const CONNECTION = { connecting: 'Connecting', live: 'Live', offline: 'Reconnecting', paused: 'Paused' } as const;
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">CONNECTION</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">connecting</span><span class="o">:</span><span class="w"> </span><span class="s1">'Connecting'</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="o">:</span><span class="w"> </span><span class="s1">'Live'</span><span class="p">,</span><span class="w"> </span><span class="nx">offline</span><span class="o">:</span><span class="w"> </span><span class="s1">'Reconnecting'</span><span class="p">,</span><span class="w"> </span><span class="nx">paused</span><span class="o">:</span><span class="w"> </span><span class="s1">'Paused'</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;svelte:head&gt;
-	&lt;title&gt;{problems &gt; 0 ? `(${count(problems)}) ` : ''}Watcher{instance ? ` · ${instance}` : ''}&lt;/title&gt;
-&lt;/svelte:head&gt;
+<span class="p">&lt;</span><span class="nt">svelte:head</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;{</span><span class="nx">problems</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`(</span><span class="si">${</span><span class="nx">count</span><span class="p">(</span><span class="nx">problems</span><span class="p">)</span><span class="si">}</span><span class="sb">) `</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}</span>Watcher<span class="p">{</span><span class="nx">instance</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">` · </span><span class="si">${</span><span class="nx">instance</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">svelte:head</span><span class="p">&gt;</span>
 
-{#if unreachable}
-	&lt;div class="content"&gt;&lt;p class="notice"&gt;API unreachable: {unreachable}&lt;/p&gt;&lt;/div&gt;
-{:else if bare}
-	{#if auth.status}{@render children()}{/if}
-{:else}
-	&lt;div class="shell" class:open={menuOpen}&gt;
-		&lt;aside class="side"&gt;
-			&lt;a class="brand" href="/"&gt;Watcher{#if instance}&lt;span class="instance"&gt;{instance}&lt;/span&gt;{/if}&lt;/a&gt;
-			&lt;nav aria-label="Main"&gt;
-				{#each NAV as group (group.title)}
-					&lt;div class="group"&gt;{group.title}&lt;/div&gt;
-					{#each group.items as item (item.href)}
-						&lt;a href={item.href} class:active={active(item.href)} aria-current={active(item.href) ? 'page' : undefined}&gt;
-							{item.label}
-							{#if item.href === '/problems' &amp;&amp; problems &gt; 0}&lt;span class="badge"&gt;{count(problems)}&lt;/span&gt;{/if}
-						&lt;/a&gt;
-					{/each}
-				{/each}
-				{#if admin}
-					&lt;div class="group"&gt;Configuration&lt;/div&gt;
-					{#each CONFIG_NAV as item (item.href)}
-						&lt;a href={item.href} class:active={active(item.href)} aria-current={active(item.href) ? 'page' : undefined}&gt;
-							{item.label}
-						&lt;/a&gt;
-					{/each}
-				{/if}
-				{#if auth.status?.required}
-					&lt;div class="group"&gt;Settings&lt;/div&gt;
-					&lt;a href="/account" class:active={active('/account')}&gt;Account&lt;/a&gt;
-					{#if admin}&lt;a href="/users" class:active={active('/users')}&gt;Users&lt;/a&gt;{/if}
-				{/if}
-			&lt;/nav&gt;
-		&lt;/aside&gt;
-		&lt;button class="scrim" type="button" aria-label="Close menu" onclick={() =&gt; (menuOpen = false)}&gt;&lt;/button&gt;
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">unreachable</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>API unreachable: <span class="p">{</span><span class="nx">unreachable</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">bare</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="p">}{</span><span class="k">@render</span><span class="w"> </span><span class="nx">children</span><span class="p">()}{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"shell"</span> <span class="na">class:open</span><span class="o">=</span><span class="p">{</span><span class="nx">menuOpen</span><span class="p">}&gt;</span>
+		<span class="p">&lt;</span><span class="nt">aside</span> <span class="na">class</span><span class="o">=</span><span class="s">"side"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"brand"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/"</span><span class="p">&gt;</span>Watcher<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">instance</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"instance"</span><span class="p">&gt;{</span><span class="nx">instance</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">nav</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Main"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">NAV</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">group</span><span class="w"> </span><span class="p">(</span><span class="nx">group</span><span class="p">.</span><span class="nx">title</span><span class="p">)}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"group"</span><span class="p">&gt;{</span><span class="nx">group</span><span class="p">.</span><span class="nx">title</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">group</span><span class="p">.</span><span class="nx">items</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">item</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="p">}</span> <span class="na">class:active</span><span class="o">=</span><span class="p">{</span><span class="nx">active</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="p">)}</span> <span class="na">aria-current</span><span class="o">=</span><span class="p">{</span><span class="nx">active</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'page'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">undefined</span><span class="p">}&gt;</span>
+							<span class="p">{</span><span class="nx">item</span><span class="p">.</span><span class="nx">label</span><span class="p">}</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'/problems'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">problems</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"badge"</span><span class="p">&gt;{</span><span class="nx">count</span><span class="p">(</span><span class="nx">problems</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">admin</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"group"</span><span class="p">&gt;</span>Configuration<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">CONFIG_NAV</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">item</span><span class="w"> </span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="p">}</span> <span class="na">class:active</span><span class="o">=</span><span class="p">{</span><span class="nx">active</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="p">)}</span> <span class="na">aria-current</span><span class="o">=</span><span class="p">{</span><span class="nx">active</span><span class="p">(</span><span class="nx">item</span><span class="p">.</span><span class="nx">href</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'page'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">undefined</span><span class="p">}&gt;</span>
+							<span class="p">{</span><span class="nx">item</span><span class="p">.</span><span class="nx">label</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="o">?</span><span class="p">.</span><span class="nx">required</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"group"</span><span class="p">&gt;</span>Settings<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/account"</span> <span class="na">class:active</span><span class="o">=</span><span class="p">{</span><span class="nx">active</span><span class="p">(</span><span class="s1">'/account'</span><span class="p">)}&gt;</span>Account<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">admin</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/users"</span> <span class="na">class:active</span><span class="o">=</span><span class="p">{</span><span class="nx">active</span><span class="p">(</span><span class="s1">'/users'</span><span class="p">)}&gt;</span>Users<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">aside</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"scrim"</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Close menu"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">menuOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)}&gt;&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 
-		&lt;div class="main"&gt;
-			&lt;header class="top"&gt;
-				&lt;button class="menu" type="button" aria-label="Menu" onclick={() =&gt; (menuOpen = !menuOpen)}&gt;☰&lt;/button&gt;
-				{#if live.connection === 'paused'}
-					&lt;button class="btn" type="button" onclick={() =&gt; live.refresh()}&gt;Refresh&lt;/button&gt;
-				{/if}
-				&lt;button
-					class="conn"
-					type="button"
-					data-connection={live.connection}
-					aria-pressed={live.connection === 'paused'}
-					title={live.connection === 'paused' ? 'Resume updates' : 'Pause updates'}
-					onclick={() =&gt; (live.connection === 'paused' ? live.resume() : live.pause())}
-				&gt;
-					&lt;span class="dot"&gt;&lt;/span&gt;{CONNECTION[live.connection]}
-				&lt;/button&gt;
-				{#if auth.status?.user}
-					&lt;span class="user"&gt;{auth.status.user.username}&lt;/span&gt;
-					&lt;button class="btn" type="button" onclick={signOut}&gt;Sign out&lt;/button&gt;
-				{/if}
-			&lt;/header&gt;
-			{#if live.error &amp;&amp; !live.loaded}
-				&lt;div class="content"&gt;&lt;p class="notice"&gt;API unreachable: {live.error}&lt;/p&gt;&lt;/div&gt;
-			{:else}
-				{@render children()}
-			{/if}
-		&lt;/div&gt;
-	&lt;/div&gt;
-	&lt;ActionLayer /&gt;
-{/if}
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"main"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">header</span> <span class="na">class</span><span class="o">=</span><span class="s">"top"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"menu"</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Menu"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">menuOpen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="nx">menuOpen</span><span class="p">)}&gt;</span>☰<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">connection</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'paused'</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">refresh</span><span class="p">()}&gt;</span>Refresh<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">button</span>
+					<span class="na">class</span><span class="o">=</span><span class="s">"conn"</span>
+					<span class="na">type</span><span class="o">=</span><span class="s">"button"</span>
+					<span class="na">data-connection</span><span class="o">=</span><span class="p">{</span><span class="nx">live</span><span class="p">.</span><span class="nx">connection</span><span class="p">}</span>
+					<span class="na">aria-pressed</span><span class="o">=</span><span class="p">{</span><span class="nx">live</span><span class="p">.</span><span class="nx">connection</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'paused'</span><span class="p">}</span>
+					<span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">live</span><span class="p">.</span><span class="nx">connection</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'paused'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Resume updates'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Pause updates'</span><span class="p">}</span>
+					<span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">live</span><span class="p">.</span><span class="nx">connection</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'paused'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">resume</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">pause</span><span class="p">())}</span>
+				<span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"dot"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="nx">CONNECTION</span><span class="p">[</span><span class="nx">live</span><span class="p">.</span><span class="nx">connection</span><span class="p">]}</span>
+				<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="o">?</span><span class="p">.</span><span class="nx">user</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"user"</span><span class="p">&gt;{</span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">user</span><span class="p">.</span><span class="nx">username</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">signOut</span><span class="p">}&gt;</span>Sign out<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">error</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">live</span><span class="p">.</span><span class="nx">loaded</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>API unreachable: <span class="p">{</span><span class="nx">live</span><span class="p">.</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">@render</span><span class="w"> </span><span class="nx">children</span><span class="p">()}</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">ActionLayer</span> <span class="p">/&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;style&gt;
-	.shell {
-		display: grid;
-		grid-template-columns: var(--sidebar) 1fr;
-		min-height: 100vh;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">shell</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--sidebar</span><span class="p">)</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">vh</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.side {
-		background: var(--side-bg);
-		color: var(--side-text);
-		padding: 0 0 16px;
-		position: sticky;
-		top: 0;
-		height: 100vh;
-		overflow-y: auto;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">side</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--side-bg</span><span class="p">);</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--side-text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">sticky</span><span class="p">;</span>
+<span class="w">		</span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">vh</span><span class="p">;</span>
+<span class="w">		</span><span class="k">overflow-y</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.brand {
-		display: block;
-		padding: 14px 16px;
-		font-size: 16px;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		color: #fff;
-		text-decoration: none;
-		border-bottom: 1px solid rgb(255 255 255 / 0.06);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">brand</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span>
+<span class="w">		</span><span class="k">letter-spacing</span><span class="p">:</span><span class="w"> </span><span class="mf">0.04</span><span class="kt">em</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">255</span><span class="w"> </span><span class="mi">255</span><span class="w"> </span><span class="mi">255</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.06</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.instance {
-		display: block;
-		font-size: 11px;
-		font-weight: 500;
-		letter-spacing: 0;
-		color: var(--side-muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">instance</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="w">		</span><span class="k">letter-spacing</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--side-muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.group {
-		padding: 14px 16px 4px;
-		font-size: 11px;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: var(--side-muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">group</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-transform</span><span class="p">:</span><span class="w"> </span><span class="kc">uppercase</span><span class="p">;</span>
+<span class="w">		</span><span class="k">letter-spacing</span><span class="p">:</span><span class="w"> </span><span class="mf">0.06</span><span class="kt">em</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--side-muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	nav a {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding: 6px 16px;
-		color: var(--side-text);
-		text-decoration: none;
-		border-left: 3px solid transparent;
-	}
+<span class="w">	</span><span class="nt">nav</span><span class="w"> </span><span class="nt">a</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">space-between</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--side-text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="kc">transparent</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	nav a:hover {
-		background: var(--side-active);
-		text-decoration: none;
-	}
+<span class="w">	</span><span class="nt">nav</span><span class="w"> </span><span class="nt">a</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--side-active</span><span class="p">);</span>
+<span class="w">		</span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	nav a.active {
-		background: var(--side-active);
-		border-left-color: var(--link);
-		color: #fff;
-	}
+<span class="w">	</span><span class="nt">nav</span><span class="w"> </span><span class="nt">a</span><span class="p">.</span><span class="nc">active</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--side-active</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-left-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.badge {
-		background: var(--crit);
-		color: #fff;
-		border-radius: 9px;
-		padding: 0 7px;
-		font-size: 11px;
-		font-weight: 700;
-		line-height: 17px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">badge</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">9</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">7</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span>
+<span class="w">		</span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.main {
-		min-width: 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">main</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.top {
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-		gap: 12px;
-		height: 44px;
-		padding: 0 20px;
-		background: var(--panel);
-		border-bottom: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">top</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">flex-end</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">44</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.menu {
-		display: none;
-		margin-right: auto;
-		font-size: 18px;
-		background: none;
-		border: 0;
-		color: var(--text);
-		cursor: pointer;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-right</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.conn {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		color: var(--muted);
-		font: inherit;
-		font-size: 12px;
-		padding: 3px 8px;
-		background: none;
-		border: 1px solid transparent;
-		border-radius: 3px;
-		cursor: pointer;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">conn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font</span><span class="p">:</span><span class="w"> </span><span class="kc">inherit</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="kc">transparent</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.conn:hover {
-		border-color: var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">conn</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.conn[data-connection='paused'] {
-		color: var(--text);
-		font-weight: 600;
-		border-color: var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">conn</span><span class="o">[</span><span class="nt">data-connection</span><span class="o">=</span><span class="s1">'paused'</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.dot {
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
-		background: var(--pending);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">dot</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--pending</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	[data-connection='live'] .dot {
-		background: var(--ok);
-	}
+<span class="w">	</span><span class="o">[</span><span class="nt">data-connection</span><span class="o">=</span><span class="s1">'live'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">dot</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	[data-connection='offline'] .dot {
-		background: var(--warn);
-	}
+<span class="w">	</span><span class="o">[</span><span class="nt">data-connection</span><span class="o">=</span><span class="s1">'offline'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">dot</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--warn</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.user {
-		font-weight: 600;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">user</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.scrim {
-		display: none;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">scrim</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	@media (max-width: 720px) {
-		.shell {
-			grid-template-columns: 1fr;
-		}
-		.side {
-			position: fixed;
-			z-index: 20;
-			left: 0;
-			width: var(--sidebar);
-			transform: translateX(-100%);
-			transition: transform 150ms ease;
-		}
-		.open .side {
-			transform: none;
-		}
-		.open .scrim {
-			display: block;
-			position: fixed;
-			inset: 0;
-			z-index: 10;
-			background: rgb(0 0 0 / 0.35);
-			border: 0;
-		}
-		.menu {
-			display: block;
-		}
-		.top {
-			padding: 0 10px;
-		}
-	}
+<span class="w">	</span><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">max-width</span><span class="o">:</span><span class="w"> </span><span class="nt">720px</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">shell</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">side</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">fixed</span><span class="p">;</span>
+<span class="w">			</span><span class="k">z-index</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="w">			</span><span class="k">left</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">			</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--sidebar</span><span class="p">);</span>
+<span class="w">			</span><span class="k">transform</span><span class="p">:</span><span class="w"> </span><span class="nb">translateX</span><span class="p">(</span><span class="mi">-100</span><span class="kt">%</span><span class="p">);</span>
+<span class="w">			</span><span class="k">transition</span><span class="p">:</span><span class="w"> </span><span class="k">transform</span><span class="w"> </span><span class="mi">150</span><span class="kt">ms</span><span class="w"> </span><span class="kc">ease</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">open</span><span class="w"> </span><span class="p">.</span><span class="nc">side</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">transform</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">open</span><span class="w"> </span><span class="p">.</span><span class="nc">scrim</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span>
+<span class="w">			</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">fixed</span><span class="p">;</span>
+<span class="w">			</span><span class="k">inset</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">			</span><span class="k">z-index</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="w">			</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.35</span><span class="p">);</span>
+<span class="w">			</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">top</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	@media (prefers-reduced-motion: reduce) {
-		.side {
-			transition: none;
-		}
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">prefers-reduced-motion</span><span class="o">:</span><span class="w"> </span><span class="nt">reduce</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">side</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">transition</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/setup/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/setup/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/setup/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -826,763 +826,763 @@
 <span class="normal">749</span>
 <span class="normal">750</span>
 <span class="normal">751</span>
-<span class="normal">752</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	First-run setup: unlocked with the token from the server log, then the
-	same answers as `watcher init`, a summary of the files, and a handover
-	to the normal server.
---&gt;
-&lt;script lang="ts"&gt;
-	import { onMount } from 'svelte';
+<span class="normal">752</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	First-run setup: unlocked with the token from the server log, then the</span>
+<span class="cm">	same answers as `watcher init`, a summary of the files, and a handover</span>
+<span class="cm">	to the normal server.</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onMount</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
 
-	interface Defaults {
-		dir: string;
-		hostname: string;
-		listen: string;
-		plugins: string | null;
-		existing: string[];
-		min_password: number;
-		/** The server's time zone, and all IANA names for suggestions. */
-		timezone: string;
-		timezones: string[];
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Defaults</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">dir</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">hostname</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">listen</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">plugins</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">existing</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
+<span class="w">		</span><span class="nx">min_password</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** The server's time zone, and all IANA names for suggestions. */</span>
+<span class="w">		</span><span class="nx">timezone</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">timezones</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[];</span>
+<span class="w">	</span><span class="p">}</span>
 
-	interface PlannedFile {
-		path: string;
-		contents: string;
-		exists: boolean;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">PlannedFile</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">contents</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">exists</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const STEPS = ['Unlock', 'Instance', 'Database', 'Web Access', 'Admin', 'Notifications', 'Monitoring', 'Summary'] as const;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">STEPS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'Unlock'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Instance'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Database'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Web Access'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Admin'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Notifications'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Monitoring'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Summary'</span><span class="p">]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
 
-	let step = $state(0);
-	let token = $state('');
-	let defaults = $state&lt;Defaults | null&gt;(null);
-	let error = $state&lt;string | null&gt;(null);
-	let busy = $state(false);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">defaults</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Defaults</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
 
-	// Answers
-	let role = $state&lt;'standalone' | 'hub'&gt;('standalone');
-	let instanceName = $state('');
-	let timezone = $state('');
-	let databaseUrl = $state('');
-	let dbResult = $state&lt;string | null&gt;(null);
-	let listen = $state('127.0.0.1:8080');
-	let publicUrl = $state('');
-	let tlsMode = $state&lt;'none' | 'self' | 'files' | 'acme'&gt;('none');
-	let cert = $state('');
-	let key = $state('');
-	let acmeDomains = $state('');
-	let acmeEmail = $state('');
-	let acmeDirectory = $state('');
-	let adminName = $state('admin');
-	let adminPassword = $state('');
-	let adminConfirm = $state('');
-	/** Two-factor authentication for the admin: a secret, confirmed with a code from the app. */
-	let totpOn = $state(false);
-	let totpSetup = $state&lt;{ secret: string; qr: string } | null&gt;(null);
-	let totpCode = $state('');
-	let totpVerified = $state(false);
-	let alertEmail = $state('');
-	let alertWebhook = $state('');
-	let smtpOn = $state(false);
-	let smtp = $state({ host: '', port: '', tls: 'starttls', username: '', password: '', from: '' });
-	let testResult = $state&lt;string | null&gt;(null);
-	let monitorLocalhost = $state(true);
-	let files = $state&lt;PlannedFile[]&gt;([]);
-	let done = $state&lt;{ url: string; recovery: string[] } | null&gt;(null);
-	let copied = $state(false);
+<span class="w">	</span><span class="c1">// Answers</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="s1">'standalone'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'hub'</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'standalone'</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">instanceName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">timezone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">databaseUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">dbResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">listen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">'127.0.0.1:8080'</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">publicUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">tlsMode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="s1">'none'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'self'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'files'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'acme'</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'none'</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">cert</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">acmeDomains</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">acmeEmail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">acmeDirectory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">adminName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">adminPassword</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">adminConfirm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** Two-factor authentication for the admin: a secret, confirmed with a code from the app. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">totpOn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">totpSetup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">secret</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">qr</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">totpCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">totpVerified</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">alertEmail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">alertWebhook</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">smtpOn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">smtp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">({</span><span class="w"> </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">port</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">tls</span><span class="o">:</span><span class="w"> </span><span class="s1">'starttls'</span><span class="p">,</span><span class="w"> </span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">password</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="kr">from</span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="p">});</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">testResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">monitorLocalhost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">PlannedFile</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">recovery</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
 
-	onMount(() =&gt; {
-		try {
-			token = sessionStorage.getItem('watcher-setup-token') ?? '';
-		} catch {
-			// storage blocked
-		}
-		if (token) unlock();
-	});
+<span class="w">	</span><span class="nx">onMount</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">sessionStorage</span><span class="p">.</span><span class="nx">getItem</span><span class="p">(</span><span class="s1">'watcher-setup-token'</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="c1">// storage blocked</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">token</span><span class="p">)</span><span class="w"> </span><span class="nx">unlock</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	async function call&lt;T&gt;(method: string, path: string, body?: unknown): Promise&lt;T&gt; {
-		const res = await fetch(`/api/v1/setup${path}`, {
-			method,
-			headers: { 'x-setup-token': token.trim(), ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
-			body: body === undefined ? undefined : JSON.stringify(body)
-		});
-		const json = await res.json().catch(() =&gt; ({}));
-		if (!res.ok) throw new Error(json.error ?? `${res.status} ${res.statusText}`);
-		return json as T;
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">call</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="p">(</span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">path</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">body?</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="sb">`/api/v1/setup</span><span class="si">${</span><span class="nx">path</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">method</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'x-setup-token'</span><span class="o">:</span><span class="w"> </span><span class="nx">token</span><span class="p">.</span><span class="nx">trim</span><span class="p">(),</span><span class="w"> </span><span class="p">...(</span><span class="nx">body</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'content-type'</span><span class="o">:</span><span class="w"> </span><span class="s1">'application/json'</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">},</span>
+<span class="w">			</span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">body</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">undefined</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">JSON.stringify</span><span class="p">(</span><span class="nx">body</span><span class="p">)</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">res</span><span class="p">.</span><span class="nx">json</span><span class="p">().</span><span class="k">catch</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({}));</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="nx">json</span><span class="p">.</span><span class="nx">error</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">status</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">res</span><span class="p">.</span><span class="nx">statusText</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">json</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">T</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function run(action: () =&gt; Promise&lt;void&gt;) {
-		error = null;
-		busy = true;
-		try {
-			await action();
-		} catch (e) {
-			error = e instanceof Error ? e.message : String(e);
-		} finally {
-			busy = false;
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="nx">action</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">action</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function unlock(event?: SubmitEvent) {
-		event?.preventDefault();
-		return run(async () =&gt; {
-			const res = await fetch('/api/v1/setup/unlock', {
-				method: 'POST',
-				headers: { 'content-type': 'application/json' },
-				body: JSON.stringify({ token: token.trim() })
-			});
-			if (!res.ok) throw new Error('Wrong setup token.');
-			try {
-				sessionStorage.setItem('watcher-setup-token', token.trim());
-			} catch {
-				// storage blocked
-			}
-			defaults = await call&lt;Defaults&gt;('GET', '');
-			listen = defaults.listen;
-			instanceName ||= defaults.hostname;
-			timezone ||= defaults.timezone;
-			step = 1;
-		});
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">unlock</span><span class="p">(</span><span class="nx">event?</span><span class="o">:</span><span class="w"> </span><span class="kt">SubmitEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">event</span><span class="o">?</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/v1/setup/unlock'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">method</span><span class="o">:</span><span class="w"> </span><span class="s1">'POST'</span><span class="p">,</span>
+<span class="w">				</span><span class="nx">headers</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s1">'content-type'</span><span class="o">:</span><span class="w"> </span><span class="s1">'application/json'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">JSON.stringify</span><span class="p">({</span><span class="w"> </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">token.trim</span><span class="p">()</span><span class="w"> </span><span class="p">})</span>
+<span class="w">			</span><span class="p">});</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">res</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">'Wrong setup token.'</span><span class="p">);</span>
+<span class="w">			</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">sessionStorage</span><span class="p">.</span><span class="nx">setItem</span><span class="p">(</span><span class="s1">'watcher-setup-token'</span><span class="p">,</span><span class="w"> </span><span class="nx">token</span><span class="p">.</span><span class="nx">trim</span><span class="p">());</span>
+<span class="w">			</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="c1">// storage blocked</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">			</span><span class="nx">defaults</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="o">&lt;</span><span class="nx">Defaults</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'GET'</span><span class="p">,</span><span class="w"> </span><span class="s1">''</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">listen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">defaults</span><span class="p">.</span><span class="nx">listen</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">instanceName</span><span class="w"> </span><span class="o">||=</span><span class="w"> </span><span class="nx">defaults</span><span class="p">.</span><span class="nx">hostname</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">timezone</span><span class="w"> </span><span class="o">||=</span><span class="w"> </span><span class="nx">defaults</span><span class="p">.</span><span class="nx">timezone</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function testDatabase() {
-		return run(async () =&gt; {
-			dbResult = null;
-			const r = await call&lt;{ backend: string; users: number }&gt;('POST', '/database', { url: databaseUrl.trim() });
-			dbResult = `${r.backend}; schema ready${r.users ? `; ${r.users} user(s) exist` : ''}`;
-		});
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">testDatabase</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">dbResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">backend</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">users</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'POST'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/database'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">databaseUrl.trim</span><span class="p">()</span><span class="w"> </span><span class="p">});</span>
+<span class="w">			</span><span class="nx">dbResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">r</span><span class="p">.</span><span class="nx">backend</span><span class="si">}</span><span class="sb">; schema ready</span><span class="si">${</span><span class="nx">r</span><span class="p">.</span><span class="nx">users</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`; </span><span class="si">${</span><span class="nx">r</span><span class="p">.</span><span class="nx">users</span><span class="si">}</span><span class="sb"> user(s) exist`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function toggleTotp() {
-		if (!totpOn || totpSetup) return;
-		run(async () =&gt; {
-			totpSetup = await call&lt;{ secret: string; qr: string }&gt;('POST', '/totp', {
-				username: adminName.trim(),
-				issuer: instanceName.trim() || null
-			});
-		});
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">toggleTotp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">totpOn</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">totpSetup</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">run</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">totpSetup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">secret</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">qr</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'POST'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/totp'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="kt">adminName.trim</span><span class="p">(),</span>
+<span class="w">				</span><span class="nx">issuer</span><span class="o">:</span><span class="w"> </span><span class="kt">instanceName.trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">			</span><span class="p">});</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function verifyTotp() {
-		if (!totpSetup) return;
-		const secret = totpSetup.secret;
-		run(async () =&gt; {
-			await call('POST', '/totp/check', { secret, code: totpCode.trim() });
-			totpVerified = true;
-		});
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">verifyTotp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">totpSetup</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">secret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">totpSetup</span><span class="p">.</span><span class="nx">secret</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">run</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="p">(</span><span class="s1">'POST'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/totp/check'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">secret</span><span class="p">,</span><span class="w"> </span><span class="nx">code</span><span class="o">:</span><span class="w"> </span><span class="kt">totpCode.trim</span><span class="p">()</span><span class="w"> </span><span class="p">});</span>
+<span class="w">			</span><span class="nx">totpVerified</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** The key in groups of four, as apps show it. */
-	const grouped = (secret: string) =&gt; secret.replace(/(.{4})(?=.)/g, '$1 ');
+<span class="w">	</span><span class="cm">/** The key in groups of four, as apps show it. */</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">grouped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">secret</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">secret</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="sr">/(.{4})(?=.)/g</span><span class="p">,</span><span class="w"> </span><span class="s1">'$1 '</span><span class="p">);</span>
 
-	async function copyCodes() {
-		if (!done) return;
-		await navigator.clipboard.writeText(done.recovery.join('\n') + '\n');
-		copied = true;
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">copyCodes</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">done</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">clipboard</span><span class="p">.</span><span class="nx">writeText</span><span class="p">(</span><span class="nx">done</span><span class="p">.</span><span class="nx">recovery</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">'\n'</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">'\n'</span><span class="p">);</span>
+<span class="w">		</span><span class="nx">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** The first name the ACME certificate is for: the domains, else the public URL's host. */
-	function acmeHost(): string {
-		const first = list(acmeDomains)[0];
-		if (first) return first;
-		try {
-			const host = new URL(publicUrl.trim()).hostname;
-			return /^[\d.]+$|^\[/.test(host) ? '' : host;
-		} catch {
-			return '';
-		}
-	}
+<span class="w">	</span><span class="cm">/** The first name the ACME certificate is for: the domains, else the public URL's host. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">acmeHost</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">acmeDomains</span><span class="p">)[</span><span class="mf">0</span><span class="p">];</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">first</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">first</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URL</span><span class="p">(</span><span class="nx">publicUrl</span><span class="p">.</span><span class="nx">trim</span><span class="p">()).</span><span class="nx">hostname</span><span class="p">;</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="sr">/^[\d.]+$|^\[/</span><span class="p">.</span><span class="nx">test</span><span class="p">(</span><span class="nx">host</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">host</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function list(text: string) {
-		return text
-			.split(',')
-			.map((s) =&gt; s.trim())
-			.filter(Boolean);
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">text</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">trim</span><span class="p">())</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function smtpAnswer() {
-		if (!smtpOn) return null;
-		return {
-			host: smtp.host.trim(),
-			port: smtp.port.trim() ? Number(smtp.port) : null,
-			tls: smtp.tls,
-			username: smtp.username.trim() || null,
-			password: smtp.password || null,
-			from: smtp.from.trim()
-		};
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">smtpAnswer</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">smtpOn</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">smtp.host.trim</span><span class="p">(),</span>
+<span class="w">			</span><span class="nx">port</span><span class="o">:</span><span class="w"> </span><span class="kt">smtp.port.trim</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nb">Number</span><span class="p">(</span><span class="nx">smtp</span><span class="p">.</span><span class="nx">port</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">tls</span><span class="o">:</span><span class="w"> </span><span class="kt">smtp.tls</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="kt">smtp.username.trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">password</span><span class="o">:</span><span class="w"> </span><span class="kt">smtp.password</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">smtp.from.trim</span><span class="p">()</span>
+<span class="w">		</span><span class="p">};</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function sendTest() {
-		return run(async () =&gt; {
-			testResult = null;
-			const r = await call&lt;{ results: { channel: string; error: string | null }[] }&gt;('POST', '/notify-test', {
-				smtp: smtpAnswer(),
-				email: list(alertEmail),
-				webhook: alertWebhook.trim() || null
-			});
-			testResult = r.results.length
-				? r.results.map((x) =&gt; `${x.channel}: ${x.error ?? 'sent'}`).join('; ')
-				: 'No email or webhook to test.';
-		});
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">sendTest</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">testResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">results</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">channel</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">error</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">}[]</span><span class="w"> </span><span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'POST'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/notify-test'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">smtp</span><span class="o">:</span><span class="w"> </span><span class="kt">smtpAnswer</span><span class="p">(),</span>
+<span class="w">				</span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">list</span><span class="p">(</span><span class="nx">alertEmail</span><span class="p">),</span>
+<span class="w">				</span><span class="nx">webhook</span><span class="o">:</span><span class="w"> </span><span class="kt">alertWebhook.trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">			</span><span class="p">});</span>
+<span class="w">			</span><span class="nx">testResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">results</span><span class="p">.</span><span class="nx">length</span>
+<span class="w">				</span><span class="o">?</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">results</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">x</span><span class="p">.</span><span class="nx">channel</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">x</span><span class="p">.</span><span class="nx">error</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">'sent'</span><span class="si">}</span><span class="sb">`</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">'; '</span><span class="p">)</span>
+<span class="w">				</span><span class="o">:</span><span class="w"> </span><span class="s1">'No email or webhook to test.'</span><span class="p">;</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let database = $derived(databaseUrl.trim() !== '');
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">database</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">databaseUrl</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">''</span><span class="p">);</span>
 
-	function answers() {
-		return {
-			role,
-			instance_name: instanceName.trim() || null,
-			listen: listen.trim(),
-			public_url: publicUrl.trim() || null,
-			timezone: timezone.trim() || null,
-			tls:
-				tlsMode === 'self'
-					? { self_signed: true }
-					: tlsMode === 'files'
-						? { cert: cert.trim(), key: key.trim() }
-						: tlsMode === 'acme'
-							? {
-									acme: {
-										domains: list(acmeDomains),
-										email: acmeEmail.trim() || null,
-										// Left out, the server uses Let's Encrypt.
-										...(acmeDirectory.trim() ? { directory: acmeDirectory.trim() } : {})
-									}
-								}
-							: null,
-			database_url: database ? databaseUrl.trim() : null,
-			admin: database
-				? {
-						username: adminName.trim(),
-						password: adminPassword,
-						totp_secret: totpOn &amp;&amp; totpVerified &amp;&amp; totpSetup ? totpSetup.secret : null
-					}
-				: null,
-			smtp: smtpAnswer(),
-			alert_email: list(alertEmail),
-			alert_webhook: alertWebhook.trim() || null,
-			monitor_localhost: monitorLocalhost,
-			test_notification: false
-		};
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">answers</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">role</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">instance_name</span><span class="o">:</span><span class="w"> </span><span class="kt">instanceName.trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">listen</span><span class="o">:</span><span class="w"> </span><span class="kt">listen.trim</span><span class="p">(),</span>
+<span class="w">			</span><span class="nx">public_url</span><span class="o">:</span><span class="w"> </span><span class="kt">publicUrl.trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">timezone</span><span class="o">:</span><span class="w"> </span><span class="kt">timezone.trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">tls</span><span class="o">:</span>
+<span class="w">				</span><span class="kt">tlsMode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'self'</span>
+<span class="w">					</span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">self_signed</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">					</span><span class="o">:</span><span class="w"> </span><span class="nx">tlsMode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'files'</span>
+<span class="w">						</span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">cert</span><span class="o">:</span><span class="w"> </span><span class="kt">cert.trim</span><span class="p">(),</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">key.trim</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="w">						</span><span class="o">:</span><span class="w"> </span><span class="nx">tlsMode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'acme'</span>
+<span class="w">							</span><span class="o">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">									</span><span class="nx">acme</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">										</span><span class="nx">domains</span><span class="o">:</span><span class="w"> </span><span class="kt">list</span><span class="p">(</span><span class="nx">acmeDomains</span><span class="p">),</span>
+<span class="w">										</span><span class="nx">email</span><span class="o">:</span><span class="w"> </span><span class="kt">acmeEmail.trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">										</span><span class="c1">// Left out, the server uses Let's Encrypt.</span>
+<span class="w">										</span><span class="p">...(</span><span class="nx">acmeDirectory</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">directory</span><span class="o">:</span><span class="w"> </span><span class="kt">acmeDirectory.trim</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{})</span>
+<span class="w">									</span><span class="p">}</span>
+<span class="w">								</span><span class="p">}</span>
+<span class="w">							</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">database_url</span><span class="o">:</span><span class="w"> </span><span class="kt">database</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">databaseUrl</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">admin</span><span class="o">:</span><span class="w"> </span><span class="kt">database</span>
+<span class="w">				</span><span class="o">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">						</span><span class="nx">username</span><span class="o">:</span><span class="w"> </span><span class="kt">adminName.trim</span><span class="p">(),</span>
+<span class="w">						</span><span class="nx">password</span><span class="o">:</span><span class="w"> </span><span class="kt">adminPassword</span><span class="p">,</span>
+<span class="w">						</span><span class="nx">totp_secret</span><span class="o">:</span><span class="w"> </span><span class="kt">totpOn</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">totpVerified</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">totpSetup</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">totpSetup.secret</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">null</span>
+<span class="w">					</span><span class="p">}</span>
+<span class="w">				</span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">smtp</span><span class="o">:</span><span class="w"> </span><span class="kt">smtpAnswer</span><span class="p">(),</span>
+<span class="w">			</span><span class="nx">alert_email</span><span class="o">:</span><span class="w"> </span><span class="kt">list</span><span class="p">(</span><span class="nx">alertEmail</span><span class="p">),</span>
+<span class="w">			</span><span class="nx">alert_webhook</span><span class="o">:</span><span class="w"> </span><span class="kt">alertWebhook.trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">monitor_localhost</span><span class="o">:</span><span class="w"> </span><span class="kt">monitorLocalhost</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">test_notification</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span>
+<span class="w">		</span><span class="p">};</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Checks for a step before moving on; returns an error or null. */
-	function check(s: number): string | null {
-		switch (STEPS[s]) {
-			case 'Admin':
-				if (!database) return null;
-				if (!adminName.trim()) return 'Username required.';
-				if (adminPassword.length &lt; (defaults?.min_password ?? 10))
-					return `Password: min. ${defaults?.min_password ?? 10} characters.`;
-				if (adminPassword !== adminConfirm) return 'Passwords differ.';
-				if (totpOn &amp;&amp; !totpVerified) return 'Two-factor: enter the code from the app and click Verify, or turn it off.';
-				return null;
-			case 'Instance':
-				// The server checks too; without a list (no time zone data) leave it to it.
-				if (timezone.trim() &amp;&amp; defaults?.timezones.length &amp;&amp; !defaults.timezones.includes(timezone.trim()))
-					return `Timezone: unknown "${timezone.trim()}" (an IANA name like Europe/Berlin).`;
-				return null;
-			case 'Web Access':
-				if (tlsMode === 'files' &amp;&amp; (!cert.trim() || !key.trim())) return 'Certificate and key paths required.';
-				if (tlsMode === 'acme' &amp;&amp; !acmeHost()) return 'ACME: domains, or a public URL with a host name, required.';
-				return null;
-			default:
-				return null;
-		}
-	}
+<span class="w">	</span><span class="cm">/** Checks for a step before moving on; returns an error or null. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">check</span><span class="p">(</span><span class="nx">s</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">s</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">case</span><span class="w"> </span><span class="s1">'Admin'</span><span class="o">:</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">database</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">adminName</span><span class="p">.</span><span class="nx">trim</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">'Username required.'</span><span class="p">;</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">adminPassword</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="nx">defaults</span><span class="o">?</span><span class="p">.</span><span class="nx">min_password</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">10</span><span class="p">))</span>
+<span class="w">					</span><span class="k">return</span><span class="w"> </span><span class="sb">`Password: min. </span><span class="si">${</span><span class="nx">defaults</span><span class="o">?</span><span class="p">.</span><span class="nx">min_password</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">10</span><span class="si">}</span><span class="sb"> characters.`</span><span class="p">;</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">adminPassword</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">adminConfirm</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">'Passwords differ.'</span><span class="p">;</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">totpOn</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">totpVerified</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">'Two-factor: enter the code from the app and click Verify, or turn it off.'</span><span class="p">;</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="k">case</span><span class="w"> </span><span class="s1">'Instance'</span><span class="o">:</span>
+<span class="w">				</span><span class="c1">// The server checks too; without a list (no time zone data) leave it to it.</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">timezone</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">defaults</span><span class="o">?</span><span class="p">.</span><span class="nx">timezones</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">defaults</span><span class="p">.</span><span class="nx">timezones</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="nx">timezone</span><span class="p">.</span><span class="nx">trim</span><span class="p">()))</span>
+<span class="w">					</span><span class="k">return</span><span class="w"> </span><span class="sb">`Timezone: unknown "</span><span class="si">${</span><span class="nx">timezone</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="si">}</span><span class="sb">" (an IANA name like Europe/Berlin).`</span><span class="p">;</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="k">case</span><span class="w"> </span><span class="s1">'Web Access'</span><span class="o">:</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">tlsMode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'files'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">cert</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="nx">key</span><span class="p">.</span><span class="nx">trim</span><span class="p">()))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">'Certificate and key paths required.'</span><span class="p">;</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">tlsMode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'acme'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">acmeHost</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">'ACME: domains, or a public URL with a host name, required.'</span><span class="p">;</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">default</span><span class="o">:</span>
+<span class="w">				</span><span class="kt">return</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function next() {
-		error = check(step);
-		if (error) return;
-		step++;
-		if (STEPS[step] === 'Summary') {
-			files = [];
-			run(async () =&gt; {
-				files = (await call&lt;{ files: PlannedFile[] }&gt;('POST', '/plan', answers())).files;
-			});
-		}
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">next</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">check</span><span class="p">(</span><span class="nx">step</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">error</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">step</span><span class="o">++</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Summary'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">			</span><span class="nx">run</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">files</span><span class="o">:</span><span class="w"> </span><span class="kt">PlannedFile</span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'POST'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/plan'</span><span class="p">,</span><span class="w"> </span><span class="nx">answers</span><span class="p">())).</span><span class="nx">files</span><span class="p">;</span>
+<span class="w">			</span><span class="p">});</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function back() {
-		error = null;
-		step--;
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">back</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">step</span><span class="o">--</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function apply() {
-		return run(async () =&gt; {
-			const r = await call&lt;{ listen: string; scheme: string; recovery_codes: string[] }&gt;('POST', '/apply', answers());
-			try {
-				sessionStorage.removeItem('watcher-setup-token');
-			} catch {
-				// storage blocked
-			}
-			const [host, port] = splitAddr(r.listen);
-			const sameHost = ['0.0.0.0', '[::]', '::'].includes(host) ? location.hostname : host;
-			// The ACME certificate is for its domain, not for the listen address.
-			const url =
-				tlsMode === 'acme'
-					? `https://${acmeHost()}${port === '443' ? '' : `:${port}`}/`
-					: `${r.scheme}://${sameHost.includes(':') &amp;&amp; !sameHost.startsWith('[') ? `[${sameHost}]` : sameHost}:${port}/`;
-			done = { url, recovery: r.recovery_codes ?? [] };
-			// The server restarts with the new config; continue there, unless
-			// there are recovery codes to save first.
-			if (url.startsWith(location.origin) &amp;&amp; done.recovery.length === 0) waitFor(url);
-		});
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">apply</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">run</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">call</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">listen</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">scheme</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">recovery_codes</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'POST'</span><span class="p">,</span><span class="w"> </span><span class="s1">'/apply'</span><span class="p">,</span><span class="w"> </span><span class="nx">answers</span><span class="p">());</span>
+<span class="w">			</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">sessionStorage</span><span class="p">.</span><span class="nx">removeItem</span><span class="p">(</span><span class="s1">'watcher-setup-token'</span><span class="p">);</span>
+<span class="w">			</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="c1">// storage blocked</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">port</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">splitAddr</span><span class="p">(</span><span class="nx">r</span><span class="p">.</span><span class="nx">listen</span><span class="p">);</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">sameHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'0.0.0.0'</span><span class="p">,</span><span class="w"> </span><span class="s1">'[::]'</span><span class="p">,</span><span class="w"> </span><span class="s1">'::'</span><span class="p">].</span><span class="nx">includes</span><span class="p">(</span><span class="nx">host</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">location.hostname</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">host</span><span class="p">;</span>
+<span class="w">			</span><span class="c1">// The ACME certificate is for its domain, not for the listen address.</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">url</span><span class="w"> </span><span class="o">=</span>
+<span class="w">				</span><span class="nx">tlsMode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'acme'</span>
+<span class="w">					</span><span class="o">?</span><span class="w"> </span><span class="sb">`https://</span><span class="si">${</span><span class="nx">acmeHost</span><span class="p">()</span><span class="si">}${</span><span class="nx">port</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'443'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sb">`:</span><span class="si">${</span><span class="nx">port</span><span class="si">}</span><span class="sb">`</span><span class="si">}</span><span class="sb">/`</span>
+<span class="w">					</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">r</span><span class="p">.</span><span class="nx">scheme</span><span class="si">}</span><span class="sb">://</span><span class="si">${</span><span class="nx">sameHost</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">':'</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">sameHost</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="s1">'['</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`[</span><span class="si">${</span><span class="nx">sameHost</span><span class="si">}</span><span class="sb">]`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">sameHost</span><span class="si">}</span><span class="sb">:</span><span class="si">${</span><span class="nx">port</span><span class="si">}</span><span class="sb">/`</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">done</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="nx">recovery</span><span class="o">:</span><span class="w"> </span><span class="kt">r.recovery_codes</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">			</span><span class="c1">// The server restarts with the new config; continue there, unless</span>
+<span class="w">			</span><span class="c1">// there are recovery codes to save first.</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">url</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">done</span><span class="p">.</span><span class="nx">recovery</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="nx">waitFor</span><span class="p">(</span><span class="nx">url</span><span class="p">);</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function splitAddr(addr: string): [string, string] {
-		const i = addr.lastIndexOf(':');
-		return [addr.slice(0, i), addr.slice(i + 1)];
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">splitAddr</span><span class="p">(</span><span class="nx">addr</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">addr</span><span class="p">.</span><span class="nx">lastIndexOf</span><span class="p">(</span><span class="s1">':'</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="nx">addr</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">),</span><span class="w"> </span><span class="nx">addr</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)];</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function waitFor(url: string) {
-		for (let i = 0; i &lt; 60; i++) {
-			await new Promise((r) =&gt; setTimeout(r, 1000));
-			try {
-				const h = await (await fetch('/api/v1/health')).json();
-				if (h.status === 'ok') {
-					location.href = url;
-					return;
-				}
-			} catch {
-				// restarting
-			}
-		}
-	}
-&lt;/script&gt;
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">waitFor</span><span class="p">(</span><span class="nx">url</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">60</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Promise</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">r</span><span class="p">,</span><span class="w"> </span><span class="mf">1000</span><span class="p">));</span>
+<span class="w">			</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="kd">const</span><span class="w"> </span><span class="nx">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">fetch</span><span class="p">(</span><span class="s1">'/api/v1/health'</span><span class="p">)).</span><span class="nx">json</span><span class="p">();</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">h</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'ok'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">					</span><span class="nx">location</span><span class="p">.</span><span class="nx">href</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">url</span><span class="p">;</span>
+<span class="w">					</span><span class="k">return</span><span class="p">;</span>
+<span class="w">				</span><span class="p">}</span>
+<span class="w">			</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="c1">// restarting</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;svelte:head&gt;&lt;title&gt;Watcher Setup&lt;/title&gt;&lt;/svelte:head&gt;
+<span class="p">&lt;</span><span class="nt">svelte:head</span><span class="p">&gt;&lt;</span><span class="nt">title</span><span class="p">&gt;</span>Watcher Setup<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;&lt;/</span><span class="nt">svelte:head</span><span class="p">&gt;</span>
 
-&lt;div class="setup"&gt;
-	&lt;header&gt;
-		&lt;h1&gt;Watcher Setup&lt;/h1&gt;
-		{#if defaults}&lt;span class="muted mono"&gt;{defaults.dir}&lt;/span&gt;{/if}
-	&lt;/header&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"setup"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Watcher Setup<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">defaults</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted mono"</span><span class="p">&gt;{</span><span class="nx">defaults</span><span class="p">.</span><span class="nx">dir</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
 
-	&lt;ol class="steps"&gt;
-		{#each STEPS as s, i (s)}
-			&lt;li class:current={i === step} class:done={i &lt; step}&gt;{s}&lt;/li&gt;
-		{/each}
-	&lt;/ol&gt;
+	<span class="p">&lt;</span><span class="nt">ol</span> <span class="na">class</span><span class="o">=</span><span class="s">"steps"</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">STEPS</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">s</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="p">)}</span>
+			<span class="p">&lt;</span><span class="nt">li</span> <span class="na">class:current</span><span class="o">=</span><span class="p">{</span><span class="nx">i</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">step</span><span class="p">}</span> <span class="na">class:done</span><span class="o">=</span><span class="p">{</span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">step</span><span class="p">}&gt;{</span><span class="nx">s</span><span class="p">}&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">ol</span><span class="p">&gt;</span>
 
-	{#if done}
-		&lt;section class="panel"&gt;
-			&lt;div class="panel-title"&gt;Done&lt;/div&gt;
-			&lt;div class="body"&gt;
-				&lt;p&gt;Configuration written; Watcher is starting.&lt;/p&gt;
-				{#if done.recovery.length &gt; 0}
-					&lt;p&gt;Recovery codes for {adminName} (shown once; each works once, in place of a code from the app):&lt;/p&gt;
-					&lt;div class="codes mono"&gt;
-						{#each done.recovery as c (c)}&lt;code&gt;{c}&lt;/code&gt;{/each}
-					&lt;/div&gt;
-					&lt;p&gt;&lt;button type="button" class="btn" onclick={copyCodes}&gt;{copied ? 'Copied' : 'Copy'}&lt;/button&gt;&lt;/p&gt;
-					&lt;p&gt;Save them, then continue at &lt;a href={done.url}&gt;{done.url}&lt;/a&gt; and log in as {adminName}.&lt;/p&gt;
-				{:else}
-					&lt;p&gt;Continue at &lt;a href={done.url}&gt;{done.url}&lt;/a&gt;{database ? ' and log in as ' + adminName : ''}.&lt;/p&gt;
-				{/if}
-			&lt;/div&gt;
-		&lt;/section&gt;
-	{:else}
-		&lt;form
-			class="panel"
-			onsubmit={(e) =&gt; {
-				e.preventDefault();
-				if (step === 0) unlock();
-				else if (STEPS[step] === 'Summary') apply();
-				else next();
-			}}
-		&gt;
-			&lt;div class="panel-title"&gt;{STEPS[step]}&lt;/div&gt;
-			&lt;div class="body"&gt;
-				{#if step === 0}
-					&lt;p class="muted"&gt;Setup token: printed in the server log (&lt;code&gt;setup token: …&lt;/code&gt;).&lt;/p&gt;
-					&lt;div class="fields"&gt;
-						&lt;label for="token"&gt;Token&lt;/label&gt;
-						&lt;input id="token" class="mono" autocomplete="off" bind:value={token} required /&gt;
-					&lt;/div&gt;
-				{:else if STEPS[step] === 'Instance'}
-					{#if defaults &amp;&amp; defaults.existing.length &gt; 0}
-						&lt;p class="warn"&gt;Exists in {defaults.dir}: {defaults.existing.join(', ')}. Files are overwritten.&lt;/p&gt;
-					{/if}
-					&lt;div class="fields"&gt;
-						&lt;label for="role"&gt;Role&lt;/label&gt;
-						&lt;select id="role" bind:value={role}&gt;
-							&lt;option value="standalone"&gt;standalone (one server)&lt;/option&gt;
-							&lt;option value="hub"&gt;hub (nodes at other sites connect to it)&lt;/option&gt;
-						&lt;/select&gt;
-						&lt;label for="name"&gt;Instance Name&lt;/label&gt;
-						&lt;div&gt;
-							&lt;input id="name" bind:value={instanceName} /&gt;
-							&lt;div class="help"&gt;sidebar, page title, mail subject&lt;/div&gt;
-						&lt;/div&gt;
-						&lt;label for="tz"&gt;Timezone&lt;/label&gt;
-						&lt;div&gt;
-							&lt;input id="tz" list="timezones" autocomplete="off" bind:value={timezone} /&gt;
-							&lt;datalist id="timezones"&gt;
-								{#each defaults?.timezones ?? [] as name (name)}&lt;option value={name}&gt;&lt;/option&gt;{/each}
-							&lt;/datalist&gt;
-							&lt;div class="help"&gt;downtime windows and time periods; default: this server's&lt;/div&gt;
-						&lt;/div&gt;
-					&lt;/div&gt;
-				{:else if STEPS[step] === 'Database'}
-					&lt;div class="fields"&gt;
-						&lt;label for="db"&gt;PostgreSQL URL&lt;/label&gt;
-						&lt;div&gt;
-							&lt;input id="db" class="mono" placeholder="postgres://watcher:secret@localhost/watcher" bind:value={databaseUrl} /&gt;
-							&lt;div class="help"&gt;history, graphs, user accounts; empty: live state only, loopback only&lt;/div&gt;
-						&lt;/div&gt;
-						&lt;span&gt;&lt;/span&gt;
-						&lt;div&gt;
-							&lt;button type="button" class="btn" onclick={testDatabase} disabled={!database || busy}&gt;Test Connection&lt;/button&gt;
-							{#if dbResult}&lt;span class="ok"&gt;{dbResult}&lt;/span&gt;{/if}
-						&lt;/div&gt;
-					&lt;/div&gt;
-				{:else if STEPS[step] === 'Web Access'}
-					&lt;div class="fields"&gt;
-						&lt;label for="listen"&gt;Listen&lt;/label&gt;
-						&lt;div&gt;
-							&lt;input id="listen" class="mono" bind:value={listen} /&gt;
-							&lt;div class="help"&gt;0.0.0.0:8080 for remote access (needs a database for logins)&lt;/div&gt;
-						&lt;/div&gt;
-						&lt;label for="public"&gt;Public URL&lt;/label&gt;
-						&lt;div&gt;
-							&lt;input id="public" class="mono" placeholder="https://watcher.example.com" bind:value={publicUrl} /&gt;
-							&lt;div class="help"&gt;links in notifications&lt;/div&gt;
-						&lt;/div&gt;
-						&lt;label for="tls"&gt;TLS&lt;/label&gt;
-						&lt;select id="tls" bind:value={tlsMode}&gt;
-							&lt;option value="none"&gt;none (HTTP, or a TLS reverse proxy)&lt;/option&gt;
-							&lt;option value="self"&gt;self-signed certificate&lt;/option&gt;
-							&lt;option value="files"&gt;certificate files&lt;/option&gt;
-							&lt;option value="acme"&gt;ACME (Let's Encrypt)&lt;/option&gt;
-						&lt;/select&gt;
-						{#if tlsMode === 'files'}
-							&lt;label for="cert"&gt;Certificate&lt;/label&gt;
-							&lt;input id="cert" class="mono" placeholder="/etc/ssl/watcher/fullchain.pem" bind:value={cert} /&gt;
-							&lt;label for="key"&gt;Key&lt;/label&gt;
-							&lt;input id="key" class="mono" placeholder="/etc/ssl/watcher/privkey.pem" bind:value={key} /&gt;
-						{/if}
-						{#if tlsMode === 'acme'}
-							&lt;label for="acme-domains"&gt;Domains&lt;/label&gt;
-							&lt;div&gt;
-								&lt;input id="acme-domains" placeholder={acmeHost() || 'watcher.example.com'} bind:value={acmeDomains} /&gt;
-								&lt;div class="help"&gt;comma-separated; default: the public URL's host. The CA connects to port 443 of each.&lt;/div&gt;
-							&lt;/div&gt;
-							&lt;label for="acme-email"&gt;Email&lt;/label&gt;
-							&lt;div&gt;
-								&lt;input id="acme-email" placeholder="ops@example.com" bind:value={acmeEmail} /&gt;
-								&lt;div class="help"&gt;the CA writes here about expiring certificates&lt;/div&gt;
-							&lt;/div&gt;
-							&lt;label for="acme-dir"&gt;Directory&lt;/label&gt;
-							&lt;div&gt;
-								&lt;input id="acme-dir" class="mono" placeholder="Let's Encrypt" bind:value={acmeDirectory} /&gt;
-								&lt;div class="help"&gt;ACME directory URL of another CA, e.g. an internal step-ca&lt;/div&gt;
-							&lt;/div&gt;
-						{/if}
-					&lt;/div&gt;
-				{:else if STEPS[step] === 'Admin'}
-					{#if !database}
-						&lt;p class="muted"&gt;No database: no user accounts. The web UI is open on loopback only.&lt;/p&gt;
-					{:else}
-						&lt;div class="fields"&gt;
-							&lt;label for="user"&gt;Username&lt;/label&gt;
-							&lt;input id="user" autocomplete="username" bind:value={adminName} /&gt;
-							&lt;label for="pw"&gt;Password&lt;/label&gt;
-							&lt;div&gt;
-								&lt;input id="pw" type="password" autocomplete="new-password" bind:value={adminPassword} /&gt;
-								&lt;div class="help"&gt;min. {defaults?.min_password ?? 10} characters&lt;/div&gt;
-							&lt;/div&gt;
-							&lt;label for="pw2"&gt;Confirm&lt;/label&gt;
-							&lt;input id="pw2" type="password" autocomplete="new-password" bind:value={adminConfirm} /&gt;
-							&lt;label for="totp"&gt;Two-Factor&lt;/label&gt;
-							&lt;div&gt;
-								&lt;input id="totp" type="checkbox" bind:checked={totpOn} onchange={toggleTotp} /&gt;
-								&lt;span class="help"&gt;TOTP: a code from an authenticator app at each login&lt;/span&gt;
-							&lt;/div&gt;
-							{#if totpOn &amp;&amp; totpSetup}
-								&lt;span&gt;&lt;/span&gt;
-								&lt;div class="totp"&gt;
-									&lt;img class="qr" src={`data:image/svg+xml;utf8,${encodeURIComponent(totpSetup.qr)}`} alt="QR code for the authenticator app" /&gt;
-									&lt;div&gt;
-										&lt;p&gt;Scan with an authenticator app, or enter the key:&lt;/p&gt;
-										&lt;code class="key"&gt;{grouped(totpSetup.secret)}&lt;/code&gt;
-										{#if totpVerified}
-											&lt;p class="ok"&gt;Verified.&lt;/p&gt;
-										{:else}
-											&lt;div class="verify"&gt;
-												&lt;input
-													placeholder="Code from the app"
-													aria-label="Code from the app"
-													autocomplete="one-time-code"
-													inputmode="numeric"
-													bind:value={totpCode}
-												/&gt;
-												&lt;button type="button" class="btn" onclick={verifyTotp} disabled={busy || !totpCode.trim()}&gt;Verify&lt;/button&gt;
-											&lt;/div&gt;
-										{/if}
-									&lt;/div&gt;
-								&lt;/div&gt;
-							{/if}
-						&lt;/div&gt;
-					{/if}
-				{:else if STEPS[step] === 'Notifications'}
-					&lt;div class="fields"&gt;
-						&lt;label for="mail"&gt;Alert Email&lt;/label&gt;
-						&lt;div&gt;
-							&lt;input id="mail" placeholder="ops@example.com, oncall@example.com" bind:value={alertEmail} /&gt;
-							&lt;div class="help"&gt;contact "admins"; comma-separated&lt;/div&gt;
-						&lt;/div&gt;
-						&lt;label for="hook"&gt;Alert Webhook&lt;/label&gt;
-						&lt;input id="hook" class="mono" placeholder="https://hooks.example.com/watcher" bind:value={alertWebhook} /&gt;
-						&lt;label for="smtp-on"&gt;SMTP&lt;/label&gt;
-						&lt;input id="smtp-on" type="checkbox" bind:checked={smtpOn} /&gt;
-						{#if smtpOn}
-							&lt;label for="smtp-host"&gt;Host&lt;/label&gt;
-							&lt;input id="smtp-host" bind:value={smtp.host} required /&gt;
-							&lt;label for="smtp-tls"&gt;Encryption&lt;/label&gt;
-							&lt;select id="smtp-tls" bind:value={smtp.tls}&gt;
-								&lt;option value="starttls"&gt;STARTTLS (587)&lt;/option&gt;
-								&lt;option value="tls"&gt;TLS (465)&lt;/option&gt;
-								&lt;option value="none"&gt;none (25)&lt;/option&gt;
-							&lt;/select&gt;
-							&lt;label for="smtp-port"&gt;Port&lt;/label&gt;
-							&lt;input id="smtp-port" inputmode="numeric" placeholder="default for encryption" bind:value={smtp.port} /&gt;
-							&lt;label for="smtp-user"&gt;Username&lt;/label&gt;
-							&lt;input id="smtp-user" autocomplete="off" bind:value={smtp.username} /&gt;
-							&lt;label for="smtp-pw"&gt;Password&lt;/label&gt;
-							&lt;input id="smtp-pw" type="password" autocomplete="off" bind:value={smtp.password} /&gt;
-							&lt;label for="smtp-from"&gt;From&lt;/label&gt;
-							&lt;input id="smtp-from" placeholder="Watcher &lt;watcher@example.com&gt;" bind:value={smtp.from} required /&gt;
-						{/if}
-						&lt;span&gt;&lt;/span&gt;
-						&lt;div&gt;
-							&lt;button type="button" class="btn" onclick={sendTest} disabled={busy || (!alertEmail.trim() &amp;&amp; !alertWebhook.trim())}&gt;Send Test&lt;/button&gt;
-							{#if testResult}&lt;span class="muted"&gt;{testResult}&lt;/span&gt;{/if}
-						&lt;/div&gt;
-					&lt;/div&gt;
-				{:else if STEPS[step] === 'Monitoring'}
-					&lt;div class="fields"&gt;
-						&lt;label for="local"&gt;This Machine&lt;/label&gt;
-						&lt;div&gt;
-							&lt;input id="local" type="checkbox" bind:checked={monitorLocalhost} /&gt;
-							&lt;span class="help"&gt;
-								disk, load, swap{defaults?.hostname ? ` of ${defaults.hostname}` : ''};
-								{defaults?.plugins ? `plugins in ${defaults.plugins}` : 'no monitoring plugins found: shell checks'}
-							&lt;/span&gt;
-						&lt;/div&gt;
-					&lt;/div&gt;
-				{:else if STEPS[step] === 'Summary'}
-					{#if files.length === 0 &amp;&amp; !error}&lt;p class="muted"&gt;Checking…&lt;/p&gt;{/if}
-					{#each files as f (f.path)}
-						&lt;div class="file"&gt;
-							&lt;div class="mono path"&gt;{f.path}{f.exists ? ' (overwrite)' : ''}&lt;/div&gt;
-							&lt;pre class="mono"&gt;{f.contents}&lt;/pre&gt;
-						&lt;/div&gt;
-					{/each}
-					{#if database}&lt;p&gt;Create user: &lt;strong&gt;{adminName}&lt;/strong&gt; (admin{totpOn &amp;&amp; totpVerified ? ', two-factor' : ''})&lt;/p&gt;{/if}
-				{/if}
-				{#if error}&lt;p class="error" role="alert"&gt;{error}&lt;/p&gt;{/if}
-			&lt;/div&gt;
-			&lt;div class="foot"&gt;
-				{#if step &gt; 1}&lt;button type="button" class="btn" onclick={back} disabled={busy}&gt;Back&lt;/button&gt;{/if}
-				&lt;span class="spacer"&gt;&lt;/span&gt;
-				&lt;button type="submit" class="btn primary" disabled={busy || (STEPS[step] === 'Summary' &amp;&amp; files.length === 0)}&gt;
-					{step === 0 ? 'Unlock' : STEPS[step] === 'Summary' ? 'Write &amp; Start' : 'Next'}
-				&lt;/button&gt;
-			&lt;/div&gt;
-		&lt;/form&gt;
-	{/if}
-&lt;/div&gt;
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">done</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Done<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Configuration written; Watcher is starting.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">done</span><span class="p">.</span><span class="nx">recovery</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Recovery codes for <span class="p">{</span><span class="nx">adminName</span><span class="p">}</span> (shown once; each works once, in place of a code from the app):<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"codes mono"</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">done</span><span class="p">.</span><span class="nx">recovery</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">)}&lt;</span><span class="nt">code</span><span class="p">&gt;{</span><span class="nx">c</span><span class="p">}&lt;/</span><span class="nt">code</span><span class="p">&gt;{</span><span class="k">/each</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">copyCodes</span><span class="p">}&gt;{</span><span class="nx">copied</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Copied'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Copy'</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Save them, then continue at <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">done</span><span class="p">.</span><span class="nx">url</span><span class="p">}&gt;{</span><span class="nx">done</span><span class="p">.</span><span class="nx">url</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;</span> and log in as <span class="p">{</span><span class="nx">adminName</span><span class="p">}</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Continue at <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">done</span><span class="p">.</span><span class="nx">url</span><span class="p">}&gt;{</span><span class="nx">done</span><span class="p">.</span><span class="nx">url</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="nx">database</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">' and log in as '</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">adminName</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}</span>.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">form</span>
+			<span class="na">class</span><span class="o">=</span><span class="s">"panel"</span>
+			<span class="na">onsubmit</span><span class="o">=</span><span class="p">{(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">e</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">step</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="nx">unlock</span><span class="p">();</span>
+<span class="w">				</span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Summary'</span><span class="p">)</span><span class="w"> </span><span class="nx">apply</span><span class="p">();</span>
+<span class="w">				</span><span class="k">else</span><span class="w"> </span><span class="nx">next</span><span class="p">();</span>
+<span class="w">			</span><span class="p">}}</span>
+		<span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;{</span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">step</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>Setup token: printed in the server log (<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>setup token: …<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>).<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"fields"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"token"</span><span class="p">&gt;</span>Token<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"token"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"off"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">token</span><span class="p">}</span> <span class="na">required</span> <span class="p">/&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Instance'</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">defaults</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">defaults</span><span class="p">.</span><span class="nx">existing</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"warn"</span><span class="p">&gt;</span>Exists in <span class="p">{</span><span class="nx">defaults</span><span class="p">.</span><span class="nx">dir</span><span class="p">}</span>: <span class="p">{</span><span class="nx">defaults</span><span class="p">.</span><span class="nx">existing</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">)}</span>. Files are overwritten.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"fields"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"role"</span><span class="p">&gt;</span>Role<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"role"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">role</span><span class="p">}&gt;</span>
+							<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"standalone"</span><span class="p">&gt;</span>standalone (one server)<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"hub"</span><span class="p">&gt;</span>hub (nodes at other sites connect to it)<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"name"</span><span class="p">&gt;</span>Instance Name<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"name"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">instanceName</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>sidebar, page title, mail subject<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"tz"</span><span class="p">&gt;</span>Timezone<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"tz"</span> <span class="na">list</span><span class="o">=</span><span class="s">"timezones"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"off"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">timezone</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">datalist</span> <span class="na">id</span><span class="o">=</span><span class="s">"timezones"</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">defaults</span><span class="o">?</span><span class="p">.</span><span class="nx">timezones</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="p">)}&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">name</span><span class="p">}&gt;&lt;/</span><span class="nt">option</span><span class="p">&gt;{</span><span class="k">/each</span><span class="p">}</span>
+							<span class="p">&lt;/</span><span class="nt">datalist</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>downtime windows and time periods; default: this server's<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Database'</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"fields"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"db"</span><span class="p">&gt;</span>PostgreSQL URL<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"db"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"postgres://watcher:secret@localhost/watcher"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">databaseUrl</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>history, graphs, user accounts; empty: live state only, loopback only<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">testDatabase</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">database</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">busy</span><span class="p">}&gt;</span>Test Connection<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">dbResult</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"ok"</span><span class="p">&gt;{</span><span class="nx">dbResult</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Web Access'</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"fields"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"listen"</span><span class="p">&gt;</span>Listen<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"listen"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">listen</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>0.0.0.0:8080 for remote access (needs a database for logins)<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"public"</span><span class="p">&gt;</span>Public URL<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"public"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"https://watcher.example.com"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">publicUrl</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>links in notifications<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"tls"</span><span class="p">&gt;</span>TLS<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"tls"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">tlsMode</span><span class="p">}&gt;</span>
+							<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"none"</span><span class="p">&gt;</span>none (HTTP, or a TLS reverse proxy)<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"self"</span><span class="p">&gt;</span>self-signed certificate<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"files"</span><span class="p">&gt;</span>certificate files<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"acme"</span><span class="p">&gt;</span>ACME (Let's Encrypt)<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">tlsMode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'files'</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"cert"</span><span class="p">&gt;</span>Certificate<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"cert"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"/etc/ssl/watcher/fullchain.pem"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">cert</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"key"</span><span class="p">&gt;</span>Key<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"key"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"/etc/ssl/watcher/privkey.pem"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">key</span><span class="p">}</span> <span class="p">/&gt;</span>
+						<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">tlsMode</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'acme'</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"acme-domains"</span><span class="p">&gt;</span>Domains<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"acme-domains"</span> <span class="na">placeholder</span><span class="o">=</span><span class="p">{</span><span class="nx">acmeHost</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'watcher.example.com'</span><span class="p">}</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">acmeDomains</span><span class="p">}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>comma-separated; default: the public URL's host. The CA connects to port 443 of each.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"acme-email"</span><span class="p">&gt;</span>Email<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"acme-email"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"ops@example.com"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">acmeEmail</span><span class="p">}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>the CA writes here about expiring certificates<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"acme-dir"</span><span class="p">&gt;</span>Directory<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"acme-dir"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Let's Encrypt"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">acmeDirectory</span><span class="p">}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>ACME directory URL of another CA, e.g. an internal step-ca<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Admin'</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">database</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>No database: no user accounts. The web UI is open on loopback only.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"fields"</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"user"</span><span class="p">&gt;</span>Username<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"user"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"username"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">adminName</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"pw"</span><span class="p">&gt;</span>Password<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"pw"</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"new-password"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">adminPassword</span><span class="p">}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>min. <span class="p">{</span><span class="nx">defaults</span><span class="o">?</span><span class="p">.</span><span class="nx">min_password</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">10</span><span class="p">}</span> characters<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"pw2"</span><span class="p">&gt;</span>Confirm<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"pw2"</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"new-password"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">adminConfirm</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"totp"</span><span class="p">&gt;</span>Two-Factor<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"totp"</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">bind:checked</span><span class="o">=</span><span class="p">{</span><span class="nx">totpOn</span><span class="p">}</span> <span class="na">onchange</span><span class="o">=</span><span class="p">{</span><span class="nx">toggleTotp</span><span class="p">}</span> <span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>TOTP: a code from an authenticator app at each login<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">totpOn</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">totpSetup</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"totp"</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"qr"</span> <span class="na">src</span><span class="o">=</span><span class="p">{</span><span class="sb">`data:image/svg+xml;utf8,</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">totpSetup</span><span class="p">.</span><span class="nx">qr</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">}</span> <span class="na">alt</span><span class="o">=</span><span class="s">"QR code for the authenticator app"</span> <span class="p">/&gt;</span>
+									<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+										<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Scan with an authenticator app, or enter the key:<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+										<span class="p">&lt;</span><span class="nt">code</span> <span class="na">class</span><span class="o">=</span><span class="s">"key"</span><span class="p">&gt;{</span><span class="nx">grouped</span><span class="p">(</span><span class="nx">totpSetup</span><span class="p">.</span><span class="nx">secret</span><span class="p">)}&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>
+										<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">totpVerified</span><span class="p">}</span>
+											<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"ok"</span><span class="p">&gt;</span>Verified.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+										<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+											<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"verify"</span><span class="p">&gt;</span>
+												<span class="p">&lt;</span><span class="nt">input</span>
+													<span class="na">placeholder</span><span class="o">=</span><span class="s">"Code from the app"</span>
+													<span class="na">aria-label</span><span class="o">=</span><span class="s">"Code from the app"</span>
+													<span class="na">autocomplete</span><span class="o">=</span><span class="s">"one-time-code"</span>
+													<span class="na">inputmode</span><span class="o">=</span><span class="s">"numeric"</span>
+													<span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">totpCode</span><span class="p">}</span>
+												<span class="p">/&gt;</span>
+												<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">verifyTotp</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">busy</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="nx">totpCode</span><span class="p">.</span><span class="nx">trim</span><span class="p">()}&gt;</span>Verify<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+											<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+										<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+									<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+								<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Notifications'</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"fields"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"mail"</span><span class="p">&gt;</span>Alert Email<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"mail"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"ops@example.com, oncall@example.com"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">alertEmail</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>contact "admins"; comma-separated<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"hook"</span><span class="p">&gt;</span>Alert Webhook<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"hook"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"https://hooks.example.com/watcher"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">alertWebhook</span><span class="p">}</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"smtp-on"</span><span class="p">&gt;</span>SMTP<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"smtp-on"</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">bind:checked</span><span class="o">=</span><span class="p">{</span><span class="nx">smtpOn</span><span class="p">}</span> <span class="p">/&gt;</span>
+						<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">smtpOn</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"smtp-host"</span><span class="p">&gt;</span>Host<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"smtp-host"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">smtp</span><span class="p">.</span><span class="nx">host</span><span class="p">}</span> <span class="na">required</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"smtp-tls"</span><span class="p">&gt;</span>Encryption<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"smtp-tls"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">smtp</span><span class="p">.</span><span class="nx">tls</span><span class="p">}&gt;</span>
+								<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"starttls"</span><span class="p">&gt;</span>STARTTLS (587)<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"tls"</span><span class="p">&gt;</span>TLS (465)<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"none"</span><span class="p">&gt;</span>none (25)<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"smtp-port"</span><span class="p">&gt;</span>Port<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"smtp-port"</span> <span class="na">inputmode</span><span class="o">=</span><span class="s">"numeric"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"default for encryption"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">smtp</span><span class="p">.</span><span class="nx">port</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"smtp-user"</span><span class="p">&gt;</span>Username<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"smtp-user"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"off"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">smtp</span><span class="p">.</span><span class="nx">username</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"smtp-pw"</span><span class="p">&gt;</span>Password<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"smtp-pw"</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"off"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">smtp</span><span class="p">.</span><span class="nx">password</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"smtp-from"</span><span class="p">&gt;</span>From<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"smtp-from"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Watcher &lt;watcher@example.com&gt;"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">smtp</span><span class="p">.</span><span class="kr">from</span><span class="p">}</span> <span class="na">required</span> <span class="p">/&gt;</span>
+						<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">sendTest</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">busy</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">alertEmail</span><span class="p">.</span><span class="nx">trim</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">alertWebhook</span><span class="p">.</span><span class="nx">trim</span><span class="p">())}&gt;</span>Send Test<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">testResult</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">testResult</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Monitoring'</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"fields"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"local"</span><span class="p">&gt;</span>This Machine<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"local"</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="na">bind:checked</span><span class="o">=</span><span class="p">{</span><span class="nx">monitorLocalhost</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"help"</span><span class="p">&gt;</span>
+								disk, load, swap<span class="p">{</span><span class="nx">defaults</span><span class="o">?</span><span class="p">.</span><span class="nx">hostname</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">` of </span><span class="si">${</span><span class="nx">defaults</span><span class="p">.</span><span class="nx">hostname</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}</span>;
+								<span class="p">{</span><span class="nx">defaults</span><span class="o">?</span><span class="p">.</span><span class="nx">plugins</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`plugins in </span><span class="si">${</span><span class="nx">defaults</span><span class="p">.</span><span class="nx">plugins</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'no monitoring plugins found: shell checks'</span><span class="p">}</span>
+							<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Summary'</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">files</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">error</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>Checking…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">files</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">path</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"file"</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono path"</span><span class="p">&gt;{</span><span class="nx">f</span><span class="p">.</span><span class="nx">path</span><span class="p">}{</span><span class="nx">f</span><span class="p">.</span><span class="nx">exists</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">' (overwrite)'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">pre</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">f</span><span class="p">.</span><span class="nx">contents</span><span class="p">}&lt;/</span><span class="nt">pre</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">database</span><span class="p">}&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Create user: <span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;{</span><span class="nx">adminName</span><span class="p">}&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span> (admin<span class="p">{</span><span class="nx">totpOn</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">totpVerified</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">', two-factor'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}</span>)<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">error</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"foot"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">step</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1</span><span class="p">}&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">back</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">busy</span><span class="p">}&gt;</span>Back<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"spacer"</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">busy</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Summary'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">files</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)}&gt;</span>
+					<span class="p">{</span><span class="nx">step</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Unlock'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">STEPS</span><span class="p">[</span><span class="nx">step</span><span class="p">]</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Summary'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Write &amp; Start'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Next'</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.setup {
-		max-width: 760px;
-		margin: 0 auto;
-		padding: 32px 16px 48px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">setup</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">760</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span><span class="kt">px</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="w"> </span><span class="mi">48</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	header {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 12px;
-		flex-wrap: wrap;
-		margin-bottom: 14px;
-	}
+<span class="w">	</span><span class="nt">header</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">baseline</span><span class="p">;</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">space-between</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.steps {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px;
-		margin: 0 0 14px;
-		padding: 0;
-		list-style: none;
-		counter-reset: step;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">steps</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">counter-reset</span><span class="p">:</span><span class="w"> </span><span class="n">step</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.steps li {
-		counter-increment: step;
-		padding: 3px 8px;
-		border: 1px solid var(--line);
-		border-radius: 3px;
-		font-size: 12px;
-		color: var(--muted);
-		background: var(--panel);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">steps</span><span class="w"> </span><span class="nt">li</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">counter-increment</span><span class="p">:</span><span class="w"> </span><span class="n">step</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.steps li::before {
-		content: counter(step) ' ';
-		font-weight: 700;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">steps</span><span class="w"> </span><span class="nt">li</span><span class="p">::</span><span class="nd">before</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">content</span><span class="p">:</span><span class="w"> </span><span class="nb">counter</span><span class="p">(</span><span class="n">step</span><span class="p">)</span><span class="w"> </span><span class="s1">' '</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.steps li.done {
-		color: var(--ok);
-		border-color: var(--ok);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">steps</span><span class="w"> </span><span class="nt">li</span><span class="p">.</span><span class="nc">done</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.steps li.current {
-		color: #fff;
-		background: var(--link);
-		border-color: var(--link);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">steps</span><span class="w"> </span><span class="nt">li</span><span class="p">.</span><span class="nc">current</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body {
-		padding: 14px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body &gt; p {
-		margin: 0 0 10px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.fields {
-		display: grid;
-		grid-template-columns: 150px minmax(0, 1fr);
-		gap: 8px 14px;
-		align-items: center;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">fields</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="kt">px</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">);</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.fields input:not([type='checkbox']),
-	.fields select {
-		width: 100%;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">fields</span><span class="w"> </span><span class="nt">input</span><span class="p">:</span><span class="nd">not</span><span class="o">([</span><span class="nt">type</span><span class="o">=</span><span class="s1">'checkbox'</span><span class="o">]),</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">fields</span><span class="w"> </span><span class="nt">select</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	label {
-		color: var(--muted);
-		font-weight: 500;
-	}
+<span class="w">	</span><span class="nt">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.help {
-		font-size: 11px;
-		color: var(--muted);
-		margin-top: 2px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">help</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.ok {
-		margin-left: 8px;
-		color: var(--ok);
-		font-weight: 600;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.warn {
-		color: var(--unknown);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">warn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--unknown</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.error {
-		margin: 12px 0 0;
-		color: var(--crit);
-		white-space: pre-wrap;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">		</span><span class="k">white-space</span><span class="p">:</span><span class="w"> </span><span class="kc">pre-wrap</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.file + .file {
-		margin-top: 10px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">file</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">.</span><span class="nc">file</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.path {
-		font-weight: 600;
-		margin-bottom: 4px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">path</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	pre {
-		margin: 0;
-		padding: 8px 10px;
-		background: var(--panel-alt);
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		max-height: 240px;
-		overflow: auto;
-	}
+<span class="w">	</span><span class="nt">pre</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">max-height</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.totp {
-		display: flex;
-		gap: 14px;
-		flex-wrap: wrap;
-		align-items: flex-start;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">totp</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">flex-start</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.totp p {
-		margin: 0 0 6px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">totp</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.totp .ok {
-		margin: 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">totp</span><span class="w"> </span><span class="p">.</span><span class="nc">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.qr {
-		width: 180px;
-		height: 180px;
-		image-rendering: pixelated;
-		border-radius: var(--radius);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">qr</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">image-rendering</span><span class="p">:</span><span class="w"> </span><span class="kc">pixelated</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.key {
-		display: inline-block;
-		margin-bottom: 8px;
-		padding: 4px 8px;
-		background: var(--panel-alt);
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		overflow-wrap: anywhere;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">key</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">overflow-wrap</span><span class="p">:</span><span class="w"> </span><span class="n">anywhere</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.verify {
-		display: flex;
-		gap: 8px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">verify</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.codes {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-		gap: 4px 12px;
-		margin: 0 0 10px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">codes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="kc">auto</span><span class="nv">-fill</span><span class="p">,</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">120</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">));</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.foot {
-		display: flex;
-		gap: 8px;
-		padding: 10px 14px;
-		border-top: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">foot</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-top</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.spacer {
-		flex: 1;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">spacer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">flex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	@media (max-width: 720px) {
-		.fields {
-			grid-template-columns: 1fr;
-			gap: 2px;
-		}
-		label {
-			margin-top: 8px;
-		}
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">max-width</span><span class="o">:</span><span class="w"> </span><span class="nt">720px</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">fields</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">;</span>
+<span class="w">			</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nt">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

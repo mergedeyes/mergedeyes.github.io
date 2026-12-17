@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>.github/scripts/code_nav.py — Personal Website — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file=".github/scripts/code_nav.py" data-code-nav="../mergedeyes.github.io-source-index.json?v=e1853312f7">
+      <section class="section source-page" data-file=".github/scripts/code_nav.py" data-code-nav="../mergedeyes.github.io-source-index.json?v=b968d6fd87">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../mergedeyes.github.io.html" class="link">mergedeyes.github.io</a> / source
@@ -793,7 +793,54 @@
 <span class="normal">716</span>
 <span class="normal">717</span>
 <span class="normal">718</span>
-<span class="normal">719</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">"""</span>
+<span class="normal">719</span>
+<span class="normal">720</span>
+<span class="normal">721</span>
+<span class="normal">722</span>
+<span class="normal">723</span>
+<span class="normal">724</span>
+<span class="normal">725</span>
+<span class="normal">726</span>
+<span class="normal">727</span>
+<span class="normal">728</span>
+<span class="normal">729</span>
+<span class="normal">730</span>
+<span class="normal">731</span>
+<span class="normal">732</span>
+<span class="normal">733</span>
+<span class="normal">734</span>
+<span class="normal">735</span>
+<span class="normal">736</span>
+<span class="normal">737</span>
+<span class="normal">738</span>
+<span class="normal">739</span>
+<span class="normal">740</span>
+<span class="normal">741</span>
+<span class="normal">742</span>
+<span class="normal">743</span>
+<span class="normal">744</span>
+<span class="normal">745</span>
+<span class="normal">746</span>
+<span class="normal">747</span>
+<span class="normal">748</span>
+<span class="normal">749</span>
+<span class="normal">750</span>
+<span class="normal">751</span>
+<span class="normal">752</span>
+<span class="normal">753</span>
+<span class="normal">754</span>
+<span class="normal">755</span>
+<span class="normal">756</span>
+<span class="normal">757</span>
+<span class="normal">758</span>
+<span class="normal">759</span>
+<span class="normal">760</span>
+<span class="normal">761</span>
+<span class="normal">762</span>
+<span class="normal">763</span>
+<span class="normal">764</span>
+<span class="normal">765</span>
+<span class="normal">766</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">"""</span>
 <span class="sd">Code navigation for the source browser: "go to definition", "find</span>
 <span class="sd">references" and a per-file symbol outline, the way GitHub's code view does</span>
 <span class="sd">it - but on a static site, with no language servers and no extra build</span>
@@ -839,6 +886,7 @@
 <span class="sd">run anyway.</span>
 <span class="sd">"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">posixpath</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">unescape</span>
 
@@ -848,12 +896,16 @@
 <span class="c1"># File extension -&gt; language family. Names are only matched within one</span>
 <span class="c1"># family: a SQL table called `users` mustn't become the "definition" of</span>
 <span class="c1"># every Rust variable called `users`. JavaScript and TypeScript share one,</span>
-<span class="c1"># since they import each other freely. A file whose extension isn't here</span>
-<span class="c1"># still gets line anchors from code-nav.js, just no symbols.</span>
+<span class="c1"># since they import each other freely - and Svelte components with them:</span>
+<span class="c1"># their &lt;script&gt; and template expressions are TypeScript (see SvelteLexer</span>
+<span class="c1"># in generate_project_pages.py), importing from .ts files and imported by</span>
+<span class="c1"># them. A file whose extension isn't here still gets line anchors from</span>
+<span class="c1"># code-nav.js, just no symbols.</span>
 <span class="n">FAMILIES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">".rs"</span><span class="p">:</span> <span class="s2">"rust"</span><span class="p">,</span>
     <span class="s2">".ts"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".tsx"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".mts"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".cts"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span>
     <span class="s2">".js"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".jsx"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".mjs"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".cjs"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span>
+    <span class="s2">".svelte"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span>
     <span class="s2">".py"</span><span class="p">:</span> <span class="s2">"python"</span><span class="p">,</span>
     <span class="s2">".java"</span><span class="p">:</span> <span class="s2">"java"</span><span class="p">,</span>
     <span class="s2">".sql"</span><span class="p">:</span> <span class="s2">"sql"</span><span class="p">,</span>
@@ -861,6 +913,10 @@
     <span class="s2">".proto"</span><span class="p">:</span> <span class="s2">"proto"</span><span class="p">,</span>
     <span class="s2">".wgsl"</span><span class="p">:</span> <span class="s2">"wgsl"</span><span class="p">,</span>
 <span class="p">}</span>
+
+<span class="c1"># File types whose files each define one component, named after the file</span>
+<span class="c1"># (see component_name).</span>
+<span class="n">COMPONENT_EXTENSIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">".svelte"</span><span class="p">,)</span>
 
 <span class="c1"># SQL identifiers are case-insensitive (unquoted ones, which is all these</span>
 <span class="c1"># migrations use) - `CREATE TABLE Users` defines `users` too. Names in such</span>
@@ -877,6 +933,11 @@
 <span class="c1"># lexer calls Result/Option/String builtins even when the repo defines its</span>
 <span class="c1"># own `type Result&lt;T&gt; = ...`. Neither causes false hits: a token only</span>
 <span class="c1"># becomes a reference when a definition with its exact name exists.</span>
+<span class="c1"># Name.Tag ("nt") is a JSX/Svelte tag name, and counts only capitalized</span>
+<span class="c1"># (see is_ident): `&lt;ActionLayer /&gt;` uses a component, while `&lt;span&gt;` or</span>
+<span class="c1"># `&lt;label&gt;` is a plain HTML element - both JSX and Svelte draw the line</span>
+<span class="c1"># exactly there - that would otherwise "use" every variable called</span>
+<span class="c1"># `label`, which in a Svelte project with forms is hundreds of false hits.</span>
 <span class="n">IDENT_CLASSES</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span>
     <span class="s2">"n"</span><span class="p">,</span> <span class="s2">"nx"</span><span class="p">,</span> <span class="s2">"nf"</span><span class="p">,</span> <span class="s2">"fm"</span><span class="p">,</span> <span class="s2">"nc"</span><span class="p">,</span> <span class="s2">"nn"</span><span class="p">,</span> <span class="s2">"nv"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">,</span> <span class="s2">"nl"</span><span class="p">,</span> <span class="s2">"py"</span><span class="p">,</span>
     <span class="s2">"vc"</span><span class="p">,</span> <span class="s2">"vg"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="s2">"vm"</span><span class="p">,</span> <span class="s2">"nt"</span><span class="p">,</span> <span class="s2">"nb"</span><span class="p">,</span> <span class="s2">"kt"</span><span class="p">,</span> <span class="s2">"ne"</span><span class="p">,</span>
@@ -922,6 +983,8 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">is_def</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">is_ident</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name_re</span><span class="o">=</span><span class="n">IDENT_RE</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cls</span> <span class="o">==</span> <span class="s2">"nt"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">[:</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">isupper</span><span class="p">():</span>
+            <span class="k">return</span> <span class="kc">False</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cls</span> <span class="ow">in</span> <span class="n">IDENT_CLASSES</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">name_re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">))</span>
 
 
@@ -1021,7 +1084,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">parens</span> <span class="o">=</span> <span class="n">parens</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">keywords</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">containers</span><span class="p">:</span> <span class="nb">set</span><span class="p">,</span> <span class="n">skip</span><span class="o">=</span><span class="p">(),</span> <span class="n">top_level_vars</span><span class="o">=</span><span class="p">(),</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">keywords</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">containers</span><span class="p">:</span> <span class="nb">set</span><span class="p">,</span> <span class="n">skip</span><span class="o">=</span><span class="p">(),</span> <span class="n">top_level_vars</span><span class="o">=</span><span class="p">(),</span> <span class="n">aliases</span><span class="o">=</span><span class="p">(),</span>
                 <span class="n">rust_impl</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">class_methods</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">object_members</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">trust_nf</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The shared walker for the brace languages (Rust, TypeScript/JS,</span>
 <span class="sd">    Java, WGSL, protobuf). Tracks open braces so a definition knows what</span>
@@ -1032,6 +1095,10 @@
 <span class="sd">      top_level_vars  - keywords that define something only at the top</span>
 <span class="sd">                        level of the file (`const` in TypeScript - the same</span>
 <span class="sd">                        word inside a function is a local variable)</span>
+<span class="sd">      aliases         - keywords that only define when an "=" (or a</span>
+<span class="sd">                        generic's "&lt;") follows the name: TypeScript's</span>
+<span class="sd">                        `type X = ...` - while in `import { type X }` the</span>
+<span class="sd">                        same keyword only marks an import as type-only</span>
 <span class="sd">      rust_impl       - `impl [Trait for] Type {` makes Type the container</span>
 <span class="sd">      class_methods   - `name(` directly in a class body is a method (TS)</span>
 <span class="sd">      object_members  - `key:` directly in a top-level `const X = {` is a</span>
@@ -1146,6 +1213,8 @@
             <span class="k">if</span> <span class="n">j</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="n">name_tok</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">aliases</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">((</span><span class="s2">"="</span><span class="p">,</span> <span class="s2">"&lt;"</span><span class="p">))):</span>
+                <span class="k">continue</span>
             <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"fn"</span> <span class="ow">and</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
                 <span class="n">kind</span> <span class="o">=</span> <span class="s2">"method"</span>
             <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">name_tok</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
@@ -1201,6 +1270,9 @@
 <span class="n">TS_KEYWORDS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"function"</span><span class="p">:</span> <span class="s2">"function"</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"class"</span><span class="p">,</span> <span class="s2">"interface"</span><span class="p">:</span> <span class="s2">"interface"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"type"</span><span class="p">,</span>
     <span class="s2">"enum"</span><span class="p">:</span> <span class="s2">"enum"</span><span class="p">,</span> <span class="s2">"const"</span><span class="p">:</span> <span class="s2">"const"</span><span class="p">,</span> <span class="s2">"let"</span><span class="p">:</span> <span class="s2">"let"</span><span class="p">,</span> <span class="s2">"var"</span><span class="p">:</span> <span class="s2">"var"</span><span class="p">,</span>
+    <span class="c1"># Svelte's `{#snippet row(item)}` defines a piece of template that</span>
+    <span class="c1"># `{@render row(x)}` uses - the block tag is one keyword token there.</span>
+    <span class="s2">"#snippet"</span><span class="p">:</span> <span class="s2">"snippet"</span><span class="p">,</span>
 <span class="p">}</span>
 <span class="n">TS_MODIFIERS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"*"</span><span class="p">,</span> <span class="s2">"async"</span><span class="p">,</span> <span class="s2">"static"</span><span class="p">,</span> <span class="s2">"public"</span><span class="p">,</span> <span class="s2">"private"</span><span class="p">,</span> <span class="s2">"protected"</span><span class="p">,</span> <span class="s2">"readonly"</span><span class="p">,</span>
                 <span class="s2">"override"</span><span class="p">,</span> <span class="s2">"abstract"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"set"</span><span class="p">,</span> <span class="s2">"declare"</span><span class="p">)</span>
@@ -1208,7 +1280,8 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_defs_ts</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">TS_KEYWORDS</span><span class="p">,</span> <span class="n">containers</span><span class="o">=</span><span class="p">{</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">},</span> <span class="n">skip</span><span class="o">=</span><span class="n">TS_MODIFIERS</span><span class="p">,</span>
-                       <span class="n">top_level_vars</span><span class="o">=</span><span class="p">(</span><span class="s2">"const"</span><span class="p">,</span> <span class="s2">"let"</span><span class="p">,</span> <span class="s2">"var"</span><span class="p">),</span> <span class="n">class_methods</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">object_members</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                       <span class="n">top_level_vars</span><span class="o">=</span><span class="p">(</span><span class="s2">"const"</span><span class="p">,</span> <span class="s2">"let"</span><span class="p">,</span> <span class="s2">"var"</span><span class="p">),</span> <span class="n">aliases</span><span class="o">=</span><span class="p">(</span><span class="s2">"type"</span><span class="p">,),</span>
+                       <span class="n">class_methods</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">object_members</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 
 <span class="n">JAVA_KEYWORDS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"class"</span><span class="p">,</span> <span class="s2">"interface"</span><span class="p">:</span> <span class="s2">"interface"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">:</span> <span class="s2">"enum"</span><span class="p">,</span> <span class="s2">"record"</span><span class="p">:</span> <span class="s2">"record"</span><span class="p">}</span>
@@ -1421,6 +1494,21 @@
     <span class="k">return</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">family</span> <span class="ow">in</span> <span class="n">CASE_INSENSITIVE</span> <span class="k">else</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">component_name</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The component a single-file component defines, named after its</span>
+<span class="sd">    file: web/src/lib/ActionLayer.svelte is `ActionLayer` - that's the</span>
+<span class="sd">    name `import ActionLayer from './ActionLayer.svelte'` binds and</span>
+<span class="sd">    `&lt;ActionLayer /&gt;` uses (a capitalized Name.Tag, see Tok.is_ident). Only</span>
+<span class="sd">    capitalized names, as Svelte requires of components: lowercase file</span>
+<span class="sd">    names are things like SvelteKit's +page.svelte routes, which nothing</span>
+<span class="sd">    refers to by name."""</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">posixpath</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+    <span class="n">stem</span><span class="p">,</span> <span class="n">ext</span> <span class="o">=</span> <span class="n">posixpath</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ext</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">COMPONENT_EXTENSIONS</span> <span class="ow">and</span> <span class="n">IDENT_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">stem</span><span class="p">)</span> <span class="ow">and</span> <span class="n">stem</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">isupper</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">stem</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">build_index</span><span class="p">(</span><span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">pages</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">highlighted_by_file</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Builds one project's code-navigation index.</span>
 
@@ -1458,6 +1546,12 @@
         <span class="n">tokens</span><span class="p">,</span> <span class="n">lines</span> <span class="o">=</span> <span class="n">result</span>
         <span class="n">sig</span> <span class="o">=</span> <span class="n">significant</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
         <span class="n">parsed</span><span class="p">[</span><span class="n">fi</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span>
+        <span class="n">component</span> <span class="o">=</span> <span class="n">component_name</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">component</span><span class="p">:</span>
+            <span class="c1"># Defined by the file itself, not by any token in it, so</span>
+            <span class="c1"># there's no name token to mark - it simply points at line 1.</span>
+            <span class="n">defs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">component</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">[</span><span class="n">fi</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"component"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">posixpath</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)])</span>
         <span class="k">for</span> <span class="n">tok</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">container</span> <span class="ow">in</span> <span class="n">RULES</span><span class="p">[</span><span class="n">family</span><span class="p">](</span><span class="n">sig</span><span class="p">):</span>
             <span class="n">tok</span><span class="o">.</span><span class="n">is_def</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="n">name</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">family</span> <span class="ow">in</span> <span class="n">CASE_INSENSITIVE</span> <span class="k">else</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span>
@@ -1517,6 +1611,6 @@
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/SelectionBar.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/SelectionBar.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/SelectionBar.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -148,85 +148,85 @@
 <span class="normal">71</span>
 <span class="normal">72</span>
 <span class="normal">73</span>
-<span class="normal">74</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	A panel title that turns into a command bar while rows of its table are
-	selected: how many, the commands that apply to any of them, and Clear.
-	Taking the title's place keeps the table where it is, so the row under
-	the pointer doesn't move when the first box is ticked.
---&gt;
-&lt;script lang="ts"&gt;
-	import type { Snippet } from 'svelte';
-	import { actions, entries, id } from './actions.svelte.ts';
-	import type { Selection } from './selection.svelte.ts';
+<span class="normal">74</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	A panel title that turns into a command bar while rows of its table are</span>
+<span class="cm">	selected: how many, the commands that apply to any of them, and Clear.</span>
+<span class="cm">	Taking the title's place keeps the table where it is, so the row under</span>
+<span class="cm">	the pointer doesn't move when the first box is ticked.</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Snippet</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actions</span><span class="p">,</span><span class="w"> </span><span class="nx">entries</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./actions.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Selection</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./selection.svelte.ts'</span><span class="p">;</span>
 
-	let { selection, children }: { selection?: Selection; children: Snippet } = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">selection</span><span class="p">,</span><span class="w"> </span><span class="nx">children</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">selection?</span><span class="o">:</span><span class="w"> </span><span class="kt">Selection</span><span class="p">;</span><span class="w"> </span><span class="nx">children</span><span class="o">:</span><span class="w"> </span><span class="kt">Snippet</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let targets = $derived(selection?.targets ?? []);
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">targets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">selection</span><span class="o">?</span><span class="p">.</span><span class="nx">targets</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-{#if selection &amp;&amp; targets.length &gt; 0}
-	&lt;div class="panel-title fixed bar"&gt;
-		&lt;span class="count"&gt;{targets.length} selected&lt;/span&gt;
-		&lt;span class="commands"&gt;
-			{#each entries(targets) as entry (entry.action)}
-				&lt;button
-					type="button"
-					class="btn"
-					title={entry.targets.length &lt; targets.length ? `${entry.label}: ${entry.targets.map(id).join(', ')}` : entry.label}
-					onclick={() =&gt; actions.choose(entry, selection)}
-				&gt;
-					{entry.short}{#if entry.targets.length &lt; targets.length}&amp;nbsp;&lt;span class="n"&gt;({entry.targets.length})&lt;/span&gt;{/if}{entry.dialog ? '…' : ''}
-				&lt;/button&gt;
-			{/each}
-		&lt;/span&gt;
-		&lt;button type="button" class="btn clear" onclick={() =&gt; selection.clear()}&gt;Clear&lt;/button&gt;
-	&lt;/div&gt;
-{:else}
-	&lt;div class="panel-title fixed"&gt;{@render children()}&lt;/div&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">selection</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title fixed bar"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"count"</span><span class="p">&gt;{</span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span> selected<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"commands"</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">entries</span><span class="p">(</span><span class="nx">targets</span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">entry</span><span class="w"> </span><span class="p">(</span><span class="nx">entry</span><span class="p">.</span><span class="nx">action</span><span class="p">)}</span>
+				<span class="p">&lt;</span><span class="nt">button</span>
+					<span class="na">type</span><span class="o">=</span><span class="s">"button"</span>
+					<span class="na">class</span><span class="o">=</span><span class="s">"btn"</span>
+					<span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">entry</span><span class="p">.</span><span class="nx">label</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">id</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">entry</span><span class="p">.</span><span class="nx">label</span><span class="p">}</span>
+					<span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">choose</span><span class="p">(</span><span class="nx">entry</span><span class="p">,</span><span class="w"> </span><span class="nx">selection</span><span class="p">)}</span>
+				<span class="p">&gt;</span>
+					<span class="p">{</span><span class="nx">entry</span><span class="p">.</span><span class="kr">short</span><span class="p">}{</span><span class="k">#if</span><span class="w"> </span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span><span class="ni">&amp;nbsp;</span><span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"n"</span><span class="p">&gt;</span>(<span class="p">{</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span>)<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}{</span><span class="nx">entry</span><span class="p">.</span><span class="nx">dialog</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'…'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn clear"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">selection</span><span class="p">.</span><span class="nx">clear</span><span class="p">()}&gt;</span>Clear<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title fixed"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">children</span><span class="p">()}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;style&gt;
-	/* The bar is as tall as the plain title: the buttons take the padding's room. */
-	.fixed {
-		box-sizing: border-box;
-		min-height: 36px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="c">/* The bar is as tall as the plain title: the buttons take the padding's room. */</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">fixed</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">36</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.bar {
-		justify-content: flex-start;
-		flex-wrap: wrap;
-		padding-block: 5px;
-		background: color-mix(in srgb, var(--link) 10%, var(--panel));
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">bar</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">flex-start</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding-block</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">color-mix</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">srgb</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">)</span><span class="w"> </span><span class="mi">10</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">));</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.count {
-		white-space: nowrap;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">count</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">white-space</span><span class="p">:</span><span class="w"> </span><span class="kc">nowrap</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.commands {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">commands</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn {
-		font-size: 12px;
-		padding: 1px 8px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.n {
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">n</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.clear {
-		margin-left: auto;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">clear</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

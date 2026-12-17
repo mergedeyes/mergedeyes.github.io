@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/ConfigTree.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/ConfigTree.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/ConfigTree.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -293,230 +293,230 @@
 <span class="normal">216</span>
 <span class="normal">217</span>
 <span class="normal">218</span>
-<span class="normal">219</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	"Config Tree" button and side panel: where an object and its values come
-	from, and where it is used. Objects link to their form, places to the
-	file editor at the line.
---&gt;
-&lt;script lang="ts"&gt;
-	import { api, ApiError, serviceHref, type TreeKind, type TreeNode } from './api.ts';
-	import { editHref, fileHref } from './config.svelte.ts';
-	import { KINDS } from './schema.ts';
+<span class="normal">219</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	"Config Tree" button and side panel: where an object and its values come</span>
+<span class="cm">	from, and where it is used. Objects link to their form, places to the</span>
+<span class="cm">	file editor at the line.</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">ApiError</span><span class="p">,</span><span class="w"> </span><span class="nx">serviceHref</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">TreeKind</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">TreeNode</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">editHref</span><span class="p">,</span><span class="w"> </span><span class="nx">fileHref</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./config.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">KINDS</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./schema.ts'</span><span class="p">;</span>
 
-	let { kind, name }: { kind: TreeKind; name: string } = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="p">,</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeKind</span><span class="p">;</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let open = $state(false);
-	let tree = $state&lt;TreeNode | null&gt;(null);
-	let error = $state&lt;string | null&gt;(null);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">tree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">TreeNode</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
 
-	async function show() {
-		open = true;
-		tree = null;
-		error = null;
-		try {
-			tree = await api.configTree(kind, name);
-		} catch (e) {
-			error = e instanceof ApiError &amp;&amp; e.status === 404 ? 'Not in the running config.' : e instanceof Error ? e.message : String(e);
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">show</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">tree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">tree</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">configTree</span><span class="p">(</span><span class="nx">kind</span><span class="p">,</span><span class="w"> </span><span class="nx">name</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">404</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Not in the running config.'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Where an object node links to. */
-	function href(node: TreeNode): string | undefined {
-		if (!node.name) return undefined;
-		// `host/service`: a service on a host; without `/` a service object.
-		if (node.kind === 'service' &amp;&amp; node.name.includes('/')) {
-			const [host, ...rest] = node.name.split('/');
-			return serviceHref(host ?? '', rest.join('/'));
-		}
-		const path = KINDS.find((k) =&gt; k.kind === node.kind)?.path;
-		return path ? editHref(path, node.name) : undefined;
-	}
+<span class="w">	</span><span class="cm">/** Where an object node links to. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">href</span><span class="p">(</span><span class="nx">node</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">node</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">		</span><span class="c1">// `host/service`: a service on a host; without `/` a service object.</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'service'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'/'</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">rest</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">serviceHref</span><span class="p">(</span><span class="nx">host</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">rest</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">'/'</span><span class="p">));</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">KINDS</span><span class="p">.</span><span class="nx">find</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">k</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">kind</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">path</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">path</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">editHref</span><span class="p">(</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function onkeydown(e: KeyboardEvent) {
-		if (open &amp;&amp; e.key === 'Escape') open = false;
-	}
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">onkeydown</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">KeyboardEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Escape'</span><span class="p">)</span><span class="w"> </span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;svelte:window {onkeydown} /&gt;
+<span class="p">&lt;</span><span class="nt">svelte:window</span> <span class="p">{</span><span class="nx">onkeydown</span><span class="p">}</span> <span class="p">/&gt;</span>
 
-&lt;button type="button" class="btn" onclick={show}&gt;Config Tree&lt;/button&gt;
+<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">show</span><span class="p">}&gt;</span>Config Tree<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 
-{#snippet item(node: TreeNode, depth: number)}
-	{@const link = href(node)}
-	{@const children = node.children ?? []}
-	&lt;li class:section={node.kind === 'section'}&gt;
-		{#if children.length &gt; 0 &amp;&amp; node.kind !== 'value'}
-			&lt;details open={depth &lt; 2}&gt;
-				&lt;summary&gt;{@render line(node, link, depth)}&lt;/summary&gt;
-				&lt;ul&gt;{#each children as c, i (i)}{@render item(c, depth + 1)}{/each}&lt;/ul&gt;
-			&lt;/details&gt;
-		{:else}
-			&lt;div class="leaf"&gt;
-				{@render line(node, link, depth)}
-				{#if node.kind === 'value' &amp;&amp; children.length &gt; 0}
-					{@const src = children[0]!}
-					&lt;span class="from"&gt;← {@render label(src, href(src))}&lt;/span&gt;
-				{/if}
-			&lt;/div&gt;
-		{/if}
-	&lt;/li&gt;
-{/snippet}
+<span class="p">{</span><span class="k">#snippet</span><span class="w"> </span><span class="nx">item</span><span class="p">(</span><span class="nx">node</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="p">,</span><span class="w"> </span><span class="nx">depth</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)}</span>
+	<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">href</span><span class="p">(</span><span class="nx">node</span><span class="p">)}</span>
+	<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">children</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">children</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]}</span>
+	<span class="p">&lt;</span><span class="nt">li</span> <span class="na">class:section</span><span class="o">=</span><span class="p">{</span><span class="nx">node</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'section'</span><span class="p">}&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">children</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'value'</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">details</span> <span class="na">open</span><span class="o">=</span><span class="p">{</span><span class="nx">depth</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">2</span><span class="p">}&gt;</span>
+				<span class="p">&lt;</span><span class="nt">summary</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">line</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="p">,</span><span class="w"> </span><span class="nx">depth</span><span class="p">)}&lt;/</span><span class="nt">summary</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;{</span><span class="k">#each</span><span class="w"> </span><span class="nx">children</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">c</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}{</span><span class="k">@render</span><span class="w"> </span><span class="nx">item</span><span class="p">(</span><span class="nx">c</span><span class="p">,</span><span class="w"> </span><span class="nx">depth</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)}{</span><span class="k">/each</span><span class="p">}&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">details</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"leaf"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">@render</span><span class="w"> </span><span class="nx">line</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="p">,</span><span class="w"> </span><span class="nx">depth</span><span class="p">)}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'value'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">children</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">children</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="o">!</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"from"</span><span class="p">&gt;</span>← <span class="p">{</span><span class="k">@render</span><span class="w"> </span><span class="nx">label</span><span class="p">(</span><span class="nx">src</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="p">(</span><span class="nx">src</span><span class="p">))}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/snippet</span><span class="p">}</span>
 
-{#snippet label(node: TreeNode, link: string | undefined)}
-	{#if link}&lt;a href={link} onclick={() =&gt; (open = false)}&gt;{node.label}&lt;/a&gt;{:else}{node.label}{/if}
-	{#if node.file &amp;&amp; node.kind !== 'value'}
-		&lt;a class="place mono" href={fileHref(node.file, node.line ?? 0)} onclick={() =&gt; (open = false)}&gt;{node.file}{node.line ? `:${node.line}` : ''}&lt;/a&gt;
-	{/if}
-{/snippet}
+<span class="p">{</span><span class="k">#snippet</span><span class="w"> </span><span class="nx">label</span><span class="p">(</span><span class="nx">node</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">)}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">link</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">link</span><span class="p">}</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)}&gt;{</span><span class="nx">node</span><span class="p">.</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">:else</span><span class="p">}{</span><span class="nx">node</span><span class="p">.</span><span class="nx">label</span><span class="p">}{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">file</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'value'</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"place mono"</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">fileHref</span><span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">file</span><span class="p">,</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">line</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">)}</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)}&gt;{</span><span class="nx">node</span><span class="p">.</span><span class="nx">file</span><span class="p">}{</span><span class="nx">node</span><span class="p">.</span><span class="nx">line</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`:</span><span class="si">${</span><span class="nx">node</span><span class="p">.</span><span class="nx">line</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">{</span><span class="k">/snippet</span><span class="p">}</span>
 
-{#snippet line(node: TreeNode, link: string | undefined, depth: number)}
-	&lt;!-- Labels below the root name their kind already. --&gt;
-	{#if depth === 0}&lt;span class="kind"&gt;{node.kind}&lt;/span&gt;{/if}
-	{#if node.kind === 'value'}
-		&lt;span class="mono key"&gt;{node.label}&lt;/span&gt;
-		{#if node.detail}&lt;span class="mono val"&gt;{node.detail}&lt;/span&gt;{/if}
-	{:else}
-		&lt;span class="label"&gt;{@render label(node, link)}&lt;/span&gt;
-		{#if node.detail}&lt;span class="detail"&gt;{node.detail}&lt;/span&gt;{/if}
-	{/if}
-{/snippet}
+<span class="p">{</span><span class="k">#snippet</span><span class="w"> </span><span class="nx">line</span><span class="p">(</span><span class="nx">node</span><span class="o">:</span><span class="w"> </span><span class="kt">TreeNode</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="nx">depth</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)}</span>
+	<span class="cm">&lt;!-- Labels below the root name their kind already. --&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">depth</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"kind"</span><span class="p">&gt;{</span><span class="nx">node</span><span class="p">.</span><span class="nx">kind</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'value'</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono key"</span><span class="p">&gt;{</span><span class="nx">node</span><span class="p">.</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">detail</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono val"</span><span class="p">&gt;{</span><span class="nx">node</span><span class="p">.</span><span class="nx">detail</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"label"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">label</span><span class="p">(</span><span class="nx">node</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">node</span><span class="p">.</span><span class="nx">detail</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"detail"</span><span class="p">&gt;{</span><span class="nx">node</span><span class="p">.</span><span class="nx">detail</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">{</span><span class="k">/snippet</span><span class="p">}</span>
 
-{#if open}
-	&lt;button type="button" class="scrim" aria-label="Close" onclick={() =&gt; (open = false)}&gt;&lt;/button&gt;
-	&lt;aside class="drawer" aria-label="Config Tree"&gt;
-		&lt;header&gt;
-			&lt;span class="title"&gt;Config Tree &lt;span class="muted mono"&gt;{kind} {name}&lt;/span&gt;&lt;/span&gt;
-			&lt;button type="button" class="btn" onclick={() =&gt; (open = false)}&gt;Close&lt;/button&gt;
-		&lt;/header&gt;
-		&lt;div class="body"&gt;
-			{#if error}
-				&lt;p class="notice"&gt;{error}&lt;/p&gt;
-			{:else if !tree}
-				&lt;p class="notice"&gt;Loading…&lt;/p&gt;
-			{:else}
-				&lt;ul class="tree"&gt;{@render item(tree, 0)}&lt;/ul&gt;
-			{/if}
-		&lt;/div&gt;
-	&lt;/aside&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">open</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"scrim"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Close"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)}&gt;&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">aside</span> <span class="na">class</span><span class="o">=</span><span class="s">"drawer"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Config Tree"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">header</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"title"</span><span class="p">&gt;</span>Config Tree <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted mono"</span><span class="p">&gt;{</span><span class="nx">kind</span><span class="p">}</span> <span class="p">{</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)}&gt;</span>Close<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">error</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="nx">tree</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Loading…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"tree"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">item</span><span class="p">(</span><span class="nx">tree</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">)}&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">aside</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;style&gt;
-	.scrim {
-		position: fixed;
-		inset: 0;
-		background: rgb(0 0 0 / 0.25);
-		border: 0;
-		z-index: 40;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">scrim</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">fixed</span><span class="p">;</span>
+<span class="w">		</span><span class="k">inset</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.25</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">z-index</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.drawer {
-		position: fixed;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		width: min(640px, 100vw);
-		background: var(--panel);
-		border-left: 1px solid var(--line);
-		box-shadow: -4px 0 16px rgb(0 0 0 / 0.15);
-		z-index: 41;
-		display: flex;
-		flex-direction: column;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">drawer</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">fixed</span><span class="p">;</span>
+<span class="w">		</span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">right</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="nf">min</span><span class="p">(</span><span class="mi">640</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="kt">vw</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">-4</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.15</span><span class="p">);</span>
+<span class="w">		</span><span class="k">z-index</span><span class="p">:</span><span class="w"> </span><span class="mi">41</span><span class="p">;</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-direction</span><span class="p">:</span><span class="w"> </span><span class="kc">column</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	header {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		gap: 8px;
-		padding: 10px 14px;
-		border-bottom: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="nt">header</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">space-between</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.title {
-		font-weight: 600;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">title</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.title .muted {
-		font-weight: 400;
-		font-size: 12px;
-		margin-left: 6px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">title</span><span class="w"> </span><span class="p">.</span><span class="nc">muted</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body {
-		overflow: auto;
-		padding: 8px 14px 24px;
-		font-size: 13px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	ul {
-		list-style: none;
-		margin: 0;
-		padding: 0 0 0 16px;
-		border-left: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="nt">ul</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	ul.tree {
-		padding: 0;
-		border: 0;
-	}
+<span class="w">	</span><span class="nt">ul</span><span class="p">.</span><span class="nc">tree</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	li {
-		margin: 2px 0;
-	}
+<span class="w">	</span><span class="nt">li</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	summary {
-		cursor: pointer;
-	}
+<span class="w">	</span><span class="nt">summary</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.leaf {
-		padding-left: 14px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">leaf</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding-left</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.section &gt; details &gt; summary .label {
-		font-weight: 600;
-		text-transform: capitalize;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">section</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nt">details</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nt">summary</span><span class="w"> </span><span class="p">.</span><span class="nc">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-transform</span><span class="p">:</span><span class="w"> </span><span class="kc">capitalize</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.kind {
-		display: inline-block;
-		min-width: 0;
-		margin-right: 4px;
-		font-size: 10px;
-		font-weight: 700;
-		text-transform: uppercase;
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">kind</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-right</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-transform</span><span class="p">:</span><span class="w"> </span><span class="kc">uppercase</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.detail,
-	.from {
-		margin-left: 6px;
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">detail</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">from</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.key {
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">key</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.val {
-		margin-left: 6px;
-		word-break: break-all;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">val</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">word-break</span><span class="p">:</span><span class="w"> </span><span class="n">break-all</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.place {
-		margin-left: 6px;
-		font-size: 11px;
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">place</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.place:hover {
-		color: var(--link);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">place</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/Commands.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/Commands.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/Commands.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -157,94 +157,94 @@
 <span class="normal">80</span>
 <span class="normal">81</span>
 <span class="normal">82</span>
-<span class="normal">83</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- The commands panel of a host or service page, as in Nagios; the same entries as the right-click menu. --&gt;
-&lt;script lang="ts"&gt;
-	import type { Flag } from './api.ts';
-	import { actions, entries, type Target } from './actions.svelte.ts';
-	import { datetime } from './format.ts';
+<span class="normal">83</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- The commands panel of a host or service page, as in Nagios; the same entries as the right-click menu. --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Flag</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actions</span><span class="p">,</span><span class="w"> </span><span class="nx">entries</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Target</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./actions.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
 
-	let { target, flags = [], downtimes = [] }: { target: Target; flags?: Flag[]; downtimes?: string[] } = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">target</span><span class="p">,</span><span class="w"> </span><span class="nx">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nx">downtimes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="kt">Target</span><span class="p">;</span><span class="w"> </span><span class="nx">flags?</span><span class="o">:</span><span class="w"> </span><span class="kt">Flag</span><span class="p">[];</span><span class="w"> </span><span class="nx">downtimes?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	const KIND = { ack: 'Acknowledged', mute: 'Muted', no_checks: 'Checks off' } as const;
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">KIND</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ack</span><span class="o">:</span><span class="w"> </span><span class="s1">'Acknowledged'</span><span class="p">,</span><span class="w"> </span><span class="nx">mute</span><span class="o">:</span><span class="w"> </span><span class="s1">'Muted'</span><span class="p">,</span><span class="w"> </span><span class="nx">no_checks</span><span class="o">:</span><span class="w"> </span><span class="s1">'Checks off'</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;section class="panel"&gt;
-	&lt;div class="panel-title"&gt;{target.service ? 'Service' : 'Host'} Commands&lt;/div&gt;
-	&lt;div class="body"&gt;
-		&lt;ul&gt;
-			{#each entries([target]) as entry (entry.label)}
-				&lt;li&gt;&lt;button type="button" class="link" onclick={() =&gt; actions.choose(entry)}&gt;{entry.label}&lt;/button&gt;&lt;/li&gt;
-			{/each}
-		&lt;/ul&gt;
-		{#if flags.length || downtimes.length}
-			&lt;table class="grid kv"&gt;
-				&lt;tbody&gt;
-					{#each flags as f (`${f.kind}/${f.target}`)}
-						&lt;tr&gt;
-							&lt;th&gt;{KIND[f.kind]}&lt;/th&gt;
-							&lt;td&gt;
-								{f.comment || '–'}
-								&lt;span class="muted"&gt;· {f.author}, {datetime(f.created)}{f.target.includes('/') ? '' : ` · host ${f.target}`}&lt;/span&gt;
-							&lt;/td&gt;
-						&lt;/tr&gt;
-					{/each}
-					{#each downtimes as d, i (i)}
-						&lt;tr&gt;&lt;th&gt;In Downtime&lt;/th&gt;&lt;td&gt;&lt;a href="/downtimes"&gt;{d}&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
-					{/each}
-				&lt;/tbody&gt;
-			&lt;/table&gt;
-		{/if}
-	&lt;/div&gt;
-&lt;/section&gt;
+<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;{</span><span class="nx">target</span><span class="p">.</span><span class="nx">service</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Service'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Host'</span><span class="p">}</span> Commands<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">ul</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">entries</span><span class="p">([</span><span class="nx">target</span><span class="p">])</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">entry</span><span class="w"> </span><span class="p">(</span><span class="nx">entry</span><span class="p">.</span><span class="nx">label</span><span class="p">)}</span>
+				<span class="p">&lt;</span><span class="nt">li</span><span class="p">&gt;&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"link"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">choose</span><span class="p">(</span><span class="nx">entry</span><span class="p">)}&gt;{</span><span class="nx">entry</span><span class="p">.</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">flags</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">downtimes</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid kv"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">flags</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">f</span><span class="p">.</span><span class="nx">kind</span><span class="si">}</span><span class="sb">/</span><span class="si">${</span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="si">}</span><span class="sb">`</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;{</span><span class="nx">KIND</span><span class="p">[</span><span class="nx">f</span><span class="p">.</span><span class="nx">kind</span><span class="p">]}&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="nx">f</span><span class="p">.</span><span class="nx">comment</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'–'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>· <span class="p">{</span><span class="nx">f</span><span class="p">.</span><span class="nx">author</span><span class="p">}</span>, <span class="p">{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">created</span><span class="p">)}{</span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sb">` · host </span><span class="si">${</span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="si">}</span><span class="sb">`</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">downtimes</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">d</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>In Downtime<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/downtimes"</span><span class="p">&gt;{</span><span class="nx">d</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.body {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px 24px;
-		padding: 8px 12px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	ul {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-		columns: 2;
-		column-gap: 24px;
-		font-size: 13px;
-	}
+<span class="w">	</span><span class="nt">ul</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">columns</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">		</span><span class="k">column-gap</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	li {
-		padding: 2px 0;
-	}
+<span class="w">	</span><span class="nt">li</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.link {
-		border: 0;
-		padding: 0;
-		background: none;
-		color: var(--link);
-		font: inherit;
-		cursor: pointer;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">link</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font</span><span class="p">:</span><span class="w"> </span><span class="kc">inherit</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.link:hover {
-		text-decoration: underline;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">link</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">underline</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	table {
-		flex: 1;
-		min-width: 260px;
-	}
+<span class="w">	</span><span class="nt">table</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">flex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">260</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.kv th {
-		width: 120px;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">kv</span><span class="w"> </span><span class="nt">th</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

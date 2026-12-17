@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/hosts/[host]/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/hosts/[host]/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/hosts/[host]/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -341,278 +341,278 @@
 <span class="normal">264</span>
 <span class="normal">265</span>
 <span class="normal">266</span>
-<span class="normal">267</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { goto } from '$app/navigation';
-	import { page } from '$app/state';
-	import { api, ApiError, HISTORY_DELAY, serviceHref, type Flag, type HostView, type SentNotification, type ServiceView, type StateEvent } from '#lib/api.ts';
-	import AlertTable from '#lib/AlertTable.svelte';
-	import NotificationTable from '#lib/NotificationTable.svelte';
-	import { auth } from '#lib/auth.svelte.ts';
-	import { editHref } from '#lib/config.svelte.ts';
-	import Commands from '#lib/Commands.svelte';
-	import Flags from '#lib/Flags.svelte';
-	import ConfigTree from '#lib/ConfigTree.svelte';
-	import EditMenu from '#lib/EditMenu.svelte';
-	import Graphs from '#lib/Graphs.svelte';
-	import { count, datetime, since } from '#lib/format.ts';
-	import { patchHost, patchRow } from '#lib/list.svelte.ts';
-	import { live } from '#lib/live.svelte.ts';
-	import { Selection } from '#lib/selection.svelte.ts';
-	import SelectionBar from '#lib/SelectionBar.svelte';
-	import ServiceTable from '#lib/ServiceTable.svelte';
-	import Status from '#lib/Status.svelte';
-	import VarTree from '#lib/VarTree.svelte';
+<span class="normal">267</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">goto</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'$app/navigation'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'$app/state'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">ApiError</span><span class="p">,</span><span class="w"> </span><span class="nx">HISTORY_DELAY</span><span class="p">,</span><span class="w"> </span><span class="nx">serviceHref</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Flag</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">HostView</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">SentNotification</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">ServiceView</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">StateEvent</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">AlertTable</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/AlertTable.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">NotificationTable</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/NotificationTable.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">auth</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/auth.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">editHref</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/config.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Commands</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Commands.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Flags</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Flags.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">ConfigTree</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/ConfigTree.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">EditMenu</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/EditMenu.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Graphs</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Graphs.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">count</span><span class="p">,</span><span class="w"> </span><span class="nx">datetime</span><span class="p">,</span><span class="w"> </span><span class="nx">since</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">patchHost</span><span class="p">,</span><span class="w"> </span><span class="nx">patchRow</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/list.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/live.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Selection</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/selection.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">SelectionBar</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/SelectionBar.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">ServiceTable</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/ServiceTable.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Status.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">VarTree</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/VarTree.svelte'</span><span class="p">;</span>
 
-	let name = $derived(page.params.host ?? '');
-	let host = $state&lt;HostView | null&gt;(null);
-	let services = $state&lt;ServiceView[]&gt;([]);
-	/** Services ticked for commands; going to another host shows other rows, which drops them. */
-	const selection = new Selection();
-	/** The host check: the host's own, not one of its services. */
-	let check = $state&lt;ServiceView | null&gt;(null);
-	const find = (service: string) =&gt; services.find((s) =&gt; s.service === service) ?? (check?.service === service ? check : undefined);
-	/** What the graph picker offers: the services with graphs, and the host check. */
-	let graphable = $derived([...services, ...(check ? [check] : [])].filter((s) =&gt; s.graphs).map((s) =&gt; s.service).sort());
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">params</span><span class="p">.</span><span class="nx">host</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">HostView</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">services</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">ServiceView</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="cm">/** Services ticked for commands; going to another host shows other rows, which drops them. */</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">selection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Selection</span><span class="p">();</span>
+<span class="w">	</span><span class="cm">/** The host check: the host's own, not one of its services. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">ServiceView</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">find</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">services</span><span class="p">.</span><span class="nx">find</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">service</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">service</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">(</span><span class="nx">check</span><span class="o">?</span><span class="p">.</span><span class="nx">service</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">service</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">check</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">undefined</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** What the graph picker offers: the services with graphs, and the host check. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">graphable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">([...</span><span class="nx">services</span><span class="p">,</span><span class="w"> </span><span class="p">...(</span><span class="nx">check</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[</span><span class="nx">check</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[])].</span><span class="nx">filter</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">graphs</span><span class="p">).</span><span class="nx">map</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">service</span><span class="p">).</span><span class="nx">sort</span><span class="p">());</span>
 
-	/** The service whose graphs show: picked (`?graph=`), or the host's `graph`. */
-	let picked = $derived(page.url.searchParams.get('graph') ?? host?.graph ?? null);
-	/** Null when that service has graphs turned off. */
-	let graph = $derived(picked &amp;&amp; find(picked)?.graphs !== false ? picked : null);
-	let graphCheck = $derived(graph ? (find(graph)?.last_check ?? null) : null);
+<span class="w">	</span><span class="cm">/** The service whose graphs show: picked (`?graph=`), or the host's `graph`. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">picked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">searchParams</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s1">'graph'</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">host</span><span class="o">?</span><span class="p">.</span><span class="nx">graph</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** Null when that service has graphs turned off. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">picked</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">find</span><span class="p">(</span><span class="nx">picked</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">graphs</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">picked</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">graphCheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">graph</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="nx">find</span><span class="p">(</span><span class="nx">graph</span><span class="p">)</span><span class="o">?</span><span class="p">.</span><span class="nx">last_check</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
 
-	function pick(service: string) {
-		const params = new URLSearchParams(page.url.search);
-		if (service === host?.graph) params.delete('graph');
-		else params.set('graph', service);
-		const query = params.toString();
-		goto(query ? `?${query}` : page.url.pathname, { replace: true, reset: false });
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">pick</span><span class="p">(</span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">params</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">URLSearchParams</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">search</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">service</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">host</span><span class="o">?</span><span class="p">.</span><span class="nx">graph</span><span class="p">)</span><span class="w"> </span><span class="nx">params</span><span class="p">.</span><span class="ow">delete</span><span class="p">(</span><span class="s1">'graph'</span><span class="p">);</span>
+<span class="w">		</span><span class="k">else</span><span class="w"> </span><span class="nx">params</span><span class="p">.</span><span class="nx">set</span><span class="p">(</span><span class="s1">'graph'</span><span class="p">,</span><span class="w"> </span><span class="nx">service</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">params</span><span class="p">.</span><span class="nx">toString</span><span class="p">();</span>
+<span class="w">		</span><span class="kr">goto</span><span class="p">(</span><span class="nx">query</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`?</span><span class="si">${</span><span class="nx">query</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">url</span><span class="p">.</span><span class="nx">pathname</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">replace</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w"> </span><span class="nx">reset</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let origin = $state&lt;string | null&gt;(null);
-	let flags = $state&lt;Flag[]&gt;([]);
-	let missing = $state(false);
-	let events = $state&lt;StateEvent[]&gt;([]);
-	let notifications = $state&lt;SentNotification[]&gt;([]);
-	/** Set when the hub has no database: there is no history to show. */
-	let noHistory = $state(false);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">origin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Flag</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">StateEvent</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">notifications</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">SentNotification</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="cm">/** Set when the hub has no database: there is no history to show. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">noHistory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
 
-	// Refetch when the host check reports a change, and again once the
-	// change is in the database.
-	let lastChange = $derived(host?.last_change ?? null);
-	$effect(() =&gt; {
-		const [current, _] = [name, lastChange];
-		const load = () =&gt; {
-			// Host UP/DOWN, and acknowledgements and downtimes of the host itself.
-			api.events({ host: current, type: 'host,ack,downtime', limit: 40 }).then(
-				(ev) =&gt; (events = ev.filter((e) =&gt; e.kind === 'host' || e.service === '' || e.service === host?.check).slice(0, 20)),
-				(e) =&gt; (noHistory = e instanceof ApiError &amp;&amp; e.noDatabase)
-			);
-			api.notifications({ host: current, host_check: true, limit: 20 }).then(
-				(list) =&gt; (notifications = list),
-				() =&gt; {}
-			);
-		};
-		load();
-		const later = setTimeout(load, HISTORY_DELAY);
-		return () =&gt; clearTimeout(later);
-	});
+<span class="w">	</span><span class="c1">// Refetch when the host check reports a change, and again once the</span>
+<span class="w">	</span><span class="c1">// change is in the database.</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">lastChange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">host</span><span class="o">?</span><span class="p">.</span><span class="nx">last_change</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">current</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">lastChange</span><span class="p">];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">load</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="c1">// Host UP/DOWN, and acknowledgements and downtimes of the host itself.</span>
+<span class="w">			</span><span class="nx">api</span><span class="p">.</span><span class="nx">events</span><span class="p">({</span><span class="w"> </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">current</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s1">'host,ack,downtime'</span><span class="p">,</span><span class="w"> </span><span class="nx">limit</span><span class="o">:</span><span class="w"> </span><span class="kt">40</span><span class="w"> </span><span class="p">}).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">				</span><span class="p">(</span><span class="nx">ev</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ev</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">service</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">service</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">host</span><span class="o">?</span><span class="p">.</span><span class="nx">check</span><span class="p">).</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">20</span><span class="p">)),</span>
+<span class="w">				</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">noHistory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">noDatabase</span><span class="p">)</span>
+<span class="w">			</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">api</span><span class="p">.</span><span class="nx">notifications</span><span class="p">({</span><span class="w"> </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">current</span><span class="p">,</span><span class="w"> </span><span class="nx">host_check</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w"> </span><span class="nx">limit</span><span class="o">:</span><span class="w"> </span><span class="kt">20</span><span class="w"> </span><span class="p">}).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">				</span><span class="p">(</span><span class="nx">list</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">notifications</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">list</span><span class="p">),</span>
+<span class="w">				</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">			</span><span class="p">);</span>
+<span class="w">		</span><span class="p">};</span>
+<span class="w">		</span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">later</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">load</span><span class="p">,</span><span class="w"> </span><span class="nx">HISTORY_DELAY</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">later</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	let loaded = '';
-	function load(current: string) {
-		api.host(current).then(
-			(r) =&gt; {
-				if (current !== name) return;
-				host = r.host;
-				services = r.services;
-				check = r.check;
-				origin = r.origin;
-				flags = r.flags;
-				missing = false;
-				loaded = current;
-			},
-			(e) =&gt; {
-				if (e instanceof ApiError &amp;&amp; e.status === 404 &amp;&amp; current === name) missing = true;
-			}
-		);
-	}
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">load</span><span class="p">(</span><span class="nx">current</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">api</span><span class="p">.</span><span class="nx">host</span><span class="p">(</span><span class="nx">current</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">current</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">host</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">services</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">services</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">check</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">origin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">origin</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">r</span><span class="p">.</span><span class="nx">flags</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">current</span><span class="p">;</span>
+<span class="w">			</span><span class="p">},</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">404</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">current</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="nx">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	$effect(() =&gt; {
-		const [current, _] = [name, live.reloads];
-		if (current !== loaded) {
-			host = null;
-			services = [];
-			check = null;
-		}
-		load(current);
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">current</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">reloads</span><span class="p">];</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">current</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">loaded</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">services</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">			</span><span class="nx">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">load</span><span class="p">(</span><span class="nx">current</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// Counts and badges change with states: refetch after a change.
-	let seen = live.generation;
-	$effect(() =&gt; {
-		const generation = live.generation;
-		if (generation === seen) return;
-		seen = generation;
-		const later = setTimeout(() =&gt; load(name), 300);
-		return () =&gt; clearTimeout(later);
-	});
+<span class="w">	</span><span class="c1">// Counts and badges change with states: refetch after a change.</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">seen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">generation</span><span class="p">;</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">generation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">generation</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">generation</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">seen</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">seen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">generation</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">later</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">load</span><span class="p">(</span><span class="nx">name</span><span class="p">),</span><span class="w"> </span><span class="mf">300</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">later</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// New results of the host's services, in place.
-	$effect(() =&gt;
-		live.watch({ hosts: [name] }, (v) =&gt; {
-			patchRow(services, v);
-			if (check &amp;&amp; v.service === check.service) check = v;
-			if (host) patchHost(host, v);
-		})
-	);
-&lt;/script&gt;
+<span class="w">	</span><span class="c1">// New results of the host's services, in place.</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">		</span><span class="nx">live</span><span class="p">.</span><span class="nx">watch</span><span class="p">({</span><span class="w"> </span><span class="nx">hosts</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">name</span><span class="p">]</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="nx">v</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">patchRow</span><span class="p">(</span><span class="nx">services</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">);</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">check</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">service</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">check</span><span class="p">.</span><span class="nx">service</span><span class="p">)</span><span class="w"> </span><span class="nx">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">v</span><span class="p">;</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">host</span><span class="p">)</span><span class="w"> </span><span class="nx">patchHost</span><span class="p">(</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">);</span>
+<span class="w">		</span><span class="p">})</span>
+<span class="w">	</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="content"&gt;
-	{#if missing}
-		&lt;p class="notice"&gt;Host not found: {name}&lt;/p&gt;
-	{:else if !host}
-		&lt;p class="notice"&gt;Loading…&lt;/p&gt;
-	{:else}
-		&lt;div class="page-head"&gt;
-			&lt;h1&gt;{host.name}&lt;/h1&gt;
-			&lt;span class="head-actions"&gt;
-				{#if auth.admin}
-					&lt;EditMenu
-						targets={[
-							{ label: `Host ${host.name}`, href: editHref('hosts', host.name) },
-							...host.groups.map((g) =&gt; ({ label: `Host Group ${g}`, href: editHref('hostgroups', g), hint: 'all hosts in the group' }))
-						]}
-					/&gt;
-					&lt;ConfigTree kind="host" name={host.name} /&gt;
-				{/if}
-				&lt;Status state={host.state} /&gt;
-			&lt;/span&gt;
-		&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">missing</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Host not found: <span class="p">{</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="nx">host</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Loading…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"page-head"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;{</span><span class="nx">host</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"head-actions"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">admin</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">EditMenu</span>
+						<span class="na">targets</span><span class="o">=</span><span class="p">{[</span>
+<span class="w">							</span><span class="p">{</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="sb">`Host </span><span class="si">${</span><span class="nx">host</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">editHref</span><span class="p">(</span><span class="s1">'hosts'</span><span class="p">,</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">							</span><span class="p">...</span><span class="nx">host</span><span class="p">.</span><span class="nx">groups</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">g</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="sb">`Host Group </span><span class="si">${</span><span class="nx">g</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">editHref</span><span class="p">(</span><span class="s1">'hostgroups'</span><span class="p">,</span><span class="w"> </span><span class="nx">g</span><span class="p">),</span><span class="w"> </span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="s1">'all hosts in the group'</span><span class="w"> </span><span class="p">}))</span>
+<span class="w">						</span><span class="p">]}</span>
+					<span class="p">/&gt;</span>
+					<span class="p">&lt;</span><span class="nt">ConfigTree</span> <span class="na">kind</span><span class="o">=</span><span class="s">"host"</span> <span class="na">name</span><span class="o">=</span><span class="p">{</span><span class="nx">host</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span> <span class="p">/&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">Status</span> <span class="na">state</span><span class="o">=</span><span class="p">{</span><span class="nx">host</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="p">/&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-		&lt;section class="panel"&gt;
-			&lt;div class="panel-title"&gt;Host State Information&lt;/div&gt;
-			&lt;table class="grid kv"&gt;
-				&lt;tbody&gt;
-					&lt;tr&gt;
-						&lt;th&gt;Host Status&lt;/th&gt;
-						&lt;td&gt;
-							&lt;Status state={host.state} /&gt;
-							{#if host.last_change}&lt;span class="muted"&gt;&amp;nbsp;for {since(host.last_change, live.now)}&lt;/span&gt;{/if}
-							{#if host.flapping}&lt;span class="tag flap"&gt;FLAPPING&lt;/span&gt;{/if}
-							&lt;Flags v={host} /&gt;
-						&lt;/td&gt;
-					&lt;/tr&gt;
-					{#if host.check}
-						&lt;tr&gt;&lt;th&gt;Status Information&lt;/th&gt;&lt;td class="info"&gt;{host.output || '–'}&lt;/td&gt;&lt;/tr&gt;
-						&lt;tr&gt;
-							&lt;th&gt;Current Attempt&lt;/th&gt;
-							&lt;td&gt;
-								{#if host.attempt !== null}{host.attempt}/{host.max_attempts} ({host.state_type?.toUpperCase()} state){:else}–{/if}
-							&lt;/td&gt;
-						&lt;/tr&gt;
-						&lt;tr&gt;&lt;th&gt;Last Check Time&lt;/th&gt;&lt;td&gt;{datetime(host.last_check) || '–'}&lt;/td&gt;&lt;/tr&gt;
-						&lt;tr&gt;&lt;th&gt;Host Check&lt;/th&gt;&lt;td&gt;&lt;a href={serviceHref(host.name, host.check)}&gt;{host.check}&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;
-					{:else}
-						&lt;tr&gt;&lt;th&gt;Host Check&lt;/th&gt;&lt;td class="muted"&gt;none (assumed UP)&lt;/td&gt;&lt;/tr&gt;
-					{/if}
-				&lt;/tbody&gt;
-			&lt;/table&gt;
-		&lt;/section&gt;
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Host State Information<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid kv"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Host Status<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">Status</span> <span class="na">state</span><span class="o">=</span><span class="p">{</span><span class="nx">host</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">last_change</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span><span class="ni">&amp;nbsp;</span>for <span class="p">{</span><span class="nx">since</span><span class="p">(</span><span class="nx">host</span><span class="p">.</span><span class="nx">last_change</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">now</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">flapping</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag flap"</span><span class="p">&gt;</span>FLAPPING<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">Flags</span> <span class="na">v</span><span class="o">=</span><span class="p">{</span><span class="nx">host</span><span class="p">}</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">check</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status Information<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"info"</span><span class="p">&gt;{</span><span class="nx">host</span><span class="p">.</span><span class="nx">output</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'–'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Current Attempt<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">attempt</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">}{</span><span class="nx">host</span><span class="p">.</span><span class="nx">attempt</span><span class="p">}</span>/<span class="p">{</span><span class="nx">host</span><span class="p">.</span><span class="nx">max_attempts</span><span class="p">}</span> (<span class="p">{</span><span class="nx">host</span><span class="p">.</span><span class="nx">state_type</span><span class="o">?</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">()}</span> state)<span class="p">{</span><span class="k">:else</span><span class="p">}</span>–<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Last Check Time<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">host</span><span class="p">.</span><span class="nx">last_check</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'–'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Host Check<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">serviceHref</span><span class="p">(</span><span class="nx">host</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">check</span><span class="p">)}&gt;{</span><span class="nx">host</span><span class="p">.</span><span class="nx">check</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Host Check<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>none (assumed UP)<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-		&lt;section class="panel"&gt;
-			&lt;div class="panel-title"&gt;Host Information&lt;/div&gt;
-			&lt;table class="grid kv"&gt;
-				&lt;tbody&gt;
-					&lt;tr&gt;&lt;th&gt;Address&lt;/th&gt;&lt;td class="mono"&gt;{host.address}&lt;/td&gt;&lt;/tr&gt;
-					{#if host.node}&lt;tr&gt;&lt;th&gt;Node&lt;/th&gt;&lt;td&gt;{host.node}&lt;/td&gt;&lt;/tr&gt;{/if}
-					{#if host.ssh}
-						&lt;tr&gt;
-							&lt;th&gt;SSH&lt;/th&gt;
-							&lt;td class="mono"&gt;{host.ssh.user}@{host.address}{host.ssh.port === 22 ? '' : `:${host.ssh.port}`} &lt;span class="muted"&gt;secret {host.ssh.secret}&lt;/span&gt;&lt;/td&gt;
-						&lt;/tr&gt;
-					{/if}
-					{#if host.groups.length}
-						&lt;tr&gt;
-							&lt;th&gt;Host Groups&lt;/th&gt;
-							&lt;td&gt;{#each host.groups as g, i (i)}{i ? ', ' : ''}&lt;a href="/hosts?group={encodeURIComponent(g)}"&gt;{g}&lt;/a&gt;{/each}&lt;/td&gt;
-						&lt;/tr&gt;
-					{/if}
-					{#each Object.entries(host.vars) as [k, v] (k)}
-						&lt;tr&gt;&lt;th&gt;vars.{k}&lt;/th&gt;&lt;td class="mono"&gt;&lt;VarTree {v} /&gt;&lt;/td&gt;&lt;/tr&gt;
-					{/each}
-					{#if !host.enabled}&lt;tr&gt;&lt;th&gt;Enabled&lt;/th&gt;&lt;td&gt;no&lt;/td&gt;&lt;/tr&gt;{/if}
-					{#if origin}&lt;tr&gt;&lt;th&gt;Source&lt;/th&gt;&lt;td class="mono"&gt;{origin}&lt;/td&gt;&lt;/tr&gt;{/if}
-				&lt;/tbody&gt;
-			&lt;/table&gt;
-		&lt;/section&gt;
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Host Information<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid kv"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Address<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">host</span><span class="p">.</span><span class="nx">address</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">node</span><span class="p">}&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Node<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">host</span><span class="p">.</span><span class="nx">node</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">ssh</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>SSH<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">host</span><span class="p">.</span><span class="nx">ssh</span><span class="p">.</span><span class="nx">user</span><span class="p">}</span>@<span class="p">{</span><span class="nx">host</span><span class="p">.</span><span class="nx">address</span><span class="p">}{</span><span class="nx">host</span><span class="p">.</span><span class="nx">ssh</span><span class="p">.</span><span class="nx">port</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">22</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sb">`:</span><span class="si">${</span><span class="nx">host</span><span class="p">.</span><span class="nx">ssh</span><span class="p">.</span><span class="nx">port</span><span class="si">}</span><span class="sb">`</span><span class="p">}</span> <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>secret <span class="p">{</span><span class="nx">host</span><span class="p">.</span><span class="nx">ssh</span><span class="p">.</span><span class="nx">secret</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">groups</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Host Groups<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="k">#each</span><span class="w"> </span><span class="nx">host</span><span class="p">.</span><span class="nx">groups</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">g</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}{</span><span class="nx">i</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">', '</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/hosts?group=</span><span class="p">{</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">g</span><span class="p">)}</span><span class="s">"</span><span class="p">&gt;{</span><span class="nx">g</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">/each</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">entries</span><span class="p">(</span><span class="nx">host</span><span class="p">.</span><span class="nx">vars</span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">[</span><span class="nx">k</span><span class="p">,</span><span class="w"> </span><span class="nx">v</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nx">k</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>vars.<span class="p">{</span><span class="nx">k</span><span class="p">}&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;&lt;</span><span class="nt">VarTree</span> <span class="p">{</span><span class="nx">v</span><span class="p">}</span> <span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">host</span><span class="p">.</span><span class="nx">enabled</span><span class="p">}&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Enabled<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>no<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">origin</span><span class="p">}&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Source<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">origin</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-		&lt;Commands target={{ host }} {flags} /&gt;
+		<span class="p">&lt;</span><span class="nt">Commands</span> <span class="na">target</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">host</span><span class="w"> </span><span class="p">}}</span> <span class="p">{</span><span class="nx">flags</span><span class="p">}</span> <span class="p">/&gt;</span>
 
-		&lt;section class="panel"&gt;
-			&lt;SelectionBar {selection}&gt;Services &lt;span class="muted"&gt;{count(services.length)}&lt;/span&gt;&lt;/SelectionBar&gt;
-			&lt;ServiceTable rows={services} showHost={false} sort="service" {selection} /&gt;
-		&lt;/section&gt;
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">SelectionBar</span> <span class="p">{</span><span class="nx">selection</span><span class="p">}&gt;</span>Services <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">count</span><span class="p">(</span><span class="nx">services</span><span class="p">.</span><span class="nx">length</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">SelectionBar</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">ServiceTable</span> <span class="na">rows</span><span class="o">=</span><span class="p">{</span><span class="nx">services</span><span class="p">}</span> <span class="na">showHost</span><span class="o">=</span><span class="p">{</span><span class="kc">false</span><span class="p">}</span> <span class="na">sort</span><span class="o">=</span><span class="s">"service"</span> <span class="p">{</span><span class="nx">selection</span><span class="p">}</span> <span class="p">/&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-		{#snippet picker()}
-			&lt;select class="pick" aria-label="Service" value={graph ?? ''} onchange={(e) =&gt; pick(e.currentTarget.value)}&gt;
-				{#if !graph}&lt;option value=""&gt;–&lt;/option&gt;{/if}
-				{#each graphable as s (s)}&lt;option value={s}&gt;{s}{s === host?.check ? ' (host check)' : ''}&lt;/option&gt;{/each}
-			&lt;/select&gt;
-		{/snippet}
-		{#if graph}
-			&lt;Graphs host={name} service={graph} tick={Date.parse(graphCheck ?? '') || 0} controls={picker} /&gt;
-		{:else}
-			&lt;section class="panel"&gt;
-				&lt;div class="panel-title"&gt;Graphs {@render picker()}&lt;/div&gt;
-				&lt;div class="empty"&gt;No graph.&lt;/div&gt;
-			&lt;/section&gt;
-		{/if}
+		<span class="p">{</span><span class="k">#snippet</span><span class="w"> </span><span class="nx">picker</span><span class="p">()}</span>
+			<span class="p">&lt;</span><span class="nt">select</span> <span class="na">class</span><span class="o">=</span><span class="s">"pick"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Service"</span> <span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">graph</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">}</span> <span class="na">onchange</span><span class="o">=</span><span class="p">{(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">pick</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">currentTarget</span><span class="p">.</span><span class="nx">value</span><span class="p">)}&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">graph</span><span class="p">}&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">""</span><span class="p">&gt;</span>–<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">graphable</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">s</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="p">)}&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">s</span><span class="p">}&gt;{</span><span class="nx">s</span><span class="p">}{</span><span class="nx">s</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">host</span><span class="o">?</span><span class="p">.</span><span class="nx">check</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">' (host check)'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">option</span><span class="p">&gt;{</span><span class="k">/each</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/snippet</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">graph</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">Graphs</span> <span class="na">host</span><span class="o">=</span><span class="p">{</span><span class="nx">name</span><span class="p">}</span> <span class="na">service</span><span class="o">=</span><span class="p">{</span><span class="nx">graph</span><span class="p">}</span> <span class="na">tick</span><span class="o">=</span><span class="p">{</span><span class="nb">Date</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">graphCheck</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span> <span class="na">controls</span><span class="o">=</span><span class="p">{</span><span class="nx">picker</span><span class="p">}</span> <span class="p">/&gt;</span>
+		<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Graphs <span class="p">{</span><span class="k">@render</span><span class="w"> </span><span class="nx">picker</span><span class="p">()}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;</span>No graph.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-		{#if !noHistory}
-			&lt;section class="panel"&gt;
-				&lt;div class="panel-title"&gt;
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">noHistory</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>
 					Alert History
-					&lt;a class="more" href="/alerts?host={encodeURIComponent(name)}"&gt;All&lt;/a&gt;
-				&lt;/div&gt;
-				&lt;AlertTable {events} empty={host.check ? 'No state changes.' : 'No host check.'} /&gt;
-			&lt;/section&gt;
-			&lt;section class="panel"&gt;
-				&lt;div class="panel-title"&gt;Notifications&lt;/div&gt;
-				&lt;NotificationTable {notifications} /&gt;
-			&lt;/section&gt;
-		{/if}
-	{/if}
-&lt;/div&gt;
+					<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"more"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/alerts?host=</span><span class="p">{</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">name</span><span class="p">)}</span><span class="s">"</span><span class="p">&gt;</span>All<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">AlertTable</span> <span class="p">{</span><span class="nx">events</span><span class="p">}</span> <span class="na">empty</span><span class="o">=</span><span class="p">{</span><span class="nx">host</span><span class="p">.</span><span class="nx">check</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'No state changes.'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'No host check.'</span><span class="p">}</span> <span class="p">/&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Notifications<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">NotificationTable</span> <span class="p">{</span><span class="nx">notifications</span><span class="p">}</span> <span class="p">/&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.more {
-		font-weight: 400;
-		font-size: 12px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">more</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.pick {
-		font: inherit;
-		font-weight: 400;
-		font-size: 12px;
-		color: var(--text);
-		background: var(--panel);
-		border: 1px solid var(--line);
-		border-radius: 3px;
-		padding: 1px 4px;
-		margin-right: auto;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">pick</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font</span><span class="p">:</span><span class="w"> </span><span class="kc">inherit</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-right</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.kv th {
-		width: 160px;
-		background: var(--panel-alt);
-		vertical-align: top;
-		border-bottom: 1px solid var(--line);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">kv</span><span class="w"> </span><span class="nt">th</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">160</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">vertical-align</span><span class="p">:</span><span class="w"> </span><span class="kc">top</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

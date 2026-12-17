@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/Chart.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/Chart.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/Chart.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -446,383 +446,383 @@
 <span class="normal">369</span>
 <span class="normal">370</span>
 <span class="normal">371</span>
-<span class="normal">372</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	A metric over time: the average per bucket as a line, min to max as a
-	band. Gaps in the data stay gaps. A zoomed section is loaded again, in
-	finer buckets. Warning and critical thresholds are
-	dashed lines, and the y-axis always shows them.
---&gt;
-&lt;script lang="ts"&gt;
-	import uPlot from 'uplot';
-	import 'uplot/dist/uPlot.min.css';
-	import { onDestroy } from 'svelte';
-	import { api, type Series } from './api.ts';
-	import { formatTicks, formatValue, seriesName, tickSteps } from './format.ts';
+<span class="normal">372</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	A metric over time: the average per bucket as a line, min to max as a</span>
+<span class="cm">	band. Gaps in the data stay gaps. A zoomed section is loaded again, in</span>
+<span class="cm">	finer buckets. Warning and critical thresholds are</span>
+<span class="cm">	dashed lines, and the y-axis always shows them.</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">uPlot</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'uplot'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="s1">'uplot/dist/uPlot.min.css'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onDestroy</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Series</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">formatTicks</span><span class="p">,</span><span class="w"> </span><span class="nx">formatValue</span><span class="p">,</span><span class="w"> </span><span class="nx">seriesName</span><span class="p">,</span><span class="w"> </span><span class="nx">tickSteps</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
 
-	interface Props {
-		series: Series;
-		/** Duration back from now, as the API takes it: `30s`, `1h`, `7d`. */
-		range: string;
-		/** The same range in seconds; the time axis always spans all of it. */
-		rangeSecs: number;
-		/** Changes when new data may be there. */
-		tick: number;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">series</span><span class="o">:</span><span class="w"> </span><span class="kt">Series</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Duration back from now, as the API takes it: `30s`, `1h`, `7d`. */</span>
+<span class="w">		</span><span class="nx">range</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** The same range in seconds; the time axis always spans all of it. */</span>
+<span class="w">		</span><span class="nx">rangeSecs</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Changes when new data may be there. */</span>
+<span class="w">		</span><span class="nx">tick</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { series, range, rangeSecs, tick }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">series</span><span class="p">,</span><span class="w"> </span><span class="nx">range</span><span class="p">,</span><span class="w"> </span><span class="nx">rangeSecs</span><span class="p">,</span><span class="w"> </span><span class="nx">tick</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let box: HTMLDivElement;
-	let plot: uPlot | null = null;
-	let empty = $state(false);
-	let failed = $state&lt;string | null&gt;(null);
-	let latest = $state&lt;number | null&gt;(null);
-	let readout = $state&lt;{ time: string; avg: number; min: number; max: number } | null&gt;(null);
-	/** A section selected by dragging (unix seconds); null shows the whole range. */
-	let zoom = $state&lt;{ min: number; max: number } | null&gt;(null);
-	/** The whole range of the current drawing and its data, for resetting the zoom. */
-	let full = { from: 0, to: 0 };
-	let fullData: uPlot.AlignedData | null = null;
-	let drawnRange = '';
-	/** The mouse button is down in the graph: a selection is being dragged. */
-	let dragging = false;
-	/** Drawing of data that arrived during a drag, done when the drag ends. */
-	let pending: (() =&gt; void) | null = null;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">box</span><span class="o">:</span><span class="w"> </span><span class="kt">HTMLDivElement</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">plot</span><span class="o">:</span><span class="w"> </span><span class="kt">uPlot</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">latest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">number</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">readout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">avg</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** A section selected by dragging (unix seconds); null shows the whole range. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">zoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** The whole range of the current drawing and its data, for resetting the zoom. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">full</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">fullData</span><span class="o">:</span><span class="w"> </span><span class="kt">uPlot.AlignedData</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">drawnRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">	</span><span class="cm">/** The mouse button is down in the graph: a selection is being dragged. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">dragging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">	</span><span class="cm">/** Drawing of data that arrived during a drag, done when the drag ends. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">pending</span><span class="o">:</span><span class="w"> </span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 
-	const HEIGHT = 170;
-	const FONT = '11px ui-monospace, Menlo, Consolas, monospace';
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">HEIGHT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">170</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">FONT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'11px ui-monospace, Menlo, Consolas, monospace'</span><span class="p">;</span>
 
-	let measurer: CanvasRenderingContext2D | null = null;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">measurer</span><span class="o">:</span><span class="w"> </span><span class="kt">CanvasRenderingContext2D</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
 
-	/** Width of the y-axis: the widest label plus ticks and gap. */
-	function axisSize(labels: string[] | null) {
-		measurer ??= document.createElement('canvas').getContext('2d');
-		if (!measurer) return 70;
-		measurer.font = FONT;
-		const widest = Math.max(0, ...(labels ?? []).map((l) =&gt; measurer!.measureText(l).width));
-		return Math.ceil(widest) + 16;
-	}
+<span class="w">	</span><span class="cm">/** Width of the y-axis: the widest label plus ticks and gap. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">axisSize</span><span class="p">(</span><span class="nx">labels</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">measurer</span><span class="w"> </span><span class="o">??=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">'canvas'</span><span class="p">).</span><span class="nx">getContext</span><span class="p">(</span><span class="s1">'2d'</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">measurer</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mf">70</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">measurer</span><span class="p">.</span><span class="nx">font</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">FONT</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">widest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="p">...(</span><span class="nx">labels</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]).</span><span class="nx">map</span><span class="p">((</span><span class="nx">l</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">measurer</span><span class="o">!</span><span class="p">.</span><span class="nx">measureText</span><span class="p">(</span><span class="nx">l</span><span class="p">).</span><span class="nx">width</span><span class="p">));</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">ceil</span><span class="p">(</span><span class="nx">widest</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">16</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function css(name: string) {
-		return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">css</span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">getComputedStyle</span><span class="p">(</span><span class="nb">document</span><span class="p">.</span><span class="nx">documentElement</span><span class="p">).</span><span class="nx">getPropertyValue</span><span class="p">(</span><span class="nx">name</span><span class="p">).</span><span class="nx">trim</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Dashed lines across the plot at the threshold bounds. */
-	function thresholds(u: uPlot) {
-		const { ctx, bbox } = u;
-		ctx.save();
-		ctx.lineWidth = 1.5 * devicePixelRatio;
-		ctx.setLineDash([6 * devicePixelRatio, 4 * devicePixelRatio]);
-		for (const [bounds, color] of [
-			[series.warn, css('--warn')],
-			[series.crit, css('--crit')]
-		] as const) {
-			ctx.strokeStyle = color;
-			for (const v of bounds) {
-				const y = Math.round(u.valToPos(v, 'y', true));
-				if (y &lt; bbox.top || y &gt; bbox.top + bbox.height) continue;
-				ctx.beginPath();
-				ctx.moveTo(bbox.left, y);
-				ctx.lineTo(bbox.left + bbox.width, y);
-				ctx.stroke();
-			}
-		}
-		ctx.restore();
-	}
+<span class="w">	</span><span class="cm">/** Dashed lines across the plot at the threshold bounds. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">thresholds</span><span class="p">(</span><span class="nx">u</span><span class="o">:</span><span class="w"> </span><span class="kt">uPlot</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ctx</span><span class="p">,</span><span class="w"> </span><span class="nx">bbox</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">u</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">save</span><span class="p">();</span>
+<span class="w">		</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">lineWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.5</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">devicePixelRatio</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">setLineDash</span><span class="p">([</span><span class="mf">6</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">devicePixelRatio</span><span class="p">,</span><span class="w"> </span><span class="mf">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">devicePixelRatio</span><span class="p">]);</span>
+<span class="w">		</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">bounds</span><span class="p">,</span><span class="w"> </span><span class="nx">color</span><span class="p">]</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="p">[</span>
+<span class="w">			</span><span class="p">[</span><span class="nx">series</span><span class="p">.</span><span class="nx">warn</span><span class="p">,</span><span class="w"> </span><span class="nx">css</span><span class="p">(</span><span class="s1">'--warn'</span><span class="p">)],</span>
+<span class="w">			</span><span class="p">[</span><span class="nx">series</span><span class="p">.</span><span class="nx">crit</span><span class="p">,</span><span class="w"> </span><span class="nx">css</span><span class="p">(</span><span class="s1">'--crit'</span><span class="p">)]</span>
+<span class="w">		</span><span class="p">]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">strokeStyle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">color</span><span class="p">;</span>
+<span class="w">			</span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">bounds</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="kd">const</span><span class="w"> </span><span class="nx">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">round</span><span class="p">(</span><span class="nx">u</span><span class="p">.</span><span class="nx">valToPos</span><span class="p">(</span><span class="nx">v</span><span class="p">,</span><span class="w"> </span><span class="s1">'y'</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">));</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">bbox</span><span class="p">.</span><span class="nx">top</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">bbox</span><span class="p">.</span><span class="nx">top</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">bbox</span><span class="p">.</span><span class="nx">height</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">beginPath</span><span class="p">();</span>
+<span class="w">				</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">moveTo</span><span class="p">(</span><span class="nx">bbox</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="p">);</span>
+<span class="w">				</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">lineTo</span><span class="p">(</span><span class="nx">bbox</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">bbox</span><span class="p">.</span><span class="nx">width</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="p">);</span>
+<span class="w">				</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">stroke</span><span class="p">();</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">restore</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Columns for uPlot, with nulls where the data has a gap. */
-	function columns(points: [number, number, number, number, number][]) {
-		const xs: number[] = [];
-		const avg: (number | null)[] = [];
-		const min: (number | null)[] = [];
-		const max: (number | null)[] = [];
-		const steps = points.slice(1).map((p, i) =&gt; p[0] - points[i]![0]).sort((a, b) =&gt; a - b);
-		const typical = steps[Math.floor(steps.length / 2)] ?? 0;
-		points.forEach(([t, a, lo, hi], i) =&gt; {
-			const prev = points[i - 1];
-			if (prev &amp;&amp; typical &gt; 0 &amp;&amp; t - prev[0] &gt; 3 * typical) {
-				xs.push((prev[0] + t) / 2000);
-				avg.push(null);
-				min.push(null);
-				max.push(null);
-			}
-			xs.push(t / 1000);
-			avg.push(a);
-			min.push(lo);
-			max.push(hi);
-		});
-		return [xs, avg, min, max] as uPlot.AlignedData;
-	}
+<span class="w">	</span><span class="cm">/** Columns for uPlot, with nulls where the data has a gap. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">columns</span><span class="p">(</span><span class="nx">points</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="p">][])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">xs</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">avg</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="kt">number</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">)[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="kt">number</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">)[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="kt">number</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">)[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">points</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">1</span><span class="p">).</span><span class="nx">map</span><span class="p">((</span><span class="nx">p</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">p</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">points</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="o">!</span><span class="p">[</span><span class="mf">0</span><span class="p">]).</span><span class="nx">sort</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">b</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">typical</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">steps</span><span class="p">[</span><span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">(</span><span class="nx">steps</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2</span><span class="p">)]</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">points</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(([</span><span class="nx">t</span><span class="p">,</span><span class="w"> </span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">lo</span><span class="p">,</span><span class="w"> </span><span class="nx">hi</span><span class="p">],</span><span class="w"> </span><span class="nx">i</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">points</span><span class="p">[</span><span class="nx">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">];</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">prev</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">typical</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">prev</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">3</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">typical</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">xs</span><span class="p">.</span><span class="nx">push</span><span class="p">((</span><span class="nx">prev</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">t</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2000</span><span class="p">);</span>
+<span class="w">				</span><span class="nx">avg</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">				</span><span class="nx">min</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">				</span><span class="nx">max</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">			</span><span class="nx">xs</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">t</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">avg</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">a</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">min</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">lo</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">max</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="nx">hi</span><span class="p">);</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="nx">xs</span><span class="p">,</span><span class="w"> </span><span class="nx">avg</span><span class="p">,</span><span class="w"> </span><span class="nx">min</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="p">]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">uPlot</span><span class="p">.</span><span class="nx">AlignedData</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/**
-	 * Draws `data` on a time axis from `from` to `to` (unix seconds). An
-	 * existing graph only gets new data, so a zoom stays; during a drag the
-	 * update waits, or the selection would be lost.
-	 */
-	function draw(data: uPlot.AlignedData, from: number, to: number) {
-		if (dragging) {
-			pending = () =&gt; draw(data, from, to);
-			return;
-		}
-		full = { from, to };
-		fullData = data;
-		if (plot) {
-			// A zoomed section has its own data.
-			if (!zoom) plot.setData(data);
-			return;
-		}
-		const ink = css('--link');
-		const ink2 = css('--muted');
-		const rule = css('--line');
-		const unit = series.unit;
-		const axis = { stroke: ink2, grid: { stroke: rule, width: 1 }, ticks: { stroke: rule, width: 1 }, font: FONT };
-		const opts: uPlot.Options = {
-			width: box.clientWidth,
-			height: HEIGHT,
-			legend: { show: false },
-			cursor: {
-				y: false,
-				points: { size: 6 },
-				// Double-click resets the zoom, like the button.
-				bind: { dblclick: () =&gt; () =&gt; (resetZoom(), null) }
-			},
-			scales: {
-				x: { time: true, range: () =&gt; (zoom ? [zoom.min, zoom.max] : [full.from, full.to]) },
-				// The data and the thresholds, padded like uPlot's default.
-				y: {
-					range: (_u, min, max) =&gt; {
-						const all = [min, max, ...series.warn, ...series.crit].filter((v) =&gt; v != null &amp;&amp; isFinite(v));
-						if (all.length === 0) return [0, 1];
-						return uPlot.rangeNum(Math.min(...all), Math.max(...all), 0.1, true);
-					}
-				}
-			},
-			axes: [
-				{
-					...axis,
-					// Labels in the user's locale: times, or dates for long ranges.
-					values: (u, splits) =&gt; {
-						const span = (u.scales.x?.max ?? 0) - (u.scales.x?.min ?? 0);
-						return splits.map((s) =&gt; {
-							const d = new Date(s * 1000);
-							if (span &gt; 2 * 86400) return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-							// Short spans (and zoomed sections) need seconds to tell ticks apart.
-							const seconds = span &lt;= 600 ? { second: '2-digit' as const } : {};
-							return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', ...seconds });
-						});
-					}
-				},
-				{ ...axis, incrs: tickSteps(unit), size: (_u, labels) =&gt; axisSize(labels), values: (_u, vals) =&gt; formatTicks(vals, unit) }
-			],
-			series: [
-				{},
-				{ stroke: ink, width: 1.5, spanGaps: false },
-				{ stroke: 'transparent', points: { show: false } },
-				{ stroke: 'transparent', points: { show: false } }
-			],
-			bands: [{ series: [3, 2], fill: `color-mix(in srgb, ${ink} 18%, transparent)` }],
-			hooks: {
-				draw: [thresholds],
-				init: [(u) =&gt; u.over.addEventListener('mousedown', () =&gt; (dragging = true))],
-				// Dragging selects a section; uPlot then sets the scale to it.
-				setSelect: [
-					(u) =&gt; {
-						if (u.select.width &lt; 2) return;
-						zoom = {
-							min: u.posToVal(u.select.left, 'x'),
-							max: u.posToVal(u.select.left + u.select.width, 'x')
-						};
-					}
-				],
-				setCursor: [
-					(u) =&gt; {
-						const i = u.cursor.idx;
-						const a = i == null ? null : u.data[1]?.[i];
-						readout =
-							i == null || a == null
-								? null
-								: {
-										time: new Date((u.data[0]?.[i] ?? 0) * 1000).toLocaleString(),
-										avg: a,
-										min: u.data[2]?.[i] ?? a,
-										max: u.data[3]?.[i] ?? a
-									};
-					}
-				]
-			}
-		};
-		plot = new uPlot(opts, data, box);
-	}
+<span class="w">	</span><span class="cm">/**</span>
+<span class="cm">	 * Draws `data` on a time axis from `from` to `to` (unix seconds). An</span>
+<span class="cm">	 * existing graph only gets new data, so a zoom stays; during a drag the</span>
+<span class="cm">	 * update waits, or the selection would be lost.</span>
+<span class="cm">	 */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">draw</span><span class="p">(</span><span class="nx">data</span><span class="o">:</span><span class="w"> </span><span class="kt">uPlot.AlignedData</span><span class="p">,</span><span class="w"> </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">dragging</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">draw</span><span class="p">(</span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">full</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="p">};</span>
+<span class="w">		</span><span class="nx">fullData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">data</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">plot</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="c1">// A zoomed section has its own data.</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">zoom</span><span class="p">)</span><span class="w"> </span><span class="nx">plot</span><span class="p">.</span><span class="nx">setData</span><span class="p">(</span><span class="nx">data</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">ink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">css</span><span class="p">(</span><span class="s1">'--link'</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">ink2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">css</span><span class="p">(</span><span class="s1">'--muted'</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">rule</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">css</span><span class="p">(</span><span class="s1">'--line'</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">unit</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">axis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">stroke</span><span class="o">:</span><span class="w"> </span><span class="kt">ink2</span><span class="p">,</span><span class="w"> </span><span class="nx">grid</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">stroke</span><span class="o">:</span><span class="w"> </span><span class="kt">rule</span><span class="p">,</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">ticks</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">stroke</span><span class="o">:</span><span class="w"> </span><span class="kt">rule</span><span class="p">,</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">font</span><span class="o">:</span><span class="w"> </span><span class="kt">FONT</span><span class="w"> </span><span class="p">};</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">opts</span><span class="o">:</span><span class="w"> </span><span class="kt">uPlot.Options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="kt">box.clientWidth</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="kt">HEIGHT</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">legend</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">show</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">			</span><span class="nx">cursor</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span>
+<span class="w">				</span><span class="nx">points</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">size</span><span class="o">:</span><span class="w"> </span><span class="kt">6</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="c1">// Double-click resets the zoom, like the button.</span>
+<span class="w">				</span><span class="nx">bind</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">dblclick</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">resetZoom</span><span class="p">(),</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">			</span><span class="p">},</span>
+<span class="w">			</span><span class="nx">scales</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">x</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w"> </span><span class="nx">range</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">zoom</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[</span><span class="nx">zoom</span><span class="p">.</span><span class="nx">min</span><span class="p">,</span><span class="w"> </span><span class="nx">zoom</span><span class="p">.</span><span class="nx">max</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">full</span><span class="p">.</span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="nx">full</span><span class="p">.</span><span class="nx">to</span><span class="p">])</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="c1">// The data and the thresholds, padded like uPlot's default.</span>
+<span class="w">				</span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">					</span><span class="nx">range</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">_u</span><span class="p">,</span><span class="w"> </span><span class="nx">min</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">						</span><span class="kd">const</span><span class="w"> </span><span class="nx">all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">min</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">series</span><span class="p">.</span><span class="nx">warn</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">series</span><span class="p">.</span><span class="nx">crit</span><span class="p">].</span><span class="nx">filter</span><span class="p">((</span><span class="nx">v</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">isFinite</span><span class="p">(</span><span class="nx">v</span><span class="p">));</span>
+<span class="w">						</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">all</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">];</span>
+<span class="w">						</span><span class="k">return</span><span class="w"> </span><span class="nx">uPlot</span><span class="p">.</span><span class="nx">rangeNum</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(...</span><span class="nx">all</span><span class="p">),</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(...</span><span class="nx">all</span><span class="p">),</span><span class="w"> </span><span class="mf">0.1</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">					</span><span class="p">}</span>
+<span class="w">				</span><span class="p">}</span>
+<span class="w">			</span><span class="p">},</span>
+<span class="w">			</span><span class="nx">axes</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">				</span><span class="p">{</span>
+<span class="w">					</span><span class="p">...</span><span class="nx">axis</span><span class="p">,</span>
+<span class="w">					</span><span class="c1">// Labels in the user's locale: times, or dates for long ranges.</span>
+<span class="w">					</span><span class="nx">values</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">u</span><span class="p">,</span><span class="w"> </span><span class="nx">splits</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">						</span><span class="kd">const</span><span class="w"> </span><span class="nx">span</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">u</span><span class="p">.</span><span class="nx">scales</span><span class="p">.</span><span class="nx">x</span><span class="o">?</span><span class="p">.</span><span class="nx">max</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="nx">u</span><span class="p">.</span><span class="nx">scales</span><span class="p">.</span><span class="nx">x</span><span class="o">?</span><span class="p">.</span><span class="nx">min</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="w">						</span><span class="k">return</span><span class="w"> </span><span class="nx">splits</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">							</span><span class="kd">const</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nx">s</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1000</span><span class="p">);</span>
+<span class="w">							</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">span</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">86400</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">toLocaleDateString</span><span class="p">([],</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">month</span><span class="o">:</span><span class="w"> </span><span class="s1">'short'</span><span class="p">,</span><span class="w"> </span><span class="nx">day</span><span class="o">:</span><span class="w"> </span><span class="s1">'numeric'</span><span class="w"> </span><span class="p">});</span>
+<span class="w">							</span><span class="c1">// Short spans (and zoomed sections) need seconds to tell ticks apart.</span>
+<span class="w">							</span><span class="kd">const</span><span class="w"> </span><span class="nx">seconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">span</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">600</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">second</span><span class="o">:</span><span class="w"> </span><span class="s1">'2-digit'</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{};</span>
+<span class="w">							</span><span class="k">return</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">toLocaleTimeString</span><span class="p">([],</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">hour</span><span class="o">:</span><span class="w"> </span><span class="s1">'2-digit'</span><span class="p">,</span><span class="w"> </span><span class="nx">minute</span><span class="o">:</span><span class="w"> </span><span class="s1">'2-digit'</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">seconds</span><span class="w"> </span><span class="p">});</span>
+<span class="w">						</span><span class="p">});</span>
+<span class="w">					</span><span class="p">}</span>
+<span class="w">				</span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">axis</span><span class="p">,</span><span class="w"> </span><span class="nx">incrs</span><span class="o">:</span><span class="w"> </span><span class="kt">tickSteps</span><span class="p">(</span><span class="nx">unit</span><span class="p">),</span><span class="w"> </span><span class="nx">size</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">_u</span><span class="p">,</span><span class="w"> </span><span class="nx">labels</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">axisSize</span><span class="p">(</span><span class="nx">labels</span><span class="p">),</span><span class="w"> </span><span class="nx">values</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">_u</span><span class="p">,</span><span class="w"> </span><span class="nx">vals</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">formatTicks</span><span class="p">(</span><span class="nx">vals</span><span class="p">,</span><span class="w"> </span><span class="nx">unit</span><span class="p">)</span><span class="w"> </span><span class="p">}</span>
+<span class="w">			</span><span class="p">],</span>
+<span class="w">			</span><span class="nx">series</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">				</span><span class="p">{},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">stroke</span><span class="o">:</span><span class="w"> </span><span class="kt">ink</span><span class="p">,</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="kt">1.5</span><span class="p">,</span><span class="w"> </span><span class="nx">spanGaps</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">stroke</span><span class="o">:</span><span class="w"> </span><span class="s1">'transparent'</span><span class="p">,</span><span class="w"> </span><span class="nx">points</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">show</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">				</span><span class="p">{</span><span class="w"> </span><span class="nx">stroke</span><span class="o">:</span><span class="w"> </span><span class="s1">'transparent'</span><span class="p">,</span><span class="w"> </span><span class="nx">points</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">show</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">			</span><span class="p">],</span>
+<span class="w">			</span><span class="nx">bands</span><span class="o">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nx">series</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">3</span><span class="p">,</span><span class="w"> </span><span class="mf">2</span><span class="p">],</span><span class="w"> </span><span class="nx">fill</span><span class="o">:</span><span class="w"> </span><span class="sb">`color-mix(in srgb, </span><span class="si">${</span><span class="nx">ink</span><span class="si">}</span><span class="sb"> 18%, transparent)`</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">			</span><span class="nx">hooks</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">draw</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">thresholds</span><span class="p">],</span>
+<span class="w">				</span><span class="nx">init</span><span class="o">:</span><span class="w"> </span><span class="p">[(</span><span class="nx">u</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">u</span><span class="p">.</span><span class="nx">over</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'mousedown'</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">dragging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">))],</span>
+<span class="w">				</span><span class="c1">// Dragging selects a section; uPlot then sets the scale to it.</span>
+<span class="w">				</span><span class="nx">setSelect</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">					</span><span class="p">(</span><span class="nx">u</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">						</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">u</span><span class="p">.</span><span class="nx">select</span><span class="p">.</span><span class="nx">width</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">2</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">						</span><span class="nx">zoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">							</span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="kt">u.posToVal</span><span class="p">(</span><span class="nx">u</span><span class="p">.</span><span class="nx">select</span><span class="p">.</span><span class="nx">left</span><span class="p">,</span><span class="w"> </span><span class="s1">'x'</span><span class="p">),</span>
+<span class="w">							</span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="kt">u.posToVal</span><span class="p">(</span><span class="nx">u</span><span class="p">.</span><span class="nx">select</span><span class="p">.</span><span class="nx">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">u</span><span class="p">.</span><span class="nx">select</span><span class="p">.</span><span class="nx">width</span><span class="p">,</span><span class="w"> </span><span class="s1">'x'</span><span class="p">)</span>
+<span class="w">						</span><span class="p">};</span>
+<span class="w">					</span><span class="p">}</span>
+<span class="w">				</span><span class="p">],</span>
+<span class="w">				</span><span class="nx">setCursor</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">					</span><span class="p">(</span><span class="nx">u</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">						</span><span class="kd">const</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">u</span><span class="p">.</span><span class="nx">cursor</span><span class="p">.</span><span class="nx">idx</span><span class="p">;</span>
+<span class="w">						</span><span class="kd">const</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">null</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">u.data</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span><span class="o">?</span><span class="p">.[</span><span class="nx">i</span><span class="p">];</span>
+<span class="w">						</span><span class="nx">readout</span><span class="w"> </span><span class="o">=</span>
+<span class="w">							</span><span class="nx">i</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">								</span><span class="o">?</span><span class="w"> </span><span class="kc">null</span>
+<span class="w">								</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">										</span><span class="nx">time</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">((</span><span class="nx">u</span><span class="p">.</span><span class="nx">data</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="o">?</span><span class="p">.[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1000</span><span class="p">).</span><span class="nx">toLocaleString</span><span class="p">(),</span>
+<span class="w">										</span><span class="nx">avg</span><span class="o">:</span><span class="w"> </span><span class="kt">a</span><span class="p">,</span>
+<span class="w">										</span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="kt">u.data</span><span class="p">[</span><span class="mf">2</span><span class="p">]</span><span class="o">?</span><span class="p">.[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">a</span><span class="p">,</span>
+<span class="w">										</span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="kt">u.data</span><span class="p">[</span><span class="mf">3</span><span class="p">]</span><span class="o">?</span><span class="p">.[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">a</span>
+<span class="w">									</span><span class="p">};</span>
+<span class="w">					</span><span class="p">}</span>
+<span class="w">				</span><span class="p">]</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">};</span>
+<span class="w">		</span><span class="nx">plot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">uPlot</span><span class="p">(</span><span class="nx">opts</span><span class="p">,</span><span class="w"> </span><span class="nx">data</span><span class="p">,</span><span class="w"> </span><span class="nx">box</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	// A drag ends anywhere on the page. Draw held-back data after uPlot has
-	// handled the release (and applied the selection).
-	$effect(() =&gt; {
-		const release = () =&gt; {
-			if (!dragging) return;
-			dragging = false;
-			setTimeout(() =&gt; {
-				if (pending &amp;&amp; !dragging) {
-					const run = pending;
-					pending = null;
-					run();
-				}
-			});
-		};
-		window.addEventListener('mouseup', release);
-		return () =&gt; window.removeEventListener('mouseup', release);
-	});
+<span class="w">	</span><span class="c1">// A drag ends anywhere on the page. Draw held-back data after uPlot has</span>
+<span class="w">	</span><span class="c1">// handled the release (and applied the selection).</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">release</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">dragging</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">dragging</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">pending</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">dragging</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">					</span><span class="kd">const</span><span class="w"> </span><span class="nx">run</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pending</span><span class="p">;</span>
+<span class="w">					</span><span class="nx">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">					</span><span class="nx">run</span><span class="p">();</span>
+<span class="w">				</span><span class="p">}</span>
+<span class="w">			</span><span class="p">});</span>
+<span class="w">		</span><span class="p">};</span>
+<span class="w">		</span><span class="nb">window</span><span class="p">.</span><span class="nx">addEventListener</span><span class="p">(</span><span class="s1">'mouseup'</span><span class="p">,</span><span class="w"> </span><span class="nx">release</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">removeEventListener</span><span class="p">(</span><span class="s1">'mouseup'</span><span class="p">,</span><span class="w"> </span><span class="nx">release</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function resetZoom() {
-		zoom = null;
-		if (fullData) plot?.setData(fullData);
-		plot?.setScale('x', { min: full.from, max: full.to });
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">resetZoom</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">zoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">fullData</span><span class="p">)</span><span class="w"> </span><span class="nx">plot</span><span class="o">?</span><span class="p">.</span><span class="nx">setData</span><span class="p">(</span><span class="nx">fullData</span><span class="p">);</span>
+<span class="w">		</span><span class="nx">plot</span><span class="o">?</span><span class="p">.</span><span class="nx">setScale</span><span class="p">(</span><span class="s1">'x'</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="kt">full.from</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="kt">full.to</span><span class="w"> </span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	// A zoomed section, loaded again: the whole range has too few buckets
-	// to show its detail.
-	$effect(() =&gt; {
-		void tick;
-		const section = zoom;
-		if (!section) return;
-		const controller = new AbortController();
-		const [from, to] = [String(Math.floor(section.min)), String(Math.ceil(section.max))];
-		api.points(series.id, from, 300, controller.signal, to).then(
-			(p) =&gt; {
-				const show = () =&gt; {
-					if (zoom === section) plot?.setData(columns(p.points));
-				};
-				if (dragging) pending = show;
-				else show();
-			},
-			(e) =&gt; {
-				if (e.name !== 'AbortError') failed = e.message;
-			}
-		);
-		return () =&gt; controller.abort();
-	});
+<span class="w">	</span><span class="c1">// A zoomed section, loaded again: the whole range has too few buckets</span>
+<span class="w">	</span><span class="c1">// to show its detail.</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">tick</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">section</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">zoom</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">section</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">AbortController</span><span class="p">();</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nb">String</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">(</span><span class="nx">section</span><span class="p">.</span><span class="nx">min</span><span class="p">)),</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">ceil</span><span class="p">(</span><span class="nx">section</span><span class="p">.</span><span class="nx">max</span><span class="p">))];</span>
+<span class="w">		</span><span class="nx">api</span><span class="p">.</span><span class="nx">points</span><span class="p">(</span><span class="nx">series</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="mf">300</span><span class="p">,</span><span class="w"> </span><span class="nx">controller</span><span class="p">.</span><span class="nx">signal</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">p</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="kd">const</span><span class="w"> </span><span class="nx">show</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">					</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">zoom</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">section</span><span class="p">)</span><span class="w"> </span><span class="nx">plot</span><span class="o">?</span><span class="p">.</span><span class="nx">setData</span><span class="p">(</span><span class="nx">columns</span><span class="p">(</span><span class="nx">p</span><span class="p">.</span><span class="nx">points</span><span class="p">));</span>
+<span class="w">				</span><span class="p">};</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">dragging</span><span class="p">)</span><span class="w"> </span><span class="nx">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">show</span><span class="p">;</span>
+<span class="w">				</span><span class="k">else</span><span class="w"> </span><span class="nx">show</span><span class="p">();</span>
+<span class="w">			</span><span class="p">},</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'AbortError'</span><span class="p">)</span><span class="w"> </span><span class="nx">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">message</span><span class="p">;</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">controller</span><span class="p">.</span><span class="nx">abort</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	$effect(() =&gt; {
-		// Re-run when the range or tick changes.
-		const _ = [range, tick, series.id];
-		const controller = new AbortController();
-		const to = Date.now() / 1000;
-		const from = to - rangeSecs;
-		// A new range starts unzoomed; new data for the same range keeps the zoom.
-		if (range !== drawnRange) {
-			zoom = null;
-			drawnRange = range;
-		}
-		api.points(series.id, range, 300, controller.signal).then(
-			(p) =&gt; {
-				failed = null;
-				empty = p.points.length === 0;
-				latest = p.points.at(-1)?.[1] ?? null;
-				if (!empty) draw(columns(p.points), from, to);
-				else {
-					plot?.destroy();
-					plot = null;
-					pending = null;
-				}
-			},
-			(e) =&gt; {
-				if (e.name !== 'AbortError') failed = e.message;
-			}
-		);
-		return () =&gt; controller.abort();
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="c1">// Re-run when the range or tick changes.</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">range</span><span class="p">,</span><span class="w"> </span><span class="nx">tick</span><span class="p">,</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">id</span><span class="p">];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">controller</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">AbortController</span><span class="p">();</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">rangeSecs</span><span class="p">;</span>
+<span class="w">		</span><span class="c1">// A new range starts unzoomed; new data for the same range keeps the zoom.</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">range</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">drawnRange</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">zoom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">drawnRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">range</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">api</span><span class="p">.</span><span class="nx">points</span><span class="p">(</span><span class="nx">series</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">range</span><span class="p">,</span><span class="w"> </span><span class="mf">300</span><span class="p">,</span><span class="w"> </span><span class="nx">controller</span><span class="p">.</span><span class="nx">signal</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">p</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">points</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">latest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">points</span><span class="p">.</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">)</span><span class="o">?</span><span class="p">.[</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">empty</span><span class="p">)</span><span class="w"> </span><span class="nx">draw</span><span class="p">(</span><span class="nx">columns</span><span class="p">(</span><span class="nx">p</span><span class="p">.</span><span class="nx">points</span><span class="p">),</span><span class="w"> </span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="p">);</span>
+<span class="w">				</span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">					</span><span class="nx">plot</span><span class="o">?</span><span class="p">.</span><span class="nx">destroy</span><span class="p">();</span>
+<span class="w">					</span><span class="nx">plot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">					</span><span class="nx">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">				</span><span class="p">}</span>
+<span class="w">			</span><span class="p">},</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'AbortError'</span><span class="p">)</span><span class="w"> </span><span class="nx">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">message</span><span class="p">;</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">controller</span><span class="p">.</span><span class="nx">abort</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	$effect(() =&gt; {
-		const observer = new ResizeObserver(() =&gt; plot?.setSize({ width: box.clientWidth, height: HEIGHT }));
-		observer.observe(box);
-		return () =&gt; observer.disconnect();
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">observer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">ResizeObserver</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">plot</span><span class="o">?</span><span class="p">.</span><span class="nx">setSize</span><span class="p">({</span><span class="w"> </span><span class="nx">width</span><span class="o">:</span><span class="w"> </span><span class="kt">box.clientWidth</span><span class="p">,</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="kt">HEIGHT</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">		</span><span class="nx">observer</span><span class="p">.</span><span class="nx">observe</span><span class="p">(</span><span class="nx">box</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">observer</span><span class="p">.</span><span class="nx">disconnect</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	onDestroy(() =&gt; plot?.destroy());
-&lt;/script&gt;
+<span class="w">	</span><span class="nx">onDestroy</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">plot</span><span class="o">?</span><span class="p">.</span><span class="nx">destroy</span><span class="p">());</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;figure class="panel chart"&gt;
-	&lt;figcaption&gt;
-		&lt;span class="mono name"&gt;{seriesName(series.metric, series.labels)}&lt;/span&gt;
-		&lt;span class="mono value"&gt;
-			{#if readout}
-				{readout.time} · {formatValue(readout.avg, series.unit)}
-				{#if readout.min !== readout.max}
-					&lt;span class="muted"&gt;({formatValue(readout.min, series.unit)} – {formatValue(readout.max, series.unit)})&lt;/span&gt;
-				{/if}
-			{:else if latest !== null}
-				{formatValue(latest, series.unit)}
-			{/if}
-			{#if zoom}
-				&lt;button type="button" class="reset btn" onclick={resetZoom}&gt;Reset zoom&lt;/button&gt;
-			{/if}
-		&lt;/span&gt;
-	&lt;/figcaption&gt;
-	&lt;div class="canvas" bind:this={box}&gt;
-		{#if failed}
-			&lt;p class="note"&gt;Error: {failed}&lt;/p&gt;
-		{:else if empty}
-			&lt;p class="note"&gt;No data.&lt;/p&gt;
-		{/if}
-	&lt;/div&gt;
-&lt;/figure&gt;
+<span class="p">&lt;</span><span class="nt">figure</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel chart"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">figcaption</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono name"</span><span class="p">&gt;{</span><span class="nx">seriesName</span><span class="p">(</span><span class="nx">series</span><span class="p">.</span><span class="nx">metric</span><span class="p">,</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">labels</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono value"</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">readout</span><span class="p">}</span>
+				<span class="p">{</span><span class="nx">readout</span><span class="p">.</span><span class="nx">time</span><span class="p">}</span> · <span class="p">{</span><span class="nx">formatValue</span><span class="p">(</span><span class="nx">readout</span><span class="p">.</span><span class="nx">avg</span><span class="p">,</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">unit</span><span class="p">)}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">readout</span><span class="p">.</span><span class="nx">min</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">readout</span><span class="p">.</span><span class="nx">max</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>(<span class="p">{</span><span class="nx">formatValue</span><span class="p">(</span><span class="nx">readout</span><span class="p">.</span><span class="nx">min</span><span class="p">,</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">unit</span><span class="p">)}</span> – <span class="p">{</span><span class="nx">formatValue</span><span class="p">(</span><span class="nx">readout</span><span class="p">.</span><span class="nx">max</span><span class="p">,</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">unit</span><span class="p">)}</span>)<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">latest</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+				<span class="p">{</span><span class="nx">formatValue</span><span class="p">(</span><span class="nx">latest</span><span class="p">,</span><span class="w"> </span><span class="nx">series</span><span class="p">.</span><span class="nx">unit</span><span class="p">)}</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">zoom</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"reset btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">resetZoom</span><span class="p">}&gt;</span>Reset zoom<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">figcaption</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"canvas"</span> <span class="na">bind:this</span><span class="o">=</span><span class="p">{</span><span class="nx">box</span><span class="p">}&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">failed</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"note"</span><span class="p">&gt;</span>Error: <span class="p">{</span><span class="nx">failed</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">empty</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"note"</span><span class="p">&gt;</span>No data.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">figure</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.chart {
-		margin: 0;
-		padding: 12px 14px 8px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">chart</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	figcaption {
-		display: flex;
-		justify-content: space-between;
-		gap: 12px;
-		flex-wrap: wrap;
-		font-size: 13px;
-		margin-bottom: 6px;
-	}
+<span class="w">	</span><span class="nt">figcaption</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">space-between</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.name {
-		font-weight: 500;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">name</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.reset {
-		margin-left: 10px;
-		font-size: 11px;
-		padding: 2px 8px;
-		color: var(--text);
-		background: var(--panel);
-		border: 1px solid var(--line);
-		border-radius: 2px;
-		cursor: pointer;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">reset</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.value {
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">value</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.canvas {
-		position: relative;
-		min-height: 170px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">canvas</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">relative</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">170</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.note {
-		position: absolute;
-		inset: 0;
-		display: grid;
-		place-items: center;
-		margin: 0;
-		color: var(--muted);
-		font-size: 13px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">note</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">absolute</span><span class="p">;</span>
+<span class="w">		</span><span class="k">inset</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">place-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.canvas :global(.u-select) {
-		background: color-mix(in srgb, var(--focus) 15%, transparent);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">canvas</span><span class="w"> </span><span class="p">:</span><span class="nd">global</span><span class="o">(</span><span class="p">.</span><span class="nc">u-select</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">color-mix</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">srgb</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--focus</span><span class="p">)</span><span class="w"> </span><span class="mi">15</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="kc">transparent</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

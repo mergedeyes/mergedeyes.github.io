@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/ActionLayer.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/ActionLayer.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/ActionLayer.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -343,280 +343,280 @@
 <span class="normal">266</span>
 <span class="normal">267</span>
 <span class="normal">268</span>
-<span class="normal">269</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	The right-click menu of hosts and services, the dialog for commands
-	that need a comment, time or result, and the result message. Mounted
-	once in the layout.
---&gt;
-&lt;script lang="ts"&gt;
-	import { api, type State } from './api.ts';
-	import { actions, body, entries, id, label } from './actions.svelte.ts';
+<span class="normal">269</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	The right-click menu of hosts and services, the dialog for commands</span>
+<span class="cm">	that need a comment, time or result, and the result message. Mounted</span>
+<span class="cm">	once in the layout.</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">State</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actions</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="p">,</span><span class="w"> </span><span class="nx">entries</span><span class="p">,</span><span class="w"> </span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./actions.svelte.ts'</span><span class="p">;</span>
 
-	let dialog: HTMLDialogElement;
-	let menu = $state&lt;HTMLElement&gt;();
-	let comment = $state('');
-	let duration = $state('2h');
-	let start = $state('');
-	let end = $state('');
-	let resultState = $state&lt;State&gt;('ok');
-	let output = $state('');
-	let busy = $state(false);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">dialog</span><span class="o">:</span><span class="w"> </span><span class="kt">HTMLDialogElement</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">menu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">HTMLElement</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">comment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">'2h'</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">resultState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">State</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'ok'</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
 
-	const DURATIONS = ['30m', '1h', '2h', '4h', '8h', '1d', '7d'];
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">DURATIONS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'30m'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1h'</span><span class="p">,</span><span class="w"> </span><span class="s1">'2h'</span><span class="p">,</span><span class="w"> </span><span class="s1">'4h'</span><span class="p">,</span><span class="w"> </span><span class="s1">'8h'</span><span class="p">,</span><span class="w"> </span><span class="s1">'1d'</span><span class="p">,</span><span class="w"> </span><span class="s1">'7d'</span><span class="p">];</span>
 
-	/** `YYYY-MM-DDTHH:MM` in local time, for datetime-local inputs. */
-	function local(d: Date): string {
-		const p = (n: number) =&gt; String(n).padStart(2, '0');
-		return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
-	}
+<span class="w">	</span><span class="cm">/** `YYYY-MM-DDTHH:MM` in local time, for datetime-local inputs. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">local</span><span class="p">(</span><span class="nx">d</span><span class="o">:</span><span class="w"> </span><span class="kt">Date</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">n</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">n</span><span class="p">).</span><span class="nx">padStart</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="s1">'0'</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">getFullYear</span><span class="p">()</span><span class="si">}</span><span class="sb">-</span><span class="si">${</span><span class="nx">p</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">getMonth</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="si">}</span><span class="sb">-</span><span class="si">${</span><span class="nx">p</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">getDate</span><span class="p">())</span><span class="si">}</span><span class="sb">T</span><span class="si">${</span><span class="nx">p</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">getHours</span><span class="p">())</span><span class="si">}</span><span class="sb">:</span><span class="si">${</span><span class="nx">p</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">getMinutes</span><span class="p">())</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	$effect(() =&gt; {
-		if (!actions.dialog) return;
-		comment = '';
-		duration = '2h';
-		start = local(new Date());
-		end = '';
-		resultState = 'ok';
-		output = '';
-		dialog.showModal();
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">actions</span><span class="p">.</span><span class="nx">dialog</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">comment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2h'</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">local</span><span class="p">(</span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">());</span>
+<span class="w">		</span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">resultState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'ok'</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">dialog</span><span class="p">.</span><span class="nx">showModal</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// Keep the menu inside the window.
-	let position = $derived.by(() =&gt; {
-		const m = actions.menu;
-		if (!m) return '';
-		const x = Math.min(m.x, window.innerWidth - 240);
-		const y = Math.min(m.y, window.innerHeight - 220);
-		return `left: ${Math.max(4, x)}px; top: ${Math.max(4, y)}px`;
-	});
+<span class="w">	</span><span class="c1">// Keep the menu inside the window.</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">.</span><span class="nx">by</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">menu</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">m</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">x</span><span class="p">,</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">innerWidth</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">240</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">y</span><span class="p">,</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">innerHeight</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">220</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="sb">`left: </span><span class="si">${</span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="p">)</span><span class="si">}</span><span class="sb">px; top: </span><span class="si">${</span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="mf">4</span><span class="p">,</span><span class="w"> </span><span class="nx">y</span><span class="p">)</span><span class="si">}</span><span class="sb">px`</span><span class="p">;</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function onclick(e: MouseEvent) {
-		// A right-click on a row opened the menu (and prevented the default).
-		if (e.type === 'contextmenu' &amp;&amp; e.defaultPrevented) return;
-		if (actions.menu &amp;&amp; !menu?.contains(e.target as Node)) actions.menu = null;
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">onclick</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">MouseEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="c1">// A right-click on a row opened the menu (and prevented the default).</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="kr">type</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'contextmenu'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">defaultPrevented</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">actions</span><span class="p">.</span><span class="nx">menu</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">menu</span><span class="o">?</span><span class="p">.</span><span class="nx">contains</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Node</span><span class="p">))</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">menu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function onkeydown(e: KeyboardEvent) {
-		if (actions.menu &amp;&amp; e.key === 'Escape') actions.menu = null;
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">onkeydown</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">KeyboardEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">actions</span><span class="p">.</span><span class="nx">menu</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Escape'</span><span class="p">)</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">menu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function submit(e: SubmitEvent) {
-		e.preventDefault();
-		const d = actions.dialog;
-		if (!d) return;
-		busy = true;
-		let ok: boolean;
-		const t = d.entry.targets[0];
-		if (d.entry.action === 'submit' &amp;&amp; t?.service) {
-			try {
-				await api.submit(t.service.host, t.service.service, resultState, output);
-				actions.say('Result submitted');
-				ok = true;
-			} catch (err) {
-				actions.say(err instanceof Error ? err.message : String(err), true);
-				ok = false;
-			}
-		} else if (d.entry.action === 'downtime') {
-			const b = { ...body(d.entry.targets), comment, start: new Date(start).toISOString() };
-			ok = await actions.run('downtime', end ? { ...b, end: new Date(end).toISOString() } : { ...b, duration }, d.selection);
-		} else if (d.entry.action !== 'submit') {
-			ok = await actions.run(d.entry.action, { ...body(d.entry.targets), comment }, d.selection);
-		} else ok = false;
-		busy = false;
-		if (ok) dialog.close();
-	}
-&lt;/script&gt;
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">submit</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">SubmitEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">e</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">dialog</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">d</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">let</span><span class="w"> </span><span class="nx">ok</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">[</span><span class="mf">0</span><span class="p">];</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">action</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'submit'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">t</span><span class="o">?</span><span class="p">.</span><span class="nx">service</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">submit</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">service</span><span class="p">.</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">service</span><span class="p">.</span><span class="nx">service</span><span class="p">,</span><span class="w"> </span><span class="nx">resultState</span><span class="p">,</span><span class="w"> </span><span class="nx">output</span><span class="p">);</span>
+<span class="w">				</span><span class="nx">actions</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="s1">'Result submitted'</span><span class="p">);</span>
+<span class="w">				</span><span class="nx">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">			</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">err</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">actions</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="nx">err</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">err.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">err</span><span class="p">),</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">				</span><span class="nx">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">action</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'downtime'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">body</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">),</span><span class="w"> </span><span class="nx">comment</span><span class="p">,</span><span class="w"> </span><span class="nx">start</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nx">start</span><span class="p">).</span><span class="nx">toISOString</span><span class="p">()</span><span class="w"> </span><span class="p">};</span>
+<span class="w">			</span><span class="nx">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="s1">'downtime'</span><span class="p">,</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="nx">end</span><span class="o">:</span><span class="w"> </span><span class="kt">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nx">end</span><span class="p">).</span><span class="nx">toISOString</span><span class="p">()</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">b</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">selection</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">action</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'submit'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">action</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="nx">body</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">),</span><span class="w"> </span><span class="nx">comment</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">selection</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="nx">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="nx">dialog</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;svelte:window {onclick} {onkeydown} oncontextmenu={onclick} /&gt;
+<span class="p">&lt;</span><span class="nt">svelte:window</span> <span class="p">{</span><span class="nx">onclick</span><span class="p">}</span> <span class="p">{</span><span class="nx">onkeydown</span><span class="p">}</span> <span class="na">oncontextmenu</span><span class="o">=</span><span class="p">{</span><span class="nx">onclick</span><span class="p">}</span> <span class="p">/&gt;</span>
 
-{#if actions.menu}
-	{@const m = actions.menu}
-	&lt;div class="menu" role="menu" style={position} bind:this={menu}&gt;
-		&lt;div class="title mono"&gt;{label(m.targets)}&lt;/div&gt;
-		{#each entries(m.targets) as entry (entry.label)}
-			&lt;button type="button" role="menuitem" onclick={() =&gt; actions.choose(entry, m.selection)}&gt;
-				{entry.label}{entry.dialog ? '…' : ''}
-			&lt;/button&gt;
-		{/each}
-	&lt;/div&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">menu</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">menu</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"menu"</span> <span class="na">role</span><span class="o">=</span><span class="s">"menu"</span> <span class="na">style</span><span class="o">=</span><span class="p">{</span><span class="nx">position</span><span class="p">}</span> <span class="na">bind:this</span><span class="o">=</span><span class="p">{</span><span class="nx">menu</span><span class="p">}&gt;</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"title mono"</span><span class="p">&gt;{</span><span class="nx">label</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">targets</span><span class="p">)}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">entries</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">targets</span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">entry</span><span class="w"> </span><span class="p">(</span><span class="nx">entry</span><span class="p">.</span><span class="nx">label</span><span class="p">)}</span>
+			<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">role</span><span class="o">=</span><span class="s">"menuitem"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">choose</span><span class="p">(</span><span class="nx">entry</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">selection</span><span class="p">)}&gt;</span>
+				<span class="p">{</span><span class="nx">entry</span><span class="p">.</span><span class="nx">label</span><span class="p">}{</span><span class="nx">entry</span><span class="p">.</span><span class="nx">dialog</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'…'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;dialog bind:this={dialog} onclose={() =&gt; (actions.dialog = null)}&gt;
-	{#if actions.dialog}
-		{@const d = actions.dialog}
-		&lt;form onsubmit={submit}&gt;
-			&lt;div class="head"&gt;
-				{d.entry.label}
-				&lt;span class="muted mono" title={d.entry.targets.length &gt; 1 ? d.entry.targets.map(id).join('\n') : undefined}&gt;{label(d.entry.targets)}&lt;/span&gt;
-			&lt;/div&gt;
-			&lt;div class="body"&gt;
-				{#if d.entry.action === 'submit'}
-					&lt;label for="a-state"&gt;State&lt;/label&gt;
-					&lt;select id="a-state" bind:value={resultState}&gt;
-						&lt;option value="ok"&gt;OK&lt;/option&gt;
-						&lt;option value="warning"&gt;WARNING&lt;/option&gt;
-						&lt;option value="critical"&gt;CRITICAL&lt;/option&gt;
-						&lt;option value="unknown"&gt;UNKNOWN&lt;/option&gt;
-					&lt;/select&gt;
-					&lt;label for="a-output"&gt;Output&lt;/label&gt;
-					&lt;input id="a-output" class="mono" bind:value={output} placeholder="BACKUP OK | size=12GB" /&gt;
-				{:else}
-					{#if d.entry.action === 'downtime'}
-						&lt;label for="a-start"&gt;Start&lt;/label&gt;
-						&lt;input id="a-start" type="datetime-local" bind:value={start} required /&gt;
-						&lt;label for="a-end"&gt;End&lt;/label&gt;
-						&lt;input id="a-end" type="datetime-local" bind:value={end} /&gt;
-						&lt;label for="a-duration"&gt;Duration&lt;/label&gt;
-						&lt;div class="durations"&gt;
-							{#each DURATIONS as dur (dur)}
-								&lt;button type="button" class="btn small" class:on={!end &amp;&amp; duration === dur} onclick={() =&gt; ((duration = dur), (end = ''))}&gt;{dur}&lt;/button&gt;
-							{/each}
-							&lt;input id="a-duration" class="mono" bind:value={duration} disabled={!!end} aria-label="Duration" /&gt;
-						&lt;/div&gt;
-					{/if}
-					&lt;label for="a-comment"&gt;Comment&lt;/label&gt;
-					&lt;input id="a-comment" bind:value={comment} placeholder={d.entry.action === 'ack' ? 'on it' : ''} /&gt;
-				{/if}
-			&lt;/div&gt;
-			&lt;div class="foot"&gt;
-				&lt;button type="button" class="btn" onclick={() =&gt; dialog.close()}&gt;Cancel&lt;/button&gt;
-				&lt;button type="submit" class="btn primary" disabled={busy}&gt;{busy ? '…' : 'OK'}&lt;/button&gt;
-			&lt;/div&gt;
-		&lt;/form&gt;
-	{/if}
-&lt;/dialog&gt;
+<span class="p">&lt;</span><span class="nt">dialog</span> <span class="na">bind:this</span><span class="o">=</span><span class="p">{</span><span class="nx">dialog</span><span class="p">}</span> <span class="na">onclose</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">actions</span><span class="p">.</span><span class="nx">dialog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)}&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">dialog</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">dialog</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">form</span> <span class="na">onsubmit</span><span class="o">=</span><span class="p">{</span><span class="nx">submit</span><span class="p">}&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"head"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">label</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted mono"</span> <span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">.</span><span class="nx">map</span><span class="p">(</span><span class="nx">id</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">'\n'</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">undefined</span><span class="p">}&gt;{</span><span class="nx">label</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">targets</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">action</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'submit'</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"a-state"</span><span class="p">&gt;</span>State<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"a-state"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">resultState</span><span class="p">}&gt;</span>
+						<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"ok"</span><span class="p">&gt;</span>OK<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"warning"</span><span class="p">&gt;</span>WARNING<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"critical"</span><span class="p">&gt;</span>CRITICAL<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">"unknown"</span><span class="p">&gt;</span>UNKNOWN<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"a-output"</span><span class="p">&gt;</span>Output<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"a-output"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">output</span><span class="p">}</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"BACKUP OK | size=12GB"</span> <span class="p">/&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">action</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'downtime'</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"a-start"</span><span class="p">&gt;</span>Start<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"a-start"</span> <span class="na">type</span><span class="o">=</span><span class="s">"datetime-local"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">start</span><span class="p">}</span> <span class="na">required</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"a-end"</span><span class="p">&gt;</span>End<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"a-end"</span> <span class="na">type</span><span class="o">=</span><span class="s">"datetime-local"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">end</span><span class="p">}</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"a-duration"</span><span class="p">&gt;</span>Duration<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"durations"</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">DURATIONS</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">dur</span><span class="w"> </span><span class="p">(</span><span class="nx">dur</span><span class="p">)}</span>
+								<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn small"</span> <span class="na">class:on</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">end</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">duration</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">dur</span><span class="p">}</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">((</span><span class="nx">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dur</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">))}&gt;{</span><span class="nx">dur</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"a-duration"</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">duration</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!!</span><span class="nx">end</span><span class="p">}</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Duration"</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"a-comment"</span><span class="p">&gt;</span>Comment<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"a-comment"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">comment</span><span class="p">}</span> <span class="na">placeholder</span><span class="o">=</span><span class="p">{</span><span class="nx">d</span><span class="p">.</span><span class="nx">entry</span><span class="p">.</span><span class="nx">action</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'ack'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'on it'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}</span> <span class="p">/&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"foot"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">dialog</span><span class="p">.</span><span class="nx">close</span><span class="p">()}&gt;</span>Cancel<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">busy</span><span class="p">}&gt;{</span><span class="nx">busy</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'…'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'OK'</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
 
-{#if actions.message}
-	&lt;div class="toast" class:error={actions.message.error} role="status"&gt;{actions.message.text}&lt;/div&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">message</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"toast"</span> <span class="na">class:error</span><span class="o">=</span><span class="p">{</span><span class="nx">actions</span><span class="p">.</span><span class="nx">message</span><span class="p">.</span><span class="nx">error</span><span class="p">}</span> <span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;{</span><span class="nx">actions</span><span class="p">.</span><span class="nx">message</span><span class="p">.</span><span class="nx">text</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;style&gt;
-	.menu {
-		position: fixed;
-		z-index: 50;
-		min-width: 220px;
-		padding: 2px 0;
-		background: var(--panel);
-		border: 1px solid var(--line);
-		border-radius: 3px;
-		box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
-		font-size: 13px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">fixed</span><span class="p">;</span>
+<span class="w">		</span><span class="k">z-index</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">220</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.2</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.menu .title {
-		padding: 5px 10px;
-		font-size: 11px;
-		color: var(--muted);
-		border-bottom: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="p">.</span><span class="nc">title</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.menu button {
-		display: block;
-		width: 100%;
-		padding: 6px 10px;
-		border: 0;
-		background: none;
-		color: var(--text);
-		text-align: left;
-		font: inherit;
-		cursor: pointer;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="nt">button</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">left</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font</span><span class="p">:</span><span class="w"> </span><span class="kc">inherit</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.menu button:hover,
-	.menu button:focus-visible {
-		background: color-mix(in srgb, var(--link) 14%, transparent);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="nt">button</span><span class="p">:</span><span class="nd">hover</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="nt">button</span><span class="p">:</span><span class="nd">focus-visible</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">color-mix</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">srgb</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">)</span><span class="w"> </span><span class="mi">14</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="kc">transparent</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	dialog {
-		width: min(460px, calc(100vw - 32px));
-		padding: 0;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--panel);
-		color: var(--text);
-	}
+<span class="w">	</span><span class="nt">dialog</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="nf">min</span><span class="p">(</span><span class="mi">460</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="nb">calc</span><span class="p">(</span><span class="mi">100</span><span class="kt">vw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">32</span><span class="kt">px</span><span class="p">));</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	dialog::backdrop {
-		background: rgb(0 0 0 / 0.35);
-	}
+<span class="w">	</span><span class="nt">dialog</span><span class="p">::</span><span class="nd">backdrop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.35</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.head {
-		padding: 10px 14px;
-		font-weight: 600;
-		border-bottom: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">head</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.head .muted {
-		font-weight: 400;
-		margin-left: 6px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">head</span><span class="w"> </span><span class="p">.</span><span class="nc">muted</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body {
-		display: grid;
-		grid-template-columns: 90px minmax(0, 1fr);
-		gap: 8px 10px;
-		align-items: center;
-		padding: 12px 14px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="kt">px</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">);</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body label {
-		color: var(--muted);
-		font-weight: 500;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="nt">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.durations {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 4px;
-		align-items: center;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">durations</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.durations input {
-		width: 70px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">durations</span><span class="w"> </span><span class="nt">input</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">70</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn.small {
-		font-size: 12px;
-		padding: 2px 7px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="p">.</span><span class="nc">small</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">7</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn.on {
-		border-color: var(--link);
-		color: var(--link);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="p">.</span><span class="nc">on</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.foot {
-		display: flex;
-		justify-content: flex-end;
-		gap: 8px;
-		padding: 10px 14px;
-		border-top: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">foot</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">flex-end</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-top</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.toast {
-		position: fixed;
-		right: 16px;
-		bottom: 16px;
-		z-index: 60;
-		max-width: min(520px, calc(100vw - 32px));
-		padding: 8px 12px;
-		border-radius: var(--radius);
-		background: var(--panel);
-		border: 1px solid var(--line);
-		border-left: 4px solid var(--ok);
-		box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
-		font-size: 13px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">toast</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">fixed</span><span class="p">;</span>
+<span class="w">		</span><span class="k">right</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">z-index</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">;</span>
+<span class="w">		</span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="nf">min</span><span class="p">(</span><span class="mi">520</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="nb">calc</span><span class="p">(</span><span class="mi">100</span><span class="kt">vw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">32</span><span class="kt">px</span><span class="p">));</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-left</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">		</span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.2</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.toast.error {
-		border-left-color: var(--crit);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">toast</span><span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border-left-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

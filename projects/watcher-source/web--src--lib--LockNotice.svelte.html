@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/LockNotice.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/LockNotice.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/LockNotice.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -139,76 +139,76 @@
 <span class="normal">62</span>
 <span class="normal">63</span>
 <span class="normal">64</span>
-<span class="normal">65</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- Who else is editing a config file, with "Edit Anyway" while the page can't. --&gt;
-&lt;script lang="ts"&gt;
-	import type { Lock } from './api.ts';
-	import { auth } from './auth.svelte.ts';
-	import { datetime } from './format.ts';
-	import type { FileLease } from './lease.svelte.ts';
+<span class="normal">65</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- Who else is editing a config file, with "Edit Anyway" while the page can't. --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Lock</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">auth</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./auth.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">FileLease</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./lease.svelte.ts'</span><span class="p">;</span>
 
-	let { lease }: { lease: FileLease } = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lease</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lease</span><span class="o">:</span><span class="w"> </span><span class="kt">FileLease</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	const VIA: Record&lt;Lock['via'], string&gt; = {
-		web: 'in the web UI',
-		cli: 'with watcher config edit',
-		vim: 'in vim',
-		nano: 'in nano',
-		emacs: 'in emacs',
-		kate: 'in Kate'
-	};
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">VIA</span><span class="o">:</span><span class="w"> </span><span class="kt">Record</span><span class="o">&lt;</span><span class="nx">Lock</span><span class="p">[</span><span class="s1">'via'</span><span class="p">],</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">web</span><span class="o">:</span><span class="w"> </span><span class="s1">'in the web UI'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">cli</span><span class="o">:</span><span class="w"> </span><span class="s1">'with watcher config edit'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">vim</span><span class="o">:</span><span class="w"> </span><span class="s1">'in vim'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">nano</span><span class="o">:</span><span class="w"> </span><span class="s1">'in nano'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">emacs</span><span class="o">:</span><span class="w"> </span><span class="s1">'in emacs'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">kate</span><span class="o">:</span><span class="w"> </span><span class="s1">'in Kate'</span>
+<span class="w">	</span><span class="p">};</span>
 
-	let me = $derived(auth.status?.user?.username ?? 'local user');
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="o">?</span><span class="p">.</span><span class="nx">user</span><span class="o">?</span><span class="p">.</span><span class="nx">username</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">'local user'</span><span class="p">);</span>
 
-	function who(l: Lock) {
-		const by = l.by || 'Someone';
-		const at = l.host &amp;&amp; l.via !== 'web' ? ` on ${l.host}` : '';
-		const since = l.since ? ` since ${datetime(l.since)}` : '';
-		return `${by} is editing ${l.path} ${VIA[l.via]}${at}${since}.`;
-	}
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">who</span><span class="p">(</span><span class="nx">l</span><span class="o">:</span><span class="w"> </span><span class="kt">Lock</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">by</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">l</span><span class="p">.</span><span class="nx">by</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'Someone'</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">at</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">l</span><span class="p">.</span><span class="nx">host</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">l</span><span class="p">.</span><span class="nx">via</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'web'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">` on </span><span class="si">${</span><span class="nx">l</span><span class="p">.</span><span class="nx">host</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">since</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">l</span><span class="p">.</span><span class="nx">since</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">` since </span><span class="si">${</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">l</span><span class="p">.</span><span class="nx">since</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">by</span><span class="si">}</span><span class="sb"> is editing </span><span class="si">${</span><span class="nx">l</span><span class="p">.</span><span class="nx">path</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">VIA</span><span class="p">[</span><span class="nx">l</span><span class="p">.</span><span class="nx">via</span><span class="p">]</span><span class="si">}${</span><span class="nx">at</span><span class="si">}${</span><span class="nx">since</span><span class="si">}</span><span class="sb">.`</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-{#if lease.holder}
-	{@const h = lease.holder}
-	&lt;div class="notice locked" role="alert"&gt;
-		&lt;strong&gt;
-			{#if h.via === 'web' &amp;&amp; h.by === me &amp;&amp; !lease.lost}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">lease</span><span class="p">.</span><span class="nx">holder</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">lease</span><span class="p">.</span><span class="nx">holder</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice locked"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">strong</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">h</span><span class="p">.</span><span class="nx">via</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'web'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">h</span><span class="p">.</span><span class="nx">by</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">me</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">lease</span><span class="p">.</span><span class="nx">lost</span><span class="p">}</span>
 				Open in another window or tab.
-			{:else if lease.lost}
-				{h.by || 'Someone'} took over editing.
-			{:else}
-				{who(h)}
-			{/if}
-		&lt;/strong&gt;
-		Read-only until the file is free{h.via === 'web' ? '' : ' (when the editor closes it)'}.
-		&lt;button type="button" class="btn" onclick={() =&gt; lease.takeOver()}&gt;Edit Anyway&lt;/button&gt;
-	&lt;/div&gt;
-{:else if lease.others.length &gt; 0}
-	&lt;div class="notice also" role="status"&gt;
-		{#each lease.others as o, i (i)}{who(o)}{' '}{/each}
+			<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">lease</span><span class="p">.</span><span class="nx">lost</span><span class="p">}</span>
+				<span class="p">{</span><span class="nx">h</span><span class="p">.</span><span class="nx">by</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'Someone'</span><span class="p">}</span> took over editing.
+			<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+				<span class="p">{</span><span class="nx">who</span><span class="p">(</span><span class="nx">h</span><span class="p">)}</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">strong</span><span class="p">&gt;</span>
+		Read-only until the file is free<span class="p">{</span><span class="nx">h</span><span class="p">.</span><span class="nx">via</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'web'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">' (when the editor closes it)'</span><span class="p">}</span>.
+		<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">lease</span><span class="p">.</span><span class="nx">takeOver</span><span class="p">()}&gt;</span>Edit Anyway<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">lease</span><span class="p">.</span><span class="nx">others</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice also"</span> <span class="na">role</span><span class="o">=</span><span class="s">"status"</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">lease</span><span class="p">.</span><span class="nx">others</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">o</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}{</span><span class="nx">who</span><span class="p">(</span><span class="nx">o</span><span class="p">)}{</span><span class="s1">' '</span><span class="p">}{</span><span class="k">/each</span><span class="p">}</span>
 		Whoever saves last wins; the other's changes are lost.
-	&lt;/div&gt;
-{/if}
-{#if lease.error}&lt;p class="notice"&gt;Edit lock: {lease.error}&lt;/p&gt;{/if}
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">lease</span><span class="p">.</span><span class="nx">error</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Edit lock: <span class="p">{</span><span class="nx">lease</span><span class="p">.</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;style&gt;
-	.notice {
-		margin: 0 0 10px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">notice</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.locked,
-	.also {
-		border-color: var(--unknown);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">locked</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">also</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--unknown</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.locked .btn {
-		margin-left: 6px;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">locked</span><span class="w"> </span><span class="p">.</span><span class="nc">btn</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/downtimes/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/downtimes/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/downtimes/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -351,288 +351,288 @@
 <span class="normal">274</span>
 <span class="normal">275</span>
 <span class="normal">276</span>
-<span class="normal">277</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { api, hostHref, serviceHref, type ActionBody, type Downtime, type Flag } from '#lib/api.ts';
-	import { actions } from '#lib/actions.svelte.ts';
-	import Combobox from '#lib/Combobox.svelte';
-	import { count, datetime, duration } from '#lib/format.ts';
-	import { live } from '#lib/live.svelte.ts';
+<span class="normal">277</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">hostHref</span><span class="p">,</span><span class="w"> </span><span class="nx">serviceHref</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">ActionBody</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Downtime</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Flag</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actions</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/actions.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Combobox</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Combobox.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">count</span><span class="p">,</span><span class="w"> </span><span class="nx">datetime</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/live.svelte.ts'</span><span class="p">;</span>
 
-	let downtimes = $state&lt;Downtime[]&gt;([]);
-	let flags = $state&lt;Flag[]&gt;([]);
-	let groups = $state&lt;Awaited&lt;ReturnType&lt;typeof api.groups&gt;&gt; | null&gt;(null);
-	let error = $state&lt;string | null&gt;(null);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">downtimes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Downtime</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Flag</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Awaited</span><span class="o">&lt;</span><span class="nx">ReturnType</span><span class="o">&lt;</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">groups</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
 
-	$effect(() =&gt; {
-		void live.reloads;
-		load();
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">reloads</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">load</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	async function load() {
-		try {
-			[downtimes, flags, groups] = await Promise.all([api.downtimes(), api.flags(), api.groups()]);
-			error = null;
-		} catch (e) {
-			error = e instanceof Error ? e.message : String(e);
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">load</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="p">[</span><span class="nx">downtimes</span><span class="p">,</span><span class="w"> </span><span class="nx">flags</span><span class="p">,</span><span class="w"> </span><span class="nx">groups</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span><span class="nx">api</span><span class="p">.</span><span class="nx">downtimes</span><span class="p">(),</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">flags</span><span class="p">(),</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">groups</span><span class="p">()]);</span>
+<span class="w">			</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const KINDS = [
-		['hosts', 'Host'],
-		['services', 'Service'],
-		['hostgroups', 'Host Group'],
-		['servicegroups', 'Service Group'],
-		['downtimegroups', 'Downtime Group']
-	] as const;
-	type TargetKey = (typeof KINDS)[number][0];
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">KINDS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'hosts'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Host'</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'services'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Service'</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'hostgroups'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Host Group'</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'servicegroups'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Service Group'</span><span class="p">],</span>
+<span class="w">		</span><span class="p">[</span><span class="s1">'downtimegroups'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Downtime Group'</span><span class="p">]</span>
+<span class="w">	</span><span class="p">]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
+<span class="w">	</span><span class="kr">type</span><span class="w"> </span><span class="nx">TargetKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">KINDS</span><span class="p">)[</span><span class="kt">number</span><span class="p">][</span><span class="mf">0</span><span class="p">];</span>
 
-	let kind = $state&lt;TargetKey&gt;('hosts');
-	let names = $state('');
-	let start = $state('');
-	let end = $state('');
-	let length = $state('2h');
-	let comment = $state('');
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">TargetKey</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'hosts'</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">'2h'</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">comment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
 
-	let hostNames = $state&lt;string[]&gt;([]);
-	$effect(() =&gt; {
-		void live.reloads;
-		api.names().then((n) =&gt; (hostNames = n.hosts));
-	});
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">hostNames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">reloads</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">api</span><span class="p">.</span><span class="nx">names</span><span class="p">().</span><span class="nx">then</span><span class="p">((</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">hostNames</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">hosts</span><span class="p">));</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// Services are many: suggest those matching what is typed.
-	let serviceIds = $state&lt;string[]&gt;([]);
-	$effect(() =&gt; {
-		if (kind !== 'services') return;
-		const typed = (names.split(',').at(-1) ?? '').trim();
-		// `host/serv`: services of that host matching `serv`.
-		const slash = typed.indexOf('/');
-		const host = slash &gt;= 0 ? typed.slice(0, slash) : undefined;
-		const q = slash &gt;= 0 ? typed.slice(slash + 1) : typed;
-		const later = setTimeout(
-			() =&gt;
-				api.services({ host, q: q || undefined, sort: 'host', limit: 50 }).then(
-					(l) =&gt; (serviceIds = l.services.map((s) =&gt; `${s.host}/${s.service}`)),
-					() =&gt; (serviceIds = [])
-				),
-			typed ? 200 : 0
-		);
-		return () =&gt; clearTimeout(later);
-	});
+<span class="w">	</span><span class="c1">// Services are many: suggest those matching what is typed.</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">serviceIds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">kind</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'services'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">typed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">names</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">','</span><span class="p">).</span><span class="nx">at</span><span class="p">(</span><span class="o">-</span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">).</span><span class="nx">trim</span><span class="p">();</span>
+<span class="w">		</span><span class="c1">// `host/serv`: services of that host matching `serv`.</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">slash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">typed</span><span class="p">.</span><span class="nx">indexOf</span><span class="p">(</span><span class="s1">'/'</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">slash</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">typed</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">slash</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">slash</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">typed</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="nx">slash</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">typed</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">later</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span>
+<span class="w">			</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">				</span><span class="nx">api</span><span class="p">.</span><span class="nx">services</span><span class="p">({</span><span class="w"> </span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">q</span><span class="o">:</span><span class="w"> </span><span class="kt">q</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="nx">sort</span><span class="o">:</span><span class="w"> </span><span class="s1">'host'</span><span class="p">,</span><span class="w"> </span><span class="nx">limit</span><span class="o">:</span><span class="w"> </span><span class="kt">50</span><span class="w"> </span><span class="p">}).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">					</span><span class="p">(</span><span class="nx">l</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">serviceIds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">l</span><span class="p">.</span><span class="nx">services</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">s</span><span class="p">.</span><span class="nx">host</span><span class="si">}</span><span class="sb">/</span><span class="si">${</span><span class="nx">s</span><span class="p">.</span><span class="nx">service</span><span class="si">}</span><span class="sb">`</span><span class="p">)),</span>
+<span class="w">					</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">serviceIds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[])</span>
+<span class="w">				</span><span class="p">),</span>
+<span class="w">			</span><span class="nx">typed</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">200</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">0</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">later</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	let options = $derived.by(() =&gt; {
-		switch (kind) {
-			case 'hosts':
-				return hostNames;
-			case 'services':
-				return serviceIds;
-			case 'hostgroups':
-				return (groups?.hostgroups ?? []).map((g) =&gt; ({ value: g.name, hint: g.title ?? undefined }));
-			case 'servicegroups':
-				return (groups?.servicegroups ?? []).map((g) =&gt; ({ value: g.name, hint: g.title ?? undefined }));
-			case 'downtimegroups':
-				return (groups?.downtimegroups ?? []).map((g) =&gt; ({ value: g.name, hint: g.title ?? undefined }));
-		}
-	});
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">.</span><span class="nx">by</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="nx">kind</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">case</span><span class="w"> </span><span class="s1">'hosts'</span><span class="o">:</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="nx">hostNames</span><span class="p">;</span>
+<span class="w">			</span><span class="k">case</span><span class="w"> </span><span class="s1">'services'</span><span class="o">:</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="nx">serviceIds</span><span class="p">;</span>
+<span class="w">			</span><span class="k">case</span><span class="w"> </span><span class="s1">'hostgroups'</span><span class="o">:</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="nx">groups</span><span class="o">?</span><span class="p">.</span><span class="nx">hostgroups</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]).</span><span class="nx">map</span><span class="p">((</span><span class="nx">g</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">g.name</span><span class="p">,</span><span class="w"> </span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="kt">g.title</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">			</span><span class="k">case</span><span class="w"> </span><span class="s1">'servicegroups'</span><span class="o">:</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="nx">groups</span><span class="o">?</span><span class="p">.</span><span class="nx">servicegroups</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]).</span><span class="nx">map</span><span class="p">((</span><span class="nx">g</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">g.name</span><span class="p">,</span><span class="w"> </span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="kt">g.title</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">			</span><span class="k">case</span><span class="w"> </span><span class="s1">'downtimegroups'</span><span class="o">:</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="nx">groups</span><span class="o">?</span><span class="p">.</span><span class="nx">downtimegroups</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">[]).</span><span class="nx">map</span><span class="p">((</span><span class="nx">g</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">g.name</span><span class="p">,</span><span class="w"> </span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="kt">g.title</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">});</span>
 
-	async function schedule(e: SubmitEvent) {
-		e.preventDefault();
-		const list = names
-			.split(',')
-			.map((s) =&gt; s.trim())
-			.filter(Boolean);
-		const body: ActionBody = { [kind]: list, comment };
-		if (start) body.start = new Date(start).toISOString();
-		if (end) body.end = new Date(end).toISOString();
-		else body.duration = length;
-		if (await actions.run('downtime', body)) {
-			names = '';
-			comment = '';
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">schedule</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">SubmitEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">e</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">names</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">','</span><span class="p">)</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">s</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">trim</span><span class="p">())</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">ActionBody</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="nx">kind</span><span class="p">]</span><span class="o">:</span><span class="w"> </span><span class="nx">list</span><span class="p">,</span><span class="w"> </span><span class="nx">comment</span><span class="w"> </span><span class="p">};</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">start</span><span class="p">)</span><span class="w"> </span><span class="nx">body</span><span class="p">.</span><span class="nx">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nx">start</span><span class="p">).</span><span class="nx">toISOString</span><span class="p">();</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">end</span><span class="p">)</span><span class="w"> </span><span class="nx">body</span><span class="p">.</span><span class="nx">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">(</span><span class="nx">end</span><span class="p">).</span><span class="nx">toISOString</span><span class="p">();</span>
+<span class="w">		</span><span class="k">else</span><span class="w"> </span><span class="nx">body</span><span class="p">.</span><span class="nx">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">length</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="s1">'downtime'</span><span class="p">,</span><span class="w"> </span><span class="nx">body</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">comment</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function cancel(d: Downtime) {
-		if (d.id === null) return;
-		try {
-			await api.cancelDowntime(d.id);
-			actions.say(`Downtime ended: ${d.kind} ${d.target}`);
-			await load();
-		} catch (e) {
-			actions.say(e instanceof Error ? e.message : String(e), true);
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">cancel</span><span class="p">(</span><span class="nx">d</span><span class="o">:</span><span class="w"> </span><span class="kt">Downtime</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">cancelDowntime</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">actions</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="sb">`Downtime ended: </span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">kind</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">target</span><span class="si">}</span><span class="sb">`</span><span class="p">);</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">actions</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">),</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const UNDO = { ack: 'unack', mute: 'unmute', no_checks: 'enable-checks' } as const;
-	const FLAG = { ack: 'Acknowledged', mute: 'Muted', no_checks: 'Checks off' } as const;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">UNDO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ack</span><span class="o">:</span><span class="w"> </span><span class="s1">'unack'</span><span class="p">,</span><span class="w"> </span><span class="nx">mute</span><span class="o">:</span><span class="w"> </span><span class="s1">'unmute'</span><span class="p">,</span><span class="w"> </span><span class="nx">no_checks</span><span class="o">:</span><span class="w"> </span><span class="s1">'enable-checks'</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">FLAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ack</span><span class="o">:</span><span class="w"> </span><span class="s1">'Acknowledged'</span><span class="p">,</span><span class="w"> </span><span class="nx">mute</span><span class="o">:</span><span class="w"> </span><span class="s1">'Muted'</span><span class="p">,</span><span class="w"> </span><span class="nx">no_checks</span><span class="o">:</span><span class="w"> </span><span class="s1">'Checks off'</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
 
-	async function clear(f: Flag) {
-		const body: ActionBody = f.target.includes('/') ? { services: [f.target] } : { hosts: [f.target] };
-		if (await actions.run(UNDO[f.kind], body)) await load();
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">clear</span><span class="p">(</span><span class="nx">f</span><span class="o">:</span><span class="w"> </span><span class="kt">Flag</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">body</span><span class="o">:</span><span class="w"> </span><span class="kt">ActionBody</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">services</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">hosts</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="p">]</span><span class="w"> </span><span class="p">};</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">actions</span><span class="p">.</span><span class="nx">run</span><span class="p">(</span><span class="nx">UNDO</span><span class="p">[</span><span class="nx">f</span><span class="p">.</span><span class="nx">kind</span><span class="p">],</span><span class="w"> </span><span class="nx">body</span><span class="p">))</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function targetHref(kind: string, target: string): string | undefined {
-		if (kind === 'host') return hostHref(target);
-		if (kind === 'service') {
-			const [h, ...s] = target.split('/');
-			return serviceHref(h ?? '', s.join('/'));
-		}
-		if (kind === 'hostgroup') return `/hosts?group=${encodeURIComponent(target)}`;
-		if (kind === 'servicegroup') return `/services?group=${encodeURIComponent(target)}`;
-		return undefined;
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">targetHref</span><span class="p">(</span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">hostHref</span><span class="p">(</span><span class="nx">target</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'service'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">h</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">s</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">target</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="nx">serviceHref</span><span class="p">(</span><span class="nx">h</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">'/'</span><span class="p">));</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'hostgroup'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="sb">`/hosts?group=</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">target</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'servicegroup'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="sb">`/services?group=</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">target</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="kc">undefined</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function flagHref(target: string) {
-		return targetHref(target.includes('/') ? 'service' : 'host', target);
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">flagHref</span><span class="p">(</span><span class="nx">target</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">targetHref</span><span class="p">(</span><span class="nx">target</span><span class="p">.</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'/'</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'service'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'host'</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const span = (d: Downtime) =&gt; (Date.parse(d.end) - Date.parse(d.start)) / 1000;
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">span</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">d</span><span class="o">:</span><span class="w"> </span><span class="kt">Downtime</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">end</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">start</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000</span><span class="p">;</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="content"&gt;
-	&lt;div class="page-head"&gt;&lt;h1&gt;Downtimes&lt;/h1&gt;&lt;/div&gt;
-	{#if error}&lt;p class="notice error"&gt;{error}&lt;/p&gt;{/if}
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"page-head"</span><span class="p">&gt;&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Downtimes<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">error</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice error"</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
 
-	&lt;section class="panel"&gt;
-		&lt;div class="panel-title"&gt;Schedule Downtime&lt;/div&gt;
-		&lt;form class="schedule" onsubmit={schedule}&gt;
-			&lt;label for="dt-kind"&gt;For&lt;/label&gt;
-			&lt;div class="row"&gt;
-				&lt;select id="dt-kind" bind:value={kind} onchange={() =&gt; (names = '')}&gt;
-					{#each KINDS as [key, title] (key)}&lt;option value={key}&gt;{title}&lt;/option&gt;{/each}
-				&lt;/select&gt;
-				&lt;Combobox id="dt-names" multi mono bind:value={names} options={options} placeholder="names, comma-separated" required label="Names" /&gt;
-			&lt;/div&gt;
-			&lt;label for="dt-start"&gt;Start&lt;/label&gt;
-			&lt;div class="row"&gt;
-				&lt;input id="dt-start" type="datetime-local" bind:value={start} /&gt;
-				&lt;span class="muted"&gt;empty: now&lt;/span&gt;
-			&lt;/div&gt;
-			&lt;label for="dt-end"&gt;End&lt;/label&gt;
-			&lt;div class="row"&gt;
-				&lt;input id="dt-end" type="datetime-local" bind:value={end} /&gt;
-				&lt;span class="muted"&gt;or&lt;/span&gt;
-				&lt;input class="mono short" bind:value={length} disabled={!!end} aria-label="Duration" /&gt;
-			&lt;/div&gt;
-			&lt;label for="dt-comment"&gt;Comment&lt;/label&gt;
-			&lt;input id="dt-comment" bind:value={comment} /&gt;
-			&lt;span&gt;&lt;/span&gt;
-			&lt;div&gt;&lt;button type="submit" class="btn primary"&gt;Schedule&lt;/button&gt;&lt;/div&gt;
-		&lt;/form&gt;
-	&lt;/section&gt;
+	<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Schedule Downtime<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">"schedule"</span> <span class="na">onsubmit</span><span class="o">=</span><span class="p">{</span><span class="nx">schedule</span><span class="p">}&gt;</span>
+			<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"dt-kind"</span><span class="p">&gt;</span>For<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"row"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">"dt-kind"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">kind</span><span class="p">}</span> <span class="na">onchange</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">)}&gt;</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">KINDS</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">[</span><span class="nx">key</span><span class="p">,</span><span class="w"> </span><span class="nx">title</span><span class="p">]</span><span class="w"> </span><span class="p">(</span><span class="nx">key</span><span class="p">)}&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="p">{</span><span class="nx">key</span><span class="p">}&gt;{</span><span class="nx">title</span><span class="p">}&lt;/</span><span class="nt">option</span><span class="p">&gt;{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">Combobox</span> <span class="na">id</span><span class="o">=</span><span class="s">"dt-names"</span> <span class="na">multi</span> <span class="na">mono</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">names</span><span class="p">}</span> <span class="na">options</span><span class="o">=</span><span class="p">{</span><span class="nx">options</span><span class="p">}</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"names, comma-separated"</span> <span class="na">required</span> <span class="na">label</span><span class="o">=</span><span class="s">"Names"</span> <span class="p">/&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"dt-start"</span><span class="p">&gt;</span>Start<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"row"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"dt-start"</span> <span class="na">type</span><span class="o">=</span><span class="s">"datetime-local"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">start</span><span class="p">}</span> <span class="p">/&gt;</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>empty: now<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"dt-end"</span><span class="p">&gt;</span>End<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"row"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"dt-end"</span> <span class="na">type</span><span class="o">=</span><span class="s">"datetime-local"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">end</span><span class="p">}</span> <span class="p">/&gt;</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>or<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">input</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono short"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">length</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!!</span><span class="nx">end</span><span class="p">}</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Duration"</span> <span class="p">/&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">"dt-comment"</span><span class="p">&gt;</span>Comment<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">"dt-comment"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">comment</span><span class="p">}</span> <span class="p">/&gt;</span>
+			<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span><span class="p">&gt;</span>Schedule<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-	&lt;section class="panel"&gt;
-		&lt;div class="panel-title"&gt;Downtimes &lt;span class="muted"&gt;{count(downtimes.length)}&lt;/span&gt;&lt;/div&gt;
-		{#if downtimes.length === 0}
-			&lt;div class="empty"&gt;No downtimes.&lt;/div&gt;
-		{:else}
-			&lt;table class="grid"&gt;
-				&lt;thead&gt;
-					&lt;tr&gt;
-						&lt;th&gt;Target&lt;/th&gt;
-						&lt;th&gt;Status&lt;/th&gt;
-						&lt;th&gt;Start&lt;/th&gt;
-						&lt;th&gt;End&lt;/th&gt;
-						&lt;th class="hide-narrow"&gt;Duration&lt;/th&gt;
-						&lt;th class="hide-narrow"&gt;Covers&lt;/th&gt;
-						&lt;th class="hide-narrow"&gt;Author&lt;/th&gt;
-						&lt;th&gt;Comment&lt;/th&gt;
-						&lt;th&gt;&lt;/th&gt;
-					&lt;/tr&gt;
-				&lt;/thead&gt;
-				&lt;tbody&gt;
-					{#each downtimes as d, i (i)}
-						{@const href = targetHref(d.kind, d.target)}
-						&lt;tr&gt;
-							&lt;td class="nowrap"&gt;&lt;span class="muted"&gt;{d.kind}&lt;/span&gt; {#if href}&lt;a {href}&gt;{d.target}&lt;/a&gt;{:else}{d.target}{/if}&lt;/td&gt;
-							&lt;td class="nowrap"&gt;
-								{#if d.active}&lt;span class="tag downtime"&gt;ACTIVE&lt;/span&gt;{:else}&lt;span class="tag"&gt;SCHEDULED&lt;/span&gt;{/if}
-								{#if d.window}&lt;span class="tag" title="Recurring, from the config"&gt;{d.window}&lt;/span&gt;{/if}
-							&lt;/td&gt;
-							&lt;td class="nowrap"&gt;{datetime(d.start)}&lt;/td&gt;
-							&lt;td class="nowrap"&gt;{datetime(d.end)}&lt;/td&gt;
-							&lt;td class="nowrap hide-narrow"&gt;{duration(span(d))}&lt;/td&gt;
-							&lt;td class="nowrap hide-narrow"&gt;{d.hosts} hosts, {d.services} services&lt;/td&gt;
-							&lt;td class="hide-narrow"&gt;{d.author ?? 'config'}&lt;/td&gt;
-							&lt;td class="info"&gt;{d.comment}&lt;/td&gt;
-							&lt;td class="nowrap"&gt;
-								{#if d.id !== null}&lt;button type="button" class="btn small" onclick={() =&gt; cancel(d)}&gt;{d.active ? 'End' : 'Cancel'}&lt;/button&gt;{/if}
-							&lt;/td&gt;
-						&lt;/tr&gt;
-					{/each}
-				&lt;/tbody&gt;
-			&lt;/table&gt;
-		{/if}
-	&lt;/section&gt;
+	<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Downtimes <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">count</span><span class="p">(</span><span class="nx">downtimes</span><span class="p">.</span><span class="nx">length</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">downtimes</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;</span>No downtimes.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Target<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Start<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>End<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Duration<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Covers<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Author<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Comment<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">downtimes</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">d</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+						<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">href</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">targetHref</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">kind</span><span class="p">,</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">target</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">d</span><span class="p">.</span><span class="nx">kind</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> <span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">href</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="p">{</span><span class="nx">href</span><span class="p">}&gt;{</span><span class="nx">d</span><span class="p">.</span><span class="nx">target</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">:else</span><span class="p">}{</span><span class="nx">d</span><span class="p">.</span><span class="nx">target</span><span class="p">}{</span><span class="k">/if</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">active</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag downtime"</span><span class="p">&gt;</span>ACTIVE<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">:else</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span><span class="p">&gt;</span>SCHEDULED<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+								<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nb">window</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Recurring, from the config"</span><span class="p">&gt;{</span><span class="nx">d</span><span class="p">.</span><span class="nb">window</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">start</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">end</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">duration</span><span class="p">(</span><span class="nx">span</span><span class="p">(</span><span class="nx">d</span><span class="p">))}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">d</span><span class="p">.</span><span class="nx">hosts</span><span class="p">}</span> hosts, <span class="p">{</span><span class="nx">d</span><span class="p">.</span><span class="nx">services</span><span class="p">}</span> services<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="nx">d</span><span class="p">.</span><span class="nx">author</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">'config'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"info"</span><span class="p">&gt;{</span><span class="nx">d</span><span class="p">.</span><span class="nx">comment</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">}&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn small"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">cancel</span><span class="p">(</span><span class="nx">d</span><span class="p">)}&gt;{</span><span class="nx">d</span><span class="p">.</span><span class="nx">active</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'End'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Cancel'</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-	&lt;section class="panel"&gt;
-		&lt;div class="panel-title"&gt;Acknowledged, Muted, Checks Off &lt;span class="muted"&gt;{count(flags.length)}&lt;/span&gt;&lt;/div&gt;
-		{#if flags.length === 0}
-			&lt;div class="empty"&gt;None.&lt;/div&gt;
-		{:else}
-			&lt;table class="grid"&gt;
-				&lt;thead&gt;
-					&lt;tr&gt;&lt;th&gt;Target&lt;/th&gt;&lt;th&gt;Type&lt;/th&gt;&lt;th class="hide-narrow"&gt;Since&lt;/th&gt;&lt;th class="hide-narrow"&gt;Author&lt;/th&gt;&lt;th&gt;Comment&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;
-				&lt;/thead&gt;
-				&lt;tbody&gt;
-					{#each flags as f (`${f.kind}/${f.target}`)}
-						&lt;tr&gt;
-							&lt;td class="nowrap"&gt;&lt;a href={flagHref(f.target)}&gt;{f.target}&lt;/a&gt;&lt;/td&gt;
-							&lt;td class="nowrap"&gt;{FLAG[f.kind]}&lt;/td&gt;
-							&lt;td class="nowrap hide-narrow"&gt;{datetime(f.created)}&lt;/td&gt;
-							&lt;td class="hide-narrow"&gt;{f.author}&lt;/td&gt;
-							&lt;td class="info"&gt;{f.comment}&lt;/td&gt;
-							&lt;td class="nowrap"&gt;&lt;button type="button" class="btn small" onclick={() =&gt; clear(f)}&gt;Remove&lt;/button&gt;&lt;/td&gt;
-						&lt;/tr&gt;
-					{/each}
-				&lt;/tbody&gt;
-			&lt;/table&gt;
-		{/if}
-	&lt;/section&gt;
-&lt;/div&gt;
+	<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Acknowledged, Muted, Checks Off <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">count</span><span class="p">(</span><span class="nx">flags</span><span class="p">.</span><span class="nx">length</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">flags</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;</span>None.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Target<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Type<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Since<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Author<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Comment<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">flags</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="p">(</span><span class="sb">`</span><span class="si">${</span><span class="nx">f</span><span class="p">.</span><span class="nx">kind</span><span class="si">}</span><span class="sb">/</span><span class="si">${</span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="si">}</span><span class="sb">`</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">flagHref</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="p">)}&gt;{</span><span class="nx">f</span><span class="p">.</span><span class="nx">target</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">FLAG</span><span class="p">[</span><span class="nx">f</span><span class="p">.</span><span class="nx">kind</span><span class="p">]}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">created</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="nx">f</span><span class="p">.</span><span class="nx">author</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"info"</span><span class="p">&gt;{</span><span class="nx">f</span><span class="p">.</span><span class="nx">comment</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn small"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clear</span><span class="p">(</span><span class="nx">f</span><span class="p">)}&gt;</span>Remove<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.schedule {
-		display: grid;
-		grid-template-columns: 110px minmax(0, 1fr);
-		gap: 8px 14px;
-		align-items: center;
-		padding: 12px;
-		max-width: 760px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">schedule</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">110</span><span class="kt">px</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">);</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">760</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.schedule label {
-		color: var(--muted);
-		font-weight: 500;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">schedule</span><span class="w"> </span><span class="nt">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.row {
-		display: flex;
-		gap: 8px;
-		align-items: center;
-		min-width: 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">row</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.row &gt; :global(.combo) {
-		flex: 1;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">row</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="p">:</span><span class="nd">global</span><span class="o">(</span><span class="p">.</span><span class="nc">combo</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">flex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.short {
-		width: 80px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">short</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">80</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn.small {
-		font-size: 12px;
-		padding: 2px 8px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="p">.</span><span class="nc">small</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.error {
-		color: var(--crit);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

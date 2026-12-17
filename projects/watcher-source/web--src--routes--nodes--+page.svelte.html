@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/nodes/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/nodes/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/nodes/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -314,251 +314,251 @@
 <span class="normal">237</span>
 <span class="normal">238</span>
 <span class="normal">239</span>
-<span class="normal">240</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { api, type JoinToken, type Node } from '#lib/api.ts';
-	import { actions } from '#lib/actions.svelte.ts';
-	import { auth } from '#lib/auth.svelte.ts';
-	import { datetime, since } from '#lib/format.ts';
+<span class="normal">240</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">JoinToken</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Node</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">actions</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/actions.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">auth</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/auth.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="p">,</span><span class="w"> </span><span class="nx">since</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/format.ts'</span><span class="p">;</span>
 
-	let nodes = $state&lt;Node[]&gt;([]);
-	let error = $state&lt;string | null&gt;(null);
-	let loaded = $state(false);
-	let name = $state('');
-	/** The join command just made, to copy to the node's machine. */
-	let join = $state&lt;JoinToken | null&gt;(null);
-	let copied = $state(false);
-	let now = $state(Date.now());
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">nodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Node</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** The join command just made, to copy to the node's machine. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">join</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">JoinToken</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">());</span>
 
-	// Connections come and go: refresh while the page is open.
-	$effect(() =&gt; {
-		void load();
-		const timer = setInterval(() =&gt; {
-			now = Date.now();
-			void load();
-		}, 10_000);
-		return () =&gt; clearInterval(timer);
-	});
+<span class="w">	</span><span class="c1">// Connections come and go: refresh while the page is open.</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setInterval</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">now</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">();</span>
+<span class="w">			</span><span class="ow">void</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="p">},</span><span class="w"> </span><span class="mf">10</span><span class="nx">_000</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearInterval</span><span class="p">(</span><span class="nx">timer</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	async function load() {
-		try {
-			nodes = await api.nodes();
-			error = null;
-		} catch (e) {
-			error = e instanceof Error ? e.message : String(e);
-		}
-		loaded = true;
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">load</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">nodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">nodes</span><span class="p">();</span>
+<span class="w">			</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">loaded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Gets a join command, shows it (that says it worked), reloads. */
-	async function token(f: () =&gt; Promise&lt;JoinToken&gt;): Promise&lt;boolean&gt; {
-		try {
-			join = await f();
-			copied = false;
-			await load();
-			return true;
-		} catch (e) {
-			actions.say(e instanceof Error ? e.message : String(e), true);
-			return false;
-		}
-	}
+<span class="w">	</span><span class="cm">/** Gets a join command, shows it (that says it worked), reloads. */</span>
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">token</span><span class="p">(</span><span class="nx">f</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">JoinToken</span><span class="o">&gt;</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">join</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">f</span><span class="p">();</span>
+<span class="w">			</span><span class="nx">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">actions</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">),</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function add(e: SubmitEvent) {
-		e.preventDefault();
-		const n = name.trim();
-		if (await token(() =&gt; api.addNode(n))) name = '';
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">add</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">SubmitEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">e</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">name</span><span class="p">.</span><span class="nx">trim</span><span class="p">();</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">token</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="nx">n</span><span class="p">)))</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function rejoin(n: Node) {
-		if (confirm(`New join command for ${n.name}? Its current certificate works until it joins again.`))
-			void token(() =&gt; api.nodeToken(n.name));
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">rejoin</span><span class="p">(</span><span class="nx">n</span><span class="o">:</span><span class="w"> </span><span class="kt">Node</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">confirm</span><span class="p">(</span><span class="sb">`New join command for </span><span class="si">${</span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">? Its current certificate works until it joins again.`</span><span class="p">))</span>
+<span class="w">			</span><span class="ow">void</span><span class="w"> </span><span class="nx">token</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">nodeToken</span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="p">));</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function remove(n: Node) {
-		const used = n.hosts.length ? ` ${n.hosts.length} host(s) name it.` : '';
-		if (!confirm(`Remove node ${n.name}? Its certificate stops working and its connection ends.${used}`)) return;
-		try {
-			await api.removeNode(n.name);
-			actions.say(`Node ${n.name} removed`);
-			if (join?.name === n.name) join = null;
-			await load();
-		} catch (e) {
-			actions.say(e instanceof Error ? e.message : String(e), true);
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">remove</span><span class="p">(</span><span class="nx">n</span><span class="o">:</span><span class="w"> </span><span class="kt">Node</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">used</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">hosts</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">` </span><span class="si">${</span><span class="nx">n</span><span class="p">.</span><span class="nx">hosts</span><span class="p">.</span><span class="nx">length</span><span class="si">}</span><span class="sb"> host(s) name it.`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">confirm</span><span class="p">(</span><span class="sb">`Remove node </span><span class="si">${</span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">? Its certificate stops working and its connection ends.</span><span class="si">${</span><span class="nx">used</span><span class="si">}</span><span class="sb">`</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">removeNode</span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">actions</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="sb">`Node </span><span class="si">${</span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb"> removed`</span><span class="p">);</span>
+<span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">join</span><span class="o">?</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="nx">join</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">actions</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">),</span><span class="w"> </span><span class="kc">true</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function copy(text: string) {
-		await navigator.clipboard.writeText(text);
-		copied = true;
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">copy</span><span class="p">(</span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">clipboard</span><span class="p">.</span><span class="nx">writeText</span><span class="p">(</span><span class="nx">text</span><span class="p">);</span>
+<span class="w">		</span><span class="nx">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const STATE = {
-		connected: { label: 'CONNECTED', st: 'ok' },
-		offline: { label: 'OFFLINE', st: 'critical' },
-		new: { label: 'NOT JOINED', st: 'pending' }
-	} as const;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">STATE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">connected</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'CONNECTED'</span><span class="p">,</span><span class="w"> </span><span class="nx">st</span><span class="o">:</span><span class="w"> </span><span class="s1">'ok'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="nx">offline</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'OFFLINE'</span><span class="p">,</span><span class="w"> </span><span class="nx">st</span><span class="o">:</span><span class="w"> </span><span class="s1">'critical'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="ow">new</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'NOT JOINED'</span><span class="p">,</span><span class="w"> </span><span class="nx">st</span><span class="o">:</span><span class="w"> </span><span class="s1">'pending'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
 
-	/** At most this many host names per row. */
-	const HOSTS = 3;
+<span class="w">	</span><span class="cm">/** At most this many host names per row. */</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">HOSTS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3</span><span class="p">;</span>
 
-	let connected = $derived(nodes.filter((n) =&gt; n.state === 'connected').length);
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">connected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">nodes</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">state</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'connected'</span><span class="p">).</span><span class="nx">length</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="content"&gt;
-	&lt;div class="page-head"&gt;
-		&lt;h1&gt;Nodes &lt;span class="muted"&gt;{#if nodes.length}{connected}/{nodes.length} connected{/if}&lt;/span&gt;&lt;/h1&gt;
-	&lt;/div&gt;
-	{#if error}
-		&lt;p class="notice"&gt;{error}&lt;/p&gt;
-	{:else if loaded}
-		{#if auth.admin}
-			&lt;section class="panel"&gt;
-				&lt;div class="panel-title"&gt;Add Node&lt;/div&gt;
-				&lt;div class="body"&gt;
-					{#if join}
-						&lt;div class="created"&gt;
-							&lt;div&gt;
-								Run this on the machine of node {join.name} (works once, until {datetime(join.expires)}):
-							&lt;/div&gt;
-							&lt;div class="command"&gt;
-								&lt;code&gt;{join.command}&lt;/code&gt;
-								&lt;button type="button" class="btn" onclick={() =&gt; copy(join?.command ?? '')}&gt;{copied ? 'Copied' : 'Copy'}&lt;/button&gt;
-							&lt;/div&gt;
-						&lt;/div&gt;
-					{/if}
-					&lt;form class="new" onsubmit={add}&gt;
-						&lt;input placeholder="Name, e.g. site-a" bind:value={name} required maxlength="64" autocomplete="off" aria-label="Name" /&gt;
-						&lt;button type="submit" class="btn primary"&gt;Add&lt;/button&gt;
-					&lt;/form&gt;
-					&lt;p class="muted hint"&gt;Hosts: &lt;code&gt;node = "NAME"&lt;/code&gt;&lt;/p&gt;
-				&lt;/div&gt;
-			&lt;/section&gt;
-		{/if}
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"page-head"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Nodes <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="k">#if</span><span class="w"> </span><span class="nx">nodes</span><span class="p">.</span><span class="nx">length</span><span class="p">}{</span><span class="nx">connected</span><span class="p">}</span>/<span class="p">{</span><span class="nx">nodes</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span> connected<span class="p">{</span><span class="k">/if</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">error</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">loaded</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">admin</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Add Node<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">join</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"created"</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>
+								Run this on the machine of node <span class="p">{</span><span class="nx">join</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span> (works once, until <span class="p">{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">join</span><span class="p">.</span><span class="nx">expires</span><span class="p">)}</span>):
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"command"</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;{</span><span class="nx">join</span><span class="p">.</span><span class="nx">command</span><span class="p">}&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">copy</span><span class="p">(</span><span class="nx">join</span><span class="o">?</span><span class="p">.</span><span class="nx">command</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">)}&gt;{</span><span class="nx">copied</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Copied'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Copy'</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">"new"</span> <span class="na">onsubmit</span><span class="o">=</span><span class="p">{</span><span class="nx">add</span><span class="p">}&gt;</span>
+						<span class="p">&lt;</span><span class="nt">input</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Name, e.g. site-a"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">name</span><span class="p">}</span> <span class="na">required</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">"64"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"off"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Name"</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span><span class="p">&gt;</span>Add<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted hint"</span><span class="p">&gt;</span>Hosts: <span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;</span>node = "NAME"<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-		&lt;section class="panel"&gt;
-			{#if nodes.length === 0}
-				&lt;p class="empty"&gt;No nodes yet.&lt;/p&gt;
-			{:else}
-				&lt;table class="grid"&gt;
-					&lt;thead&gt;
-						&lt;tr&gt;
-							&lt;th&gt;Node&lt;/th&gt;
-							&lt;th&gt;State&lt;/th&gt;
-							&lt;th&gt;Since&lt;/th&gt;
-							&lt;th&gt;Hosts&lt;/th&gt;
-							&lt;th class="hide-narrow"&gt;Machine&lt;/th&gt;
-							&lt;th class="hide-narrow"&gt;Version&lt;/th&gt;
-							{#if auth.admin}&lt;th&gt;&lt;/th&gt;{/if}
-						&lt;/tr&gt;
-					&lt;/thead&gt;
-					&lt;tbody&gt;
-						{#each nodes as n (n.name)}
-							&lt;tr&gt;
-								&lt;td class="nowrap"&gt;{n.name}&lt;/td&gt;
-								&lt;td&gt;&lt;span class="st" data-state={STATE[n.state].st}&gt;{STATE[n.state].label}&lt;/span&gt;&lt;/td&gt;
-								&lt;td class="nowrap"&gt;
-									{#if n.state === 'connected'}
-										{since(n.connected_since, now)}
-									{:else if n.state === 'offline'}
-										&lt;span class="muted"&gt;last seen&lt;/span&gt; {n.last_seen ? datetime(n.last_seen) : 'never'}
-									{:else if n.token_expires}
-										&lt;span class="muted"&gt;token until&lt;/span&gt; {datetime(n.token_expires)}
-									{/if}
-								&lt;/td&gt;
-								&lt;td&gt;
-									{#each n.hosts.slice(0, HOSTS) as h, i (h)}{#if i &gt; 0}{', '}{/if}&lt;a href="/hosts/{encodeURIComponent(h)}"&gt;{h}&lt;/a&gt;{/each}
-									{#if n.hosts.length &gt; HOSTS}&lt;span class="muted"&gt; +{n.hosts.length - HOSTS}&lt;/span&gt;{/if}
-									{#if n.hosts.length === 0}&lt;span class="muted"&gt;—&lt;/span&gt;{/if}
-								&lt;/td&gt;
-								&lt;td class="nowrap hide-narrow"&gt;
-									{n.hostname ?? ''}{#if n.address}{' '}&lt;span class="muted"&gt;{n.address}&lt;/span&gt;{/if}
-								&lt;/td&gt;
-								&lt;td class="hide-narrow"&gt;{n.version ?? ''}&lt;/td&gt;
-								{#if auth.admin}
-									&lt;td class="nowrap actions"&gt;
-										{#if n.joined}
-											&lt;button type="button" class="btn small" onclick={() =&gt; rejoin(n)}&gt;New Join Command&lt;/button&gt;
-										{:else}
-											&lt;button type="button" class="btn small" onclick={() =&gt; token(() =&gt; api.addNode(n.name))}&gt;Join Command&lt;/button&gt;
-										{/if}
-										{#if n.joined || n.token_expires}
-											&lt;button type="button" class="btn small danger" onclick={() =&gt; remove(n)}&gt;Remove&lt;/button&gt;
-										{/if}
-									&lt;/td&gt;
-								{/if}
-							&lt;/tr&gt;
-						{/each}
-					&lt;/tbody&gt;
-				&lt;/table&gt;
-			{/if}
-		&lt;/section&gt;
-	{/if}
-&lt;/div&gt;
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">nodes</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;</span>No nodes yet.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Node<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>State<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Since<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Hosts<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Machine<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Version<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">admin</span><span class="p">}&lt;</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">nodes</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span>
+							<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"st"</span> <span class="na">data-state</span><span class="o">=</span><span class="p">{</span><span class="nx">STATE</span><span class="p">[</span><span class="nx">n</span><span class="p">.</span><span class="nx">state</span><span class="p">].</span><span class="nx">st</span><span class="p">}&gt;{</span><span class="nx">STATE</span><span class="p">[</span><span class="nx">n</span><span class="p">.</span><span class="nx">state</span><span class="p">].</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+									<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">state</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'connected'</span><span class="p">}</span>
+										<span class="p">{</span><span class="nx">since</span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">connected_since</span><span class="p">,</span><span class="w"> </span><span class="nx">now</span><span class="p">)}</span>
+									<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">state</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'offline'</span><span class="p">}</span>
+										<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>last seen<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> <span class="p">{</span><span class="nx">n</span><span class="p">.</span><span class="nx">last_seen</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">datetime</span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">last_seen</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'never'</span><span class="p">}</span>
+									<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">token_expires</span><span class="p">}</span>
+										<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>token until<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> <span class="p">{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">token_expires</span><span class="p">)}</span>
+									<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+								<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">hosts</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">HOSTS</span><span class="p">)</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">h</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">h</span><span class="p">)}{</span><span class="k">#if</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}{</span><span class="s1">', '</span><span class="p">}{</span><span class="k">/if</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/hosts/</span><span class="p">{</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">h</span><span class="p">)}</span><span class="s">"</span><span class="p">&gt;{</span><span class="nx">h</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">/each</span><span class="p">}</span>
+									<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">hosts</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">HOSTS</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span> +<span class="p">{</span><span class="nx">n</span><span class="p">.</span><span class="nx">hosts</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">HOSTS</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+									<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">hosts</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>—<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+								<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;</span>
+									<span class="p">{</span><span class="nx">n</span><span class="p">.</span><span class="nx">hostname</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">}{</span><span class="k">#if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">address</span><span class="p">}{</span><span class="s1">' '</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">n</span><span class="p">.</span><span class="nx">address</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+								<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="nx">n</span><span class="p">.</span><span class="nx">version</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">admin</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap actions"</span><span class="p">&gt;</span>
+										<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">joined</span><span class="p">}</span>
+											<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn small"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">rejoin</span><span class="p">(</span><span class="nx">n</span><span class="p">)}&gt;</span>New Join Command<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+										<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+											<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn small"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">token</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">addNode</span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">name</span><span class="p">))}&gt;</span>Join Command<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+										<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+										<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">joined</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">token_expires</span><span class="p">}</span>
+											<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn small danger"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">remove</span><span class="p">(</span><span class="nx">n</span><span class="p">)}&gt;</span>Remove<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+										<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+									<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.body {
-		padding: 12px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.new {
-		display: flex;
-		gap: 8px;
-		flex-wrap: wrap;
-		align-items: center;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">new</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.new input {
-		flex: 1;
-		min-width: 180px;
-		max-width: 360px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">new</span><span class="w"> </span><span class="nt">input</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">flex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">180</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">360</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.hint {
-		margin: 8px 0 0;
-		font-size: 12px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">hint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.created {
-		margin-bottom: 12px;
-		padding: 10px;
-		border: 1px solid var(--ok);
-		border-radius: var(--radius);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">created</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.command {
-		display: flex;
-		gap: 8px;
-		align-items: center;
-		flex-wrap: wrap;
-		margin: 6px 0 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">command</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.command code {
-		padding: 4px 8px;
-		background: var(--panel-alt);
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		overflow-wrap: anywhere;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">command</span><span class="w"> </span><span class="nt">code</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">overflow-wrap</span><span class="p">:</span><span class="w"> </span><span class="n">anywhere</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.actions {
-		text-align: right;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">actions</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">right</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn.small {
-		font-size: 12px;
-		padding: 2px 8px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="p">.</span><span class="nc">small</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn.danger {
-		color: var(--crit);
-		border-color: var(--crit);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="p">.</span><span class="nc">danger</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

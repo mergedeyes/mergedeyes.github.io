@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/Totals.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/Totals.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/Totals.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -169,106 +169,106 @@
 <span class="normal">92</span>
 <span class="normal">93</span>
 <span class="normal">94</span>
-<span class="normal">95</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- Status totals: one box per state, coloured when a problem count is non-zero. --&gt;
-&lt;script lang="ts"&gt;
-	export interface Total {
-		key: string;
-		label: string;
-		count: number;
-		href: string;
-		/** Colour when non-zero; omit for neutral boxes (totals, OK). */
-		state?: 'ok' | 'warning' | 'critical' | 'unknown' | 'pending';
-	}
+<span class="normal">95</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- Status totals: one box per state, coloured when a problem count is non-zero. --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">export</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nx">Total</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Colour when non-zero; omit for neutral boxes (totals, OK). */</span>
+<span class="w">		</span><span class="nx">state</span><span class="o">?:</span><span class="w"> </span><span class="s1">'ok'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'warning'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'critical'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'unknown'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'pending'</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { title, items }: { title: string; items: Total[] } = $props();
-	import { count } from './format.ts';
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">title</span><span class="p">,</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">title</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">items</span><span class="o">:</span><span class="w"> </span><span class="kt">Total</span><span class="p">[]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="totals panel"&gt;
-	&lt;div class="panel-title"&gt;{title}&lt;/div&gt;
-	&lt;div class="boxes"&gt;
-		{#each items as t (t.key)}
-			&lt;a class="box" href={t.href} data-state={t.count &gt; 0 ? t.state : undefined}&gt;
-				&lt;span class="count"&gt;{count(t.count)}&lt;/span&gt;
-				&lt;span class="label"&gt;{t.label}&lt;/span&gt;
-			&lt;/a&gt;
-		{/each}
-	&lt;/div&gt;
-&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"totals panel"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;{</span><span class="nx">title</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"boxes"</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">items</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">key</span><span class="p">)}</span>
+			<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"box"</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">t</span><span class="p">.</span><span class="nx">href</span><span class="p">}</span> <span class="na">data-state</span><span class="o">=</span><span class="p">{</span><span class="nx">t</span><span class="p">.</span><span class="nx">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">t.state</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">undefined</span><span class="p">}&gt;</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"count"</span><span class="p">&gt;{</span><span class="nx">count</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">count</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"label"</span><span class="p">&gt;{</span><span class="nx">t</span><span class="p">.</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.boxes {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">boxes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="kc">auto</span><span class="nv">-fit</span><span class="p">,</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">96</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">));</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.box {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		padding: 10px 6px;
-		color: var(--text);
-		border-right: 1px solid var(--line);
-		text-decoration: none;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-direction</span><span class="p">:</span><span class="w"> </span><span class="kc">column</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-right</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.box:last-child {
-		border-right: 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="p">:</span><span class="nd">last-child</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border-right</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.box:hover {
-		background: var(--panel-alt);
-		text-decoration: none;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.count {
-		font-size: 22px;
-		font-weight: 600;
-		line-height: 1.2;
-		font-variant-numeric: tabular-nums;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">count</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">22</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.2</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-variant-numeric</span><span class="p">:</span><span class="w"> </span><span class="n">tabular-nums</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.label {
-		font-size: 11px;
-		font-weight: 600;
-		color: var(--muted);
-		text-transform: uppercase;
-		letter-spacing: 0.03em;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">text-transform</span><span class="p">:</span><span class="w"> </span><span class="kc">uppercase</span><span class="p">;</span>
+<span class="w">		</span><span class="k">letter-spacing</span><span class="p">:</span><span class="w"> </span><span class="mf">0.03</span><span class="kt">em</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.box[data-state='ok'] .count {
-		color: var(--ok);
-	}
-	.box[data-state='warning'] {
-		background: var(--warn);
-	}
-	.box[data-state='critical'] {
-		background: var(--crit);
-	}
-	.box[data-state='unknown'] {
-		background: var(--unknown);
-	}
-	.box[data-state='warning'] .count,
-	.box[data-state='warning'] .label {
-		color: var(--on-warn);
-	}
-	.box[data-state='critical'] .count,
-	.box[data-state='critical'] .label,
-	.box[data-state='unknown'] .count,
-	.box[data-state='unknown'] .label {
-		color: #fff;
-	}
-	.box[data-state='warning']:hover,
-	.box[data-state='critical']:hover,
-	.box[data-state='unknown']:hover {
-		filter: brightness(1.05);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'ok'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">count</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'warning'</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--warn</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'critical'</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'unknown'</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--unknown</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'warning'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">count</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'warning'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--on-warn</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'critical'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">count</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'critical'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">label</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'unknown'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">count</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'unknown'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">label</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#fff</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'warning'</span><span class="o">]</span><span class="p">:</span><span class="nd">hover</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'critical'</span><span class="o">]</span><span class="p">:</span><span class="nd">hover</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">box</span><span class="o">[</span><span class="nt">data-state</span><span class="o">=</span><span class="s1">'unknown'</span><span class="o">]</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">filter</span><span class="p">:</span><span class="w"> </span><span class="nb">brightness</span><span class="p">(</span><span class="mf">1.05</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

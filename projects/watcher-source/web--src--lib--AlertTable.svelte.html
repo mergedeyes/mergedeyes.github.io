@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/AlertTable.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/AlertTable.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/AlertTable.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -156,93 +156,93 @@
 <span class="normal">79</span>
 <span class="normal">80</span>
 <span class="normal">81</span>
-<span class="normal">82</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- Alert history: state changes, flapping, acknowledgements and downtimes, newest first. --&gt;
-&lt;script lang="ts"&gt;
-	import { hostHref, serviceHref, type StateEvent } from './api.ts';
-	import { datetime } from './format.ts';
-	import Status from './Status.svelte';
+<span class="normal">82</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- Alert history: state changes, flapping, acknowledgements and downtimes, newest first. --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">hostHref</span><span class="p">,</span><span class="w"> </span><span class="nx">serviceHref</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">StateEvent</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./Status.svelte'</span><span class="p">;</span>
 
-	interface Props {
-		events: StateEvent[];
-		showHost?: boolean;
-		showService?: boolean;
-		/** The Alert column: HOST, SERVICE, FLAPPING, ACK or DOWNTIME. */
-		showKind?: boolean;
-		empty?: string;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">events</span><span class="o">:</span><span class="w"> </span><span class="kt">StateEvent</span><span class="p">[];</span>
+<span class="w">		</span><span class="nx">showHost?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">showService?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** The Alert column: HOST, SERVICE, FLAPPING, ACK or DOWNTIME. */</span>
+<span class="w">		</span><span class="nx">showKind?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">empty?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { events, showHost = false, showService = false, showKind = false, empty = 'No alerts.' }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">events</span><span class="p">,</span><span class="w"> </span><span class="nx">showHost</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nx">showService</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nx">showKind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nx">empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'No alerts.'</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	const KIND = {
-		service: 'SERVICE',
-		host: 'HOST',
-		flap_start: 'FLAPPING',
-		flap_stop: 'FLAPPING',
-		ack: 'ACK',
-		downtime_start: 'DOWNTIME',
-		downtime_end: 'DOWNTIME'
-	} as const;
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">KIND</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="s1">'SERVICE'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="s1">'HOST'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">flap_start</span><span class="o">:</span><span class="w"> </span><span class="s1">'FLAPPING'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">flap_stop</span><span class="o">:</span><span class="w"> </span><span class="s1">'FLAPPING'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">ack</span><span class="o">:</span><span class="w"> </span><span class="s1">'ACK'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">downtime_start</span><span class="o">:</span><span class="w"> </span><span class="s1">'DOWNTIME'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">downtime_end</span><span class="o">:</span><span class="w"> </span><span class="s1">'DOWNTIME'</span>
+<span class="w">	</span><span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-{#if events.length === 0}
-	&lt;div class="empty"&gt;{empty}&lt;/div&gt;
-{:else}
-	&lt;table class="grid"&gt;
-		&lt;thead&gt;
-			&lt;tr&gt;
-				&lt;th&gt;Time&lt;/th&gt;
-				{#if showKind}&lt;th&gt;Alert&lt;/th&gt;{/if}
-				{#if showHost}&lt;th&gt;Host&lt;/th&gt;{/if}
-				{#if showService}&lt;th&gt;Service&lt;/th&gt;{/if}
-				&lt;th&gt;Status&lt;/th&gt;
-				&lt;th class="hide-narrow"&gt;State Type&lt;/th&gt;
-				&lt;th&gt;Status Information&lt;/th&gt;
-			&lt;/tr&gt;
-		&lt;/thead&gt;
-		&lt;tbody&gt;
-			{#each events as e, i (i)}
-				&lt;tr&gt;
-					&lt;td class="nowrap"&gt;{datetime(e.ts)}&lt;/td&gt;
-					{#if showKind}&lt;td class="nowrap"&gt;{KIND[e.kind]}&lt;/td&gt;{/if}
-					{#if showHost}&lt;td class="nowrap"&gt;&lt;a href={hostHref(e.host)}&gt;{e.host}&lt;/a&gt;&lt;/td&gt;{/if}
-					{#if showService}
-						&lt;td class="nowrap"&gt;
-							{#if e.kind === 'host'}&lt;span class="muted"&gt;{e.service}&lt;/span&gt;{:else if e.service}&lt;a href={serviceHref(e.host, e.service)}&gt;{e.title ?? e.service}&lt;/a&gt;{/if}
-						&lt;/td&gt;
-					{/if}
-					&lt;td class="nowrap"&gt;
-						{#if e.kind === 'flap_start'}
-							&lt;span class="tag flap"&gt;STARTED&lt;/span&gt;
-						{:else if e.kind === 'flap_stop'}
-							&lt;span class="tag"&gt;STOPPED&lt;/span&gt;
-						{:else if e.kind === 'ack'}
-							&lt;span class="tag ack"&gt;ACKNOWLEDGED&lt;/span&gt;
-						{:else if e.kind === 'downtime_start'}
-							&lt;span class="tag downtime"&gt;DOWNTIME START&lt;/span&gt;
-						{:else if e.kind === 'downtime_end'}
-							&lt;span class="tag"&gt;DOWNTIME END&lt;/span&gt;
-						{:else}
-							&lt;Status state={e.to_state} /&gt;
-						{/if}
-					&lt;/td&gt;
-					&lt;td class="hide-narrow"&gt;{e.kind === 'service' || e.kind === 'host' ? e.state_type.toUpperCase() : ''}&lt;/td&gt;
-					&lt;td class="info"&gt;{e.output}&lt;/td&gt;
-				&lt;/tr&gt;
-			{/each}
-		&lt;/tbody&gt;
-	&lt;/table&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">events</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;{</span><span class="nx">empty</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Time<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">showKind</span><span class="p">}&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Alert<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">showHost</span><span class="p">}&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Host<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">showService</span><span class="p">}&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Service<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>State Type<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status Information<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">events</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">e</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+				<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">ts</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">showKind</span><span class="p">}&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">KIND</span><span class="p">[</span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="p">]}&lt;/</span><span class="nt">td</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">showHost</span><span class="p">}&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">hostHref</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">host</span><span class="p">)}&gt;{</span><span class="nx">e</span><span class="p">.</span><span class="nx">host</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">showService</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">e</span><span class="p">.</span><span class="nx">service</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">service</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">serviceHref</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">service</span><span class="p">)}&gt;{</span><span class="nx">e</span><span class="p">.</span><span class="nx">title</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">service</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'flap_start'</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag flap"</span><span class="p">&gt;</span>STARTED<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'flap_stop'</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span><span class="p">&gt;</span>STOPPED<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'ack'</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag ack"</span><span class="p">&gt;</span>ACKNOWLEDGED<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'downtime_start'</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag downtime"</span><span class="p">&gt;</span>DOWNTIME START<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'downtime_end'</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span><span class="p">&gt;</span>DOWNTIME END<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">Status</span> <span class="na">state</span><span class="o">=</span><span class="p">{</span><span class="nx">e</span><span class="p">.</span><span class="nx">to_state</span><span class="p">}</span> <span class="p">/&gt;</span>
+						<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'service'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">state_type</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"info"</span><span class="p">&gt;{</span><span class="nx">e</span><span class="p">.</span><span class="nx">output</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;style&gt;
-	.tag.flap {
-		margin-left: 0;
-	}
-&lt;/style&gt;
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">tag</span><span class="p">.</span><span class="nc">flap</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

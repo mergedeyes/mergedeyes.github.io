@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/EditMenu.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/EditMenu.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/EditMenu.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -166,103 +166,103 @@
 <span class="normal">89</span>
 <span class="normal">90</span>
 <span class="normal">91</span>
-<span class="normal">92</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- "Edit Config" on status pages: one link, or a menu when an object is defined in several places. Also "Add Host" with its kinds. --&gt;
-&lt;script module lang="ts"&gt;
-	export interface EditTarget {
-		label: string;
-		href: string;
-		/** What editing there changes, e.g. "all hosts in the group". */
-		hint?: string;
-	}
-&lt;/script&gt;
+<span class="normal">92</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- "Edit Config" on status pages: one link, or a menu when an object is defined in several places. Also "Add Host" with its kinds. --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">module</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">export</span><span class="w"> </span><span class="kd">interface</span><span class="w"> </span><span class="nx">EditTarget</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** What editing there changes, e.g. "all hosts in the group". */</span>
+<span class="w">		</span><span class="nx">hint?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;script lang="ts"&gt;
-	let { targets, label = 'Edit Config', primary = false }: { targets: EditTarget[]; label?: string; primary?: boolean } = $props();
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">targets</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Edit Config'</span><span class="p">,</span><span class="w"> </span><span class="nx">primary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">targets</span><span class="o">:</span><span class="w"> </span><span class="kt">EditTarget</span><span class="p">[];</span><span class="w"> </span><span class="nx">label?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">primary?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let open = $state(false);
-	let root = $state&lt;HTMLElement&gt;();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">root</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">HTMLElement</span><span class="o">&gt;</span><span class="p">();</span>
 
-	function onclick(e: MouseEvent) {
-		if (open &amp;&amp; !root?.contains(e.target as Node)) open = false;
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">onclick</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">MouseEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">root</span><span class="o">?</span><span class="p">.</span><span class="nx">contains</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">target</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Node</span><span class="p">))</span><span class="w"> </span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function onkeydown(e: KeyboardEvent) {
-		if (open &amp;&amp; e.key === 'Escape') open = false;
-	}
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">onkeydown</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">KeyboardEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">key</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'Escape'</span><span class="p">)</span><span class="w"> </span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;svelte:window {onclick} {onkeydown} /&gt;
+<span class="p">&lt;</span><span class="nt">svelte:window</span> <span class="p">{</span><span class="nx">onclick</span><span class="p">}</span> <span class="p">{</span><span class="nx">onkeydown</span><span class="p">}</span> <span class="p">/&gt;</span>
 
-{#if targets.length === 1}
-	&lt;a class="btn" class:primary href={targets[0]!.href}&gt;{label}&lt;/a&gt;
-{:else if targets.length &gt; 1}
-	&lt;span class="menu" bind:this={root}&gt;
-		&lt;button type="button" class="btn" class:primary aria-haspopup="menu" aria-expanded={open} onclick={() =&gt; (open = !open)}&gt;{label} ▾&lt;/button&gt;
-		{#if open}
-			&lt;ul role="menu"&gt;
-				{#each targets as t (t.href)}
-					&lt;li role="none"&gt;
-						&lt;a role="menuitem" href={t.href} onclick={() =&gt; (open = false)}&gt;
-							&lt;span&gt;{t.label}&lt;/span&gt;
-							{#if t.hint}&lt;span class="hint"&gt;{t.hint}&lt;/span&gt;{/if}
-						&lt;/a&gt;
-					&lt;/li&gt;
-				{/each}
-			&lt;/ul&gt;
-		{/if}
-	&lt;/span&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">1</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">class:primary</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">targets</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="o">!</span><span class="p">.</span><span class="nx">href</span><span class="p">}&gt;{</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">1</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"menu"</span> <span class="na">bind:this</span><span class="o">=</span><span class="p">{</span><span class="nx">root</span><span class="p">}&gt;</span>
+		<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">class:primary</span> <span class="na">aria-haspopup</span><span class="o">=</span><span class="s">"menu"</span> <span class="na">aria-expanded</span><span class="o">=</span><span class="p">{</span><span class="nx">open</span><span class="p">}</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="nx">open</span><span class="p">)}&gt;{</span><span class="nx">label</span><span class="p">}</span> ▾<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">open</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">ul</span> <span class="na">role</span><span class="o">=</span><span class="s">"menu"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">targets</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">href</span><span class="p">)}</span>
+					<span class="p">&lt;</span><span class="nt">li</span> <span class="na">role</span><span class="o">=</span><span class="s">"none"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">a</span> <span class="na">role</span><span class="o">=</span><span class="s">"menuitem"</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">t</span><span class="p">.</span><span class="nx">href</span><span class="p">}</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">open</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">)}&gt;</span>
+							<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;{</span><span class="nx">t</span><span class="p">.</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">hint</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"hint"</span><span class="p">&gt;{</span><span class="nx">t</span><span class="p">.</span><span class="nx">hint</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;style&gt;
-	.menu {
-		position: relative;
-		display: inline-block;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">menu</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">relative</span><span class="p">;</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	ul {
-		position: absolute;
-		right: 0;
-		top: calc(100% + 2px);
-		z-index: 30;
-		min-width: 260px;
-		margin: 0;
-		padding: 2px 0;
-		list-style: none;
-		background: var(--panel);
-		border: 1px solid var(--line);
-		border-radius: 3px;
-		box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
-	}
+<span class="w">	</span><span class="nt">ul</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">position</span><span class="p">:</span><span class="w"> </span><span class="kc">absolute</span><span class="p">;</span>
+<span class="w">		</span><span class="k">right</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">top</span><span class="p">:</span><span class="w"> </span><span class="nb">calc</span><span class="p">(</span><span class="mi">100</span><span class="kt">%</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="p">);</span>
+<span class="w">		</span><span class="k">z-index</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">260</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.15</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	a[role='menuitem'] {
-		display: flex;
-		justify-content: space-between;
-		gap: 12px;
-		padding: 6px 10px;
-		color: var(--text);
-		text-decoration: none;
-		font-size: 13px;
-	}
+<span class="w">	</span><span class="nt">a</span><span class="o">[</span><span class="nt">role</span><span class="o">=</span><span class="s1">'menuitem'</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">space-between</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">		</span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">13</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	a[role='menuitem']:hover {
-		background: color-mix(in srgb, var(--link) 14%, transparent);
-	}
+<span class="w">	</span><span class="nt">a</span><span class="o">[</span><span class="nt">role</span><span class="o">=</span><span class="s1">'menuitem'</span><span class="o">]</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">color-mix</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="n">srgb</span><span class="p">,</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">)</span><span class="w"> </span><span class="mi">14</span><span class="kt">%</span><span class="p">,</span><span class="w"> </span><span class="kc">transparent</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	a[role='menuitem'] &gt; span:first-child {
-		white-space: nowrap;
-	}
+<span class="w">	</span><span class="nt">a</span><span class="o">[</span><span class="nt">role</span><span class="o">=</span><span class="s1">'menuitem'</span><span class="o">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nt">span</span><span class="p">:</span><span class="nd">first-child</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">white-space</span><span class="p">:</span><span class="w"> </span><span class="kc">nowrap</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.hint {
-		color: var(--muted);
-		font-size: 11px;
-		white-space: nowrap;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">hint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">white-space</span><span class="p">:</span><span class="w"> </span><span class="kc">nowrap</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

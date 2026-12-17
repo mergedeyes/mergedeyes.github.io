@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/services/[host]/[service]/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/services/[host]/[service]/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/services/[host]/[service]/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -315,252 +315,252 @@
 <span class="normal">238</span>
 <span class="normal">239</span>
 <span class="normal">240</span>
-<span class="normal">241</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { page } from '$app/state';
-	import { api, ApiError, HISTORY_DELAY, hostHref, type SentNotification, type ServiceDetail, type StateEvent } from '#lib/api.ts';
-	import AlertTable from '#lib/AlertTable.svelte';
-	import NotificationTable from '#lib/NotificationTable.svelte';
-	import { auth } from '#lib/auth.svelte.ts';
-	import { editHref } from '#lib/config.svelte.ts';
-	import ConfigTree from '#lib/ConfigTree.svelte';
-	import EditMenu, { type EditTarget } from '#lib/EditMenu.svelte';
-	import Commands from '#lib/Commands.svelte';
-	import Flags from '#lib/Flags.svelte';
-	import Graphs from '#lib/Graphs.svelte';
-	import { datetime, duration, formatThreshold, formatValue, seriesName, since } from '#lib/format.ts';
-	import Status from '#lib/Status.svelte';
-	import { live } from '#lib/live.svelte.ts';
+<span class="normal">241</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'$app/state'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">ApiError</span><span class="p">,</span><span class="w"> </span><span class="nx">HISTORY_DELAY</span><span class="p">,</span><span class="w"> </span><span class="nx">hostHref</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">SentNotification</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">ServiceDetail</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">StateEvent</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">AlertTable</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/AlertTable.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">NotificationTable</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/NotificationTable.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">auth</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/auth.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">editHref</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/config.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">ConfigTree</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/ConfigTree.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">EditMenu</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">EditTarget</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/EditMenu.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Commands</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Commands.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Flags</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Flags.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Graphs</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Graphs.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="p">,</span><span class="w"> </span><span class="nx">duration</span><span class="p">,</span><span class="w"> </span><span class="nx">formatThreshold</span><span class="p">,</span><span class="w"> </span><span class="nx">formatValue</span><span class="p">,</span><span class="w"> </span><span class="nx">seriesName</span><span class="p">,</span><span class="w"> </span><span class="nx">since</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Status.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/live.svelte.ts'</span><span class="p">;</span>
 
-	let host = $derived(page.params.host ?? '');
-	let name = $derived(page.params.service ?? '');
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">params</span><span class="p">.</span><span class="nx">host</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">page</span><span class="p">.</span><span class="nx">params</span><span class="p">.</span><span class="nx">service</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">);</span>
 
-	let detail = $state&lt;ServiceDetail | null&gt;(null);
-	let missing = $state(false);
-	let events = $state&lt;StateEvent[]&gt;([]);
-	let notifications = $state&lt;SentNotification[]&gt;([]);
-	/** Set when the hub has no database: there is no history to show. */
-	let noHistory = $state(false);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">detail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">ServiceDetail</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">StateEvent</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">notifications</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">SentNotification</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="cm">/** Set when the hub has no database: there is no history to show. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">noHistory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
 
-	/** Where the service can be edited: the service, the host (override or one-off service), its check. */
-	function editTargets(d: ServiceDetail): EditTarget[] {
-		const focus = (s: string) =&gt; `&amp;focus=${encodeURIComponent(s)}`;
-		const out: EditTarget[] = [];
-		if (d.check.service)
-			out.push({ label: `Service ${d.check.service}`, href: editHref('services', d.check.service), hint: 'all hosts with it' });
-		out.push({
-			label: `Host ${d.host}`,
-			href: editHref('hosts', d.host) + focus(d.service),
-			hint: d.check.service ? 'override on this host' : 'service on this host'
-		});
-		if (d.check.name) out.push({ label: `Check ${d.check.name}`, href: editHref('checks', d.check.name), hint: 'command, thresholds' });
-		return out;
-	}
+<span class="w">	</span><span class="cm">/** Where the service can be edited: the service, the host (override or one-off service), its check. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">editTargets</span><span class="p">(</span><span class="nx">d</span><span class="o">:</span><span class="w"> </span><span class="kt">ServiceDetail</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">EditTarget</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">focus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">s</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`&amp;focus=</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">s</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">out</span><span class="o">:</span><span class="w"> </span><span class="kt">EditTarget</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">service</span><span class="p">)</span>
+<span class="w">			</span><span class="nx">out</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="sb">`Service </span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">service</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">editHref</span><span class="p">(</span><span class="s1">'services'</span><span class="p">,</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">service</span><span class="p">),</span><span class="w"> </span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="s1">'all hosts with it'</span><span class="w"> </span><span class="p">});</span>
+<span class="w">		</span><span class="nx">out</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span>
+<span class="w">			</span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="sb">`Host </span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">host</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">editHref</span><span class="p">(</span><span class="s1">'hosts'</span><span class="p">,</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">host</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">focus</span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">service</span><span class="p">),</span>
+<span class="w">			</span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="kt">d.check.service</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'override on this host'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'service on this host'</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">d</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="nx">out</span><span class="p">.</span><span class="nx">push</span><span class="p">({</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="sb">`Check </span><span class="si">${</span><span class="nx">d</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">`</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">editHref</span><span class="p">(</span><span class="s1">'checks'</span><span class="p">,</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">name</span><span class="p">),</span><span class="w"> </span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="s1">'command, thresholds'</span><span class="w"> </span><span class="p">});</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">out</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	// Refetch whenever a new result for this service arrives, and after
-	// commands (the server then sends a reload).
-	let lastCheck = $state&lt;string | null&gt;(null);
-	$effect(() =&gt; live.watch({ services: [`${host}/${name}`] }, (v) =&gt; (lastCheck = v.last_check)));
+<span class="w">	</span><span class="c1">// Refetch whenever a new result for this service arrives, and after</span>
+<span class="w">	</span><span class="c1">// commands (the server then sends a reload).</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">lastCheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">watch</span><span class="p">({</span><span class="w"> </span><span class="nx">services</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="sb">`</span><span class="si">${</span><span class="nx">host</span><span class="si">}</span><span class="sb">/</span><span class="si">${</span><span class="nx">name</span><span class="si">}</span><span class="sb">`</span><span class="p">]</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">(</span><span class="nx">v</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">lastCheck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">last_check</span><span class="p">)));</span>
 
-	$effect(() =&gt; {
-		const [h, s, _, __] = [host, name, lastCheck, live.reloads];
-		api.service(h, s).then(
-			(d) =&gt; {
-				detail = d;
-				missing = false;
-			},
-			(e) =&gt; {
-				if (e instanceof ApiError &amp;&amp; e.status === 404) missing = true;
-			}
-		);
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">h</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="nx">__</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">lastCheck</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">reloads</span><span class="p">];</span>
+<span class="w">		</span><span class="nx">api</span><span class="p">.</span><span class="nx">service</span><span class="p">(</span><span class="nx">h</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">d</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="nx">detail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">d</span><span class="p">;</span>
+<span class="w">				</span><span class="nx">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">			</span><span class="p">},</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">404</span><span class="p">)</span><span class="w"> </span><span class="nx">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">			</span><span class="p">}</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// History reaches the database about a second after a result: fetch
-	// now and again once it is written.
-	$effect(() =&gt; {
-		const [h, s, _] = [host, name, lastCheck];
-		const load = () =&gt; {
-			api.events({ host: h, service: s, type: 'service,flapping', limit: 20 }).then(
-				(ev) =&gt; (events = ev),
-				(e) =&gt; (noHistory = e instanceof ApiError &amp;&amp; e.noDatabase)
-			);
-			api.notifications({ host: h, service: s, limit: 20 }).then(
-				(list) =&gt; (notifications = list),
-				() =&gt; {}
-			);
-		};
-		load();
-		const later = setTimeout(load, HISTORY_DELAY);
-		return () =&gt; clearTimeout(later);
-	});
-&lt;/script&gt;
+<span class="w">	</span><span class="c1">// History reaches the database about a second after a result: fetch</span>
+<span class="w">	</span><span class="c1">// now and again once it is written.</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">h</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="nx">host</span><span class="p">,</span><span class="w"> </span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">lastCheck</span><span class="p">];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">load</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">api</span><span class="p">.</span><span class="nx">events</span><span class="p">({</span><span class="w"> </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">h</span><span class="p">,</span><span class="w"> </span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">s</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="o">:</span><span class="w"> </span><span class="s1">'service,flapping'</span><span class="p">,</span><span class="w"> </span><span class="nx">limit</span><span class="o">:</span><span class="w"> </span><span class="kt">20</span><span class="w"> </span><span class="p">}).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">				</span><span class="p">(</span><span class="nx">ev</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ev</span><span class="p">),</span>
+<span class="w">				</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">noHistory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">noDatabase</span><span class="p">)</span>
+<span class="w">			</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">api</span><span class="p">.</span><span class="nx">notifications</span><span class="p">({</span><span class="w"> </span><span class="nx">host</span><span class="o">:</span><span class="w"> </span><span class="kt">h</span><span class="p">,</span><span class="w"> </span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">s</span><span class="p">,</span><span class="w"> </span><span class="nx">limit</span><span class="o">:</span><span class="w"> </span><span class="kt">20</span><span class="w"> </span><span class="p">}).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">				</span><span class="p">(</span><span class="nx">list</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">notifications</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">list</span><span class="p">),</span>
+<span class="w">				</span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">			</span><span class="p">);</span>
+<span class="w">		</span><span class="p">};</span>
+<span class="w">		</span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">later</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(</span><span class="nx">load</span><span class="p">,</span><span class="w"> </span><span class="nx">HISTORY_DELAY</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">later</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;!-- Evaluated threshold, marked `cfg` if it isn't the plugin's; a plugin
-     threshold that wasn't evaluated is shown muted. --&gt;
-{#snippet threshold(evaluated: string | undefined, plugin: string | undefined, unit: string | undefined)}
-	{#if evaluated}
-		{formatThreshold(evaluated, unit)}
-		{#if evaluated !== plugin}&lt;span class="tag" title="From config"&gt;cfg&lt;/span&gt;{/if}
-	{/if}
-	{#if plugin &amp;&amp; evaluated !== plugin}
-		&lt;span class="muted" title="From plugin, not evaluated"&gt;{formatThreshold(plugin, unit)}&lt;/span&gt;
-	{/if}
-{/snippet}
+<span class="cm">&lt;!-- Evaluated threshold, marked `cfg` if it isn't the plugin's; a plugin</span>
+<span class="cm">     threshold that wasn't evaluated is shown muted. --&gt;</span>
+<span class="p">{</span><span class="k">#snippet</span><span class="w"> </span><span class="nx">threshold</span><span class="p">(</span><span class="nx">evaluated</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="nx">plugin</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="nx">unit</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="p">)}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">evaluated</span><span class="p">}</span>
+		<span class="p">{</span><span class="nx">formatThreshold</span><span class="p">(</span><span class="nx">evaluated</span><span class="p">,</span><span class="w"> </span><span class="nx">unit</span><span class="p">)}</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">evaluated</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">plugin</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span> <span class="na">title</span><span class="o">=</span><span class="s">"From config"</span><span class="p">&gt;</span>cfg<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">plugin</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">evaluated</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">plugin</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span> <span class="na">title</span><span class="o">=</span><span class="s">"From plugin, not evaluated"</span><span class="p">&gt;{</span><span class="nx">formatThreshold</span><span class="p">(</span><span class="nx">plugin</span><span class="p">,</span><span class="w"> </span><span class="nx">unit</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">{</span><span class="k">/snippet</span><span class="p">}</span>
 
-&lt;div class="content"&gt;
-	{#if missing}
-		&lt;p class="notice"&gt;Service not found: {host}/{name}&lt;/p&gt;
-	{:else if !detail}
-		&lt;p class="notice"&gt;Loading…&lt;/p&gt;
-	{:else}
-		&lt;div class="page-head"&gt;
-			&lt;h1 title={detail.title ? detail.service : undefined}&gt;{detail.title ?? detail.service} &lt;span class="muted"&gt;on &lt;a href={hostHref(host)}&gt;{host}&lt;/a&gt;&lt;/span&gt;&lt;/h1&gt;
-			{#if auth.admin}
-				&lt;span class="head-actions"&gt;
-					&lt;EditMenu targets={editTargets(detail)} /&gt;
-					&lt;ConfigTree kind="service" name="{host}/{name}" /&gt;
-				&lt;/span&gt;
-			{/if}
-		&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">missing</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Service not found: <span class="p">{</span><span class="nx">host</span><span class="p">}</span>/<span class="p">{</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="nx">detail</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Loading…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"page-head"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">h1</span> <span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">title</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">detail.service</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">undefined</span><span class="p">}&gt;{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">title</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">service</span><span class="p">}</span> <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>on <span class="p">&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">hostHref</span><span class="p">(</span><span class="nx">host</span><span class="p">)}&gt;{</span><span class="nx">host</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">admin</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"head-actions"</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">EditMenu</span> <span class="na">targets</span><span class="o">=</span><span class="p">{</span><span class="nx">editTargets</span><span class="p">(</span><span class="nx">detail</span><span class="p">)}</span> <span class="p">/&gt;</span>
+					<span class="p">&lt;</span><span class="nt">ConfigTree</span> <span class="na">kind</span><span class="o">=</span><span class="s">"service"</span> <span class="na">name</span><span class="o">=</span><span class="s">"</span><span class="p">{</span><span class="nx">host</span><span class="p">}</span><span class="s">/</span><span class="p">{</span><span class="nx">name</span><span class="p">}</span><span class="s">"</span> <span class="p">/&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-		&lt;section class="panel"&gt;
-			&lt;div class="panel-title"&gt;Service State Information&lt;/div&gt;
-			&lt;table class="grid kv"&gt;
-				&lt;tbody&gt;
-					&lt;tr&gt;
-						&lt;th&gt;Current Status&lt;/th&gt;
-						&lt;td&gt;
-							&lt;Status state={detail.state} /&gt;
-							{#if detail.last_change}&lt;span class="muted"&gt;&amp;nbsp;for {since(detail.last_change, live.now)}&lt;/span&gt;{/if}
-							{#if detail.flapping}&lt;span class="tag flap"&gt;FLAPPING&lt;/span&gt;{/if}
-							&lt;Flags v={detail} /&gt;
-						&lt;/td&gt;
-					&lt;/tr&gt;
-					&lt;tr&gt;&lt;th&gt;Status Information&lt;/th&gt;&lt;td class="info pre"&gt;{detail.output}{detail.long_output ? `\n${detail.long_output}` : ''}&lt;/td&gt;&lt;/tr&gt;
-					&lt;tr&gt;
-						&lt;th&gt;Current Attempt&lt;/th&gt;
-						&lt;td&gt;
-							{#if detail.attempt !== null}{detail.attempt}/{detail.max_attempts} ({detail.state_type?.toUpperCase()} state){:else}–{/if}
-						&lt;/td&gt;
-					&lt;/tr&gt;
-					&lt;tr&gt;&lt;th&gt;Last Check Time&lt;/th&gt;&lt;td&gt;{datetime(detail.last_check) || '–'}&lt;/td&gt;&lt;/tr&gt;
-					&lt;tr&gt;&lt;th&gt;Check Type&lt;/th&gt;&lt;td&gt;{detail.passive ? 'PASSIVE' : 'ACTIVE'}&lt;/td&gt;&lt;/tr&gt;
-					{#if detail.duration_ms !== null}
-						&lt;tr&gt;&lt;th&gt;Check Duration&lt;/th&gt;&lt;td&gt;{formatValue(detail.duration_ms / 1000, 's')}&lt;/td&gt;&lt;/tr&gt;
-					{/if}
-					&lt;tr&gt;&lt;th&gt;Last State Change&lt;/th&gt;&lt;td&gt;{datetime(detail.last_hard_change) || '–'}&lt;/td&gt;&lt;/tr&gt;
-					&lt;tr&gt;
-						&lt;th&gt;Flap Detection&lt;/th&gt;
-						&lt;td&gt;
-							{#if detail.check.flap_high === null}
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Service State Information<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid kv"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Current Status<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">Status</span> <span class="na">state</span><span class="o">=</span><span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="p">/&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">last_change</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span><span class="ni">&amp;nbsp;</span>for <span class="p">{</span><span class="nx">since</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">last_change</span><span class="p">,</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">now</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">flapping</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag flap"</span><span class="p">&gt;</span>FLAPPING<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">Flags</span> <span class="na">v</span><span class="o">=</span><span class="p">{</span><span class="nx">detail</span><span class="p">}</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status Information<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"info pre"</span><span class="p">&gt;{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">output</span><span class="p">}{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">long_output</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`\n</span><span class="si">${</span><span class="nx">detail</span><span class="p">.</span><span class="nx">long_output</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Current Attempt<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">attempt</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">}{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">attempt</span><span class="p">}</span>/<span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">max_attempts</span><span class="p">}</span> (<span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">state_type</span><span class="o">?</span><span class="p">.</span><span class="nx">toUpperCase</span><span class="p">()}</span> state)<span class="p">{</span><span class="k">:else</span><span class="p">}</span>–<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Last Check Time<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">last_check</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'–'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Check Type<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">passive</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'PASSIVE'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'ACTIVE'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">duration_ms</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Check Duration<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">formatValue</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">duration_ms</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000</span><span class="p">,</span><span class="w"> </span><span class="s1">'s'</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Last State Change<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">last_hard_change</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'–'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Flap Detection<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">flap_high</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
 								off
-							{:else}
-								{detail.flapping ? 'FLAPPING' : 'not flapping'}, {(detail.percent_change ?? 0).toFixed(1)}% state change
-								&lt;span class="muted"&gt;(start {detail.check.flap_high}%, stop {detail.check.flap_low}%)&lt;/span&gt;
-							{/if}
-						&lt;/td&gt;
-					&lt;/tr&gt;
-					{#if detail.host_check}&lt;tr&gt;&lt;th&gt;Host Check&lt;/th&gt;&lt;td&gt;gives {detail.host} UP/DOWN&lt;/td&gt;&lt;/tr&gt;{/if}
-					{#if detail.check.command}
-						&lt;tr&gt;
-							&lt;th&gt;Check Interval&lt;/th&gt;
-							&lt;td&gt;{duration(detail.check.interval_s)}, retry {duration(detail.check.retry_interval_s)}, timeout {duration(detail.check.timeout_s)}&lt;/td&gt;
-						&lt;/tr&gt;
-						&lt;tr&gt;&lt;th&gt;Check Command&lt;/th&gt;&lt;td class="mono info"&gt;{detail.check.command}&lt;/td&gt;&lt;/tr&gt;
-					{:else if detail.check.freshness_s !== null}
-						&lt;tr&gt;&lt;th&gt;Freshness Threshold&lt;/th&gt;&lt;td&gt;{duration(detail.check.freshness_s)}&lt;/td&gt;&lt;/tr&gt;
-					{/if}
-					&lt;tr&gt;&lt;th&gt;Check&lt;/th&gt;&lt;td&gt;{detail.check.name ?? (detail.check.command ? 'inline command' : 'passive')}&lt;/td&gt;&lt;/tr&gt;
-					{#if detail.check.assigned.length}
-						&lt;tr&gt;&lt;th&gt;Assigned By&lt;/th&gt;&lt;td&gt;{detail.check.assigned.join('; ')}&lt;/td&gt;&lt;/tr&gt;
-					{/if}
-					{#if detail.groups.length}
-						&lt;tr&gt;
-							&lt;th&gt;Service Groups&lt;/th&gt;
-							&lt;td&gt;{#each detail.groups as g, i (i)}{i ? ', ' : ''}&lt;a href="/services?group={encodeURIComponent(g)}"&gt;{g}&lt;/a&gt;{/each}&lt;/td&gt;
-						&lt;/tr&gt;
-					{/if}
-					&lt;tr&gt;&lt;th&gt;Source&lt;/th&gt;&lt;td class="mono"&gt;{detail.check.origin}&lt;/td&gt;&lt;/tr&gt;
-				&lt;/tbody&gt;
-			&lt;/table&gt;
-		&lt;/section&gt;
+							<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+								<span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">flapping</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'FLAPPING'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'not flapping'</span><span class="p">}</span>, <span class="p">{(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">percent_change</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="mf">0</span><span class="p">).</span><span class="nx">toFixed</span><span class="p">(</span><span class="mf">1</span><span class="p">)}</span>% state change
+								<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>(start <span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">flap_high</span><span class="p">}</span>%, stop <span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">flap_low</span><span class="p">}</span>%)<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">host_check</span><span class="p">}&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Host Check<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>gives <span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">host</span><span class="p">}</span> UP/DOWN<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">command</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Check Interval<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">duration</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">interval_s</span><span class="p">)}</span>, retry <span class="p">{</span><span class="nx">duration</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">retry_interval_s</span><span class="p">)}</span>, timeout <span class="p">{</span><span class="nx">duration</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">timeout_s</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Check Command<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono info"</span><span class="p">&gt;{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">command</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">freshness_s</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Freshness Threshold<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">duration</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">freshness_s</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Check<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">command</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'inline command'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'passive'</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">assigned</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Assigned By<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">assigned</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">'; '</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">groups</span><span class="p">.</span><span class="nx">length</span><span class="p">}</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Service Groups<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="k">#each</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">groups</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">g</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}{</span><span class="nx">i</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">', '</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/services?group=</span><span class="p">{</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">g</span><span class="p">)}</span><span class="s">"</span><span class="p">&gt;{</span><span class="nx">g</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">/each</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Source<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">check</span><span class="p">.</span><span class="nx">origin</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-		&lt;Commands target={{ service: detail }} flags={detail.flags} downtimes={detail.downtimes} /&gt;
+		<span class="p">&lt;</span><span class="nt">Commands</span> <span class="na">target</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">service</span><span class="o">:</span><span class="w"> </span><span class="kt">detail</span><span class="w"> </span><span class="p">}}</span> <span class="na">flags</span><span class="o">=</span><span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">flags</span><span class="p">}</span> <span class="na">downtimes</span><span class="o">=</span><span class="p">{</span><span class="nx">detail</span><span class="p">.</span><span class="nx">downtimes</span><span class="p">}</span> <span class="p">/&gt;</span>
 
-		{#if detail.metrics.length &gt; 0}
-			&lt;section class="panel"&gt;
-				&lt;div class="panel-title"&gt;Performance Data&lt;/div&gt;
-				&lt;table class="grid"&gt;
-					&lt;thead&gt;
-						&lt;tr&gt;
-							&lt;th&gt;Metric&lt;/th&gt;
-							&lt;th&gt;Value&lt;/th&gt;
-							&lt;th class="hide-narrow"&gt;Warning&lt;/th&gt;
-							&lt;th class="hide-narrow"&gt;Critical&lt;/th&gt;
-							&lt;th&gt;Status&lt;/th&gt;
-						&lt;/tr&gt;
-					&lt;/thead&gt;
-					&lt;tbody&gt;
-						{#each detail.metrics as m, i (i)}
-							&lt;tr data-state={m.state}&gt;
-								&lt;td class="mono"&gt;{seriesName(m.name, m.labels)}&lt;/td&gt;
-								&lt;td class="mono nowrap"&gt;{formatValue(m.value, m.unit)}&lt;/td&gt;
-								&lt;td class="mono hide-narrow"&gt;{@render threshold(m.warn, m.perf_warn, m.unit)}&lt;/td&gt;
-								&lt;td class="mono hide-narrow"&gt;{@render threshold(m.crit, m.perf_crit, m.unit)}&lt;/td&gt;
-								&lt;td&gt;{#if m.state}&lt;Status state={m.state} /&gt;{/if}&lt;/td&gt;
-							&lt;/tr&gt;
-						{/each}
-					&lt;/tbody&gt;
-				&lt;/table&gt;
-			&lt;/section&gt;
-		{/if}
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">metrics</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Performance Data<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Metric<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Value<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Warning<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Critical<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">metrics</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">m</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+							<span class="p">&lt;</span><span class="nt">tr</span> <span class="na">data-state</span><span class="o">=</span><span class="p">{</span><span class="nx">m</span><span class="p">.</span><span class="nx">state</span><span class="p">}&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">seriesName</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">labels</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono nowrap"</span><span class="p">&gt;{</span><span class="nx">formatValue</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">value</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">unit</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono hide-narrow"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">threshold</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">warn</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">perf_warn</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">unit</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono hide-narrow"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">threshold</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">crit</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">perf_crit</span><span class="p">,</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">unit</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="k">#if</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">state</span><span class="p">}&lt;</span><span class="nt">Status</span> <span class="na">state</span><span class="o">=</span><span class="p">{</span><span class="nx">m</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="p">/&gt;{</span><span class="k">/if</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-		{#if detail.graphs}
-			&lt;Graphs {host} service={name} tick={Date.parse(detail.last_check ?? '') || 0} /&gt;
-		{/if}
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">detail</span><span class="p">.</span><span class="nx">graphs</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">Graphs</span> <span class="p">{</span><span class="nx">host</span><span class="p">}</span> <span class="na">service</span><span class="o">=</span><span class="p">{</span><span class="nx">name</span><span class="p">}</span> <span class="na">tick</span><span class="o">=</span><span class="p">{</span><span class="nb">Date</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">detail</span><span class="p">.</span><span class="nx">last_check</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span> <span class="p">/&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-		{#if !noHistory}
-			&lt;section class="panel"&gt;
-				&lt;div class="panel-title"&gt;
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">noHistory</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>
 					Alert History
-					&lt;a class="more" href="/alerts?host={encodeURIComponent(host)}&amp;service={encodeURIComponent(name)}"&gt;All&lt;/a&gt;
-				&lt;/div&gt;
-				&lt;AlertTable {events} empty="No state changes." /&gt;
-			&lt;/section&gt;
-			&lt;section class="panel"&gt;
-				&lt;div class="panel-title"&gt;Notifications&lt;/div&gt;
-				&lt;NotificationTable {notifications} /&gt;
-			&lt;/section&gt;
-		{/if}
-	{/if}
-&lt;/div&gt;
+					<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"more"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/alerts?host=</span><span class="p">{</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">host</span><span class="p">)}</span><span class="s">&amp;service=</span><span class="p">{</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">name</span><span class="p">)}</span><span class="s">"</span><span class="p">&gt;</span>All<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">AlertTable</span> <span class="p">{</span><span class="nx">events</span><span class="p">}</span> <span class="na">empty</span><span class="o">=</span><span class="s">"No state changes."</span> <span class="p">/&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Notifications<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">NotificationTable</span> <span class="p">{</span><span class="nx">notifications</span><span class="p">}</span> <span class="p">/&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	h1 .muted {
-		font-weight: 400;
-		font-size: 14px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="nt">h1</span><span class="w"> </span><span class="p">.</span><span class="nc">muted</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.kv th {
-		width: 170px;
-		background: var(--panel-alt);
-		vertical-align: top;
-		border-bottom: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">kv</span><span class="w"> </span><span class="nt">th</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">170</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">vertical-align</span><span class="p">:</span><span class="w"> </span><span class="kc">top</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.pre {
-		white-space: pre-wrap;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">pre</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">white-space</span><span class="p">:</span><span class="w"> </span><span class="kc">pre-wrap</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.more {
-		font-weight: 400;
-		font-size: 12px;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">more</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

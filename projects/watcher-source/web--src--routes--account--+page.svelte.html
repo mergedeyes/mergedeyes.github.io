@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/account/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/account/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/account/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -450,387 +450,387 @@
 <span class="normal">373</span>
 <span class="normal">374</span>
 <span class="normal">375</span>
-<span class="normal">376</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { onMount } from 'svelte';
-	import { api, type ApiToken, type TotpSetup } from '#lib/api.ts';
-	import { auth } from '#lib/auth.svelte.ts';
-	import { datetime } from '#lib/format.ts';
+<span class="normal">376</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onMount</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">ApiToken</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">TotpSetup</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">auth</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/auth.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/format.ts'</span><span class="p">;</span>
 
-	let tokens = $state&lt;ApiToken[]&gt;([]);
-	let name = $state('');
-	let created = $state&lt;{ name: string; token: string } | null&gt;(null);
-	let error = $state&lt;string | null&gt;(null);
-	let copied = $state(false);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">ApiToken</span><span class="p">[]</span><span class="o">&gt;</span><span class="p">([]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">created</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
 
-	async function load() {
-		tokens = await api.tokens();
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">load</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">tokens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">tokens</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
 
-	onMount(() =&gt; {
-		if (auth.status?.required) {
-			load();
-			loadTotp();
-		}
-	});
+<span class="w">	</span><span class="nx">onMount</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="o">?</span><span class="p">.</span><span class="nx">required</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">load</span><span class="p">();</span>
+<span class="w">			</span><span class="nx">loadTotp</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">});</span>
 
-	// Two-factor authentication.
-	let totp = $state&lt;{ enabled: boolean; recovery_codes: number } | null&gt;(null);
-	let setup = $state&lt;TotpSetup | null&gt;(null);
-	let totpCode = $state('');
-	let recoveryCodes = $state&lt;string[] | null&gt;(null);
-	let recoveryCopied = $state(false);
-	let totpError = $state&lt;string | null&gt;(null);
+<span class="w">	</span><span class="c1">// Two-factor authentication.</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">totp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">enabled</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span><span class="w"> </span><span class="nx">recovery_codes</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">setup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">TotpSetup</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">totpCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">recoveryCodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">recoveryCopied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">totpError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
 
-	async function loadTotp() {
-		try {
-			totp = await api.totp();
-		} catch (e) {
-			totpError = e instanceof Error ? e.message : String(e);
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">loadTotp</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">totp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">totp</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">totpError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Runs a two-factor step; errors show in the panel. */
-	async function totpStep(f: () =&gt; Promise&lt;void&gt;) {
-		totpError = null;
-		try {
-			await f();
-		} catch (e) {
-			totpError = e instanceof Error ? e.message : String(e);
-		}
-		totpCode = '';
-	}
+<span class="w">	</span><span class="cm">/** Runs a two-factor step; errors show in the panel. */</span>
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">totpStep</span><span class="p">(</span><span class="nx">f</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">totpError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">f</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">totpError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">totpCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const startSetup = () =&gt;
-		totpStep(async () =&gt; {
-			recoveryCodes = null;
-			setup = await api.totpSetup();
-		});
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">startSetup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">		</span><span class="nx">totpStep</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">recoveryCodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">setup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">totpSetup</span><span class="p">();</span>
+<span class="w">		</span><span class="p">});</span>
 
-	function enable(event: SubmitEvent) {
-		event.preventDefault();
-		if (!setup) return;
-		const secret = setup.secret;
-		void totpStep(async () =&gt; {
-			showCodes((await api.totpEnable(secret, totpCode.trim())).recovery_codes);
-			setup = null;
-			await Promise.all([loadTotp(), auth.refresh()]);
-		});
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">enable</span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">SubmitEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">event</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">setup</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">secret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setup</span><span class="p">.</span><span class="nx">secret</span><span class="p">;</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">totpStep</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">showCodes</span><span class="p">((</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">totpEnable</span><span class="p">(</span><span class="nx">secret</span><span class="p">,</span><span class="w"> </span><span class="nx">totpCode</span><span class="p">.</span><span class="nx">trim</span><span class="p">())).</span><span class="nx">recovery_codes</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">setup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span><span class="nx">loadTotp</span><span class="p">(),</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">refresh</span><span class="p">()]);</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const newRecoveryCodes = () =&gt;
-		totpStep(async () =&gt; {
-			showCodes((await api.totpRecovery(totpCode.trim())).recovery_codes);
-			await loadTotp();
-		});
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">newRecoveryCodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">		</span><span class="nx">totpStep</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">showCodes</span><span class="p">((</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">totpRecovery</span><span class="p">(</span><span class="nx">totpCode</span><span class="p">.</span><span class="nx">trim</span><span class="p">())).</span><span class="nx">recovery_codes</span><span class="p">);</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">loadTotp</span><span class="p">();</span>
+<span class="w">		</span><span class="p">});</span>
 
-	const disable = () =&gt;
-		totpStep(async () =&gt; {
-			await api.totpDisable(totpCode.trim());
-			recoveryCodes = null;
-			await Promise.all([loadTotp(), auth.refresh()]);
-		});
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">disable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">		</span><span class="nx">totpStep</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">totpDisable</span><span class="p">(</span><span class="nx">totpCode</span><span class="p">.</span><span class="nx">trim</span><span class="p">());</span>
+<span class="w">			</span><span class="nx">recoveryCodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span><span class="nx">loadTotp</span><span class="p">(),</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">refresh</span><span class="p">()]);</span>
+<span class="w">		</span><span class="p">});</span>
 
-	function showCodes(codes: string[]) {
-		recoveryCodes = codes;
-		recoveryCopied = false;
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">showCodes</span><span class="p">(</span><span class="nx">codes</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">recoveryCodes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">codes</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">recoveryCopied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function copyCodes() {
-		if (!recoveryCodes) return;
-		await navigator.clipboard.writeText(recoveryCodes.join('\n') + '\n');
-		recoveryCopied = true;
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">copyCodes</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">recoveryCodes</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">clipboard</span><span class="p">.</span><span class="nx">writeText</span><span class="p">(</span><span class="nx">recoveryCodes</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">'\n'</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">'\n'</span><span class="p">);</span>
+<span class="w">		</span><span class="nx">recoveryCopied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** The secret in groups of four, as apps show it. */
-	const grouped = (secret: string) =&gt; secret.replace(/(.{4})(?=.)/g, '$1 ');
+<span class="w">	</span><span class="cm">/** The secret in groups of four, as apps show it. */</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">grouped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">secret</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">secret</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="sr">/(.{4})(?=.)/g</span><span class="p">,</span><span class="w"> </span><span class="s1">'$1 '</span><span class="p">);</span>
 
-	async function create(event: SubmitEvent) {
-		event.preventDefault();
-		error = null;
-		try {
-			const result = await api.createToken(name.trim());
-			created = { name: result.info.name, token: result.token };
-			name = '';
-			copied = false;
-			await load();
-		} catch (e) {
-			error = e instanceof Error ? e.message : String(e);
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">create</span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">SubmitEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">event</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">		</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">createToken</span><span class="p">(</span><span class="nx">name</span><span class="p">.</span><span class="nx">trim</span><span class="p">());</span>
+<span class="w">			</span><span class="nx">created</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">result.info.name</span><span class="p">,</span><span class="w"> </span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">result.token</span><span class="w"> </span><span class="p">};</span>
+<span class="w">			</span><span class="nx">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let password = $state('');
-	let repeat = $state('');
-	let passwordError = $state&lt;string | null&gt;(null);
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">password</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">repeat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">passwordError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
 
-	async function changePassword(event: SubmitEvent) {
-		event.preventDefault();
-		passwordError = null;
-		if (password !== repeat) {
-			passwordError = 'Passwords differ';
-			return;
-		}
-		const me = auth.status?.user?.username;
-		if (!me) return;
-		try {
-			await api.updateUser(me, { password });
-			// All sessions ended: log in again.
-			auth.expire();
-		} catch (e) {
-			passwordError = e instanceof Error ? e.message : String(e);
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">changePassword</span><span class="p">(</span><span class="nx">event</span><span class="o">:</span><span class="w"> </span><span class="kt">SubmitEvent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">event</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">();</span>
+<span class="w">		</span><span class="nx">passwordError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">password</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">repeat</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">passwordError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Passwords differ'</span><span class="p">;</span>
+<span class="w">			</span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">me</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="o">?</span><span class="p">.</span><span class="nx">user</span><span class="o">?</span><span class="p">.</span><span class="nx">username</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">me</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">updateUser</span><span class="p">(</span><span class="nx">me</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">password</span><span class="w"> </span><span class="p">});</span>
+<span class="w">			</span><span class="c1">// All sessions ended: log in again.</span>
+<span class="w">			</span><span class="nx">auth</span><span class="p">.</span><span class="nx">expire</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">passwordError</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function revoke(token: ApiToken) {
-		if (!confirm(`Revoke token "${token.name}"?`)) return;
-		await api.deleteToken(token.id);
-		if (created?.name === token.name) created = null;
-		await load();
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">revoke</span><span class="p">(</span><span class="nx">token</span><span class="o">:</span><span class="w"> </span><span class="kt">ApiToken</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">confirm</span><span class="p">(</span><span class="sb">`Revoke token "</span><span class="si">${</span><span class="nx">token</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">"?`</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">deleteToken</span><span class="p">(</span><span class="nx">token</span><span class="p">.</span><span class="nx">id</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">created</span><span class="o">?</span><span class="p">.</span><span class="nx">name</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">token</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="nx">created</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="k">await</span><span class="w"> </span><span class="nx">load</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function copy() {
-		if (!created) return;
-		await navigator.clipboard.writeText(created.token);
-		copied = true;
-	}
-&lt;/script&gt;
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">copy</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">created</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="k">await</span><span class="w"> </span><span class="nx">navigator</span><span class="p">.</span><span class="nx">clipboard</span><span class="p">.</span><span class="nx">writeText</span><span class="p">(</span><span class="nx">created</span><span class="p">.</span><span class="nx">token</span><span class="p">);</span>
+<span class="w">		</span><span class="nx">copied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="content"&gt;
-	&lt;div class="page-head"&gt;&lt;h1&gt;Account&lt;/h1&gt;&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"page-head"</span><span class="p">&gt;&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Account<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-	{#if !auth.status?.required}
-		&lt;p class="notice"&gt;Authentication disabled.&lt;/p&gt;
-	{:else}
-		&lt;section class="panel"&gt;
-			&lt;div class="panel-title"&gt;User&lt;/div&gt;
-			&lt;table class="grid kv"&gt;
-				&lt;tbody&gt;
-					&lt;tr&gt;&lt;th&gt;Username&lt;/th&gt;&lt;td&gt;{auth.status.user?.username}&lt;/td&gt;&lt;/tr&gt;
-					&lt;tr&gt;&lt;th&gt;Admin&lt;/th&gt;&lt;td&gt;{auth.status.user?.admin ? 'yes' : 'no'}&lt;/td&gt;&lt;/tr&gt;
-				&lt;/tbody&gt;
-			&lt;/table&gt;
-		&lt;/section&gt;
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="o">?</span><span class="p">.</span><span class="nx">required</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Authentication disabled.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>User<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid kv"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Username<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">user</span><span class="o">?</span><span class="p">.</span><span class="nx">username</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Admin<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">auth</span><span class="p">.</span><span class="nx">status</span><span class="p">.</span><span class="nx">user</span><span class="o">?</span><span class="p">.</span><span class="nx">admin</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'yes'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'no'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-		&lt;section class="panel"&gt;
-			&lt;div class="panel-title"&gt;Password&lt;/div&gt;
-			&lt;form class="body new" onsubmit={changePassword}&gt;
-				&lt;input type="password" placeholder="New password" bind:value={password} required minlength="10" autocomplete="new-password" aria-label="New password" /&gt;
-				&lt;input type="password" placeholder="Repeat" bind:value={repeat} required minlength="10" autocomplete="new-password" aria-label="Repeat password" /&gt;
-				&lt;button type="submit" class="btn primary"&gt;Change&lt;/button&gt;
-				{#if passwordError}&lt;span class="error" role="alert"&gt;{passwordError}&lt;/span&gt;{/if}
-				&lt;span class="muted"&gt;ends all sessions, this one too&lt;/span&gt;
-			&lt;/form&gt;
-		&lt;/section&gt;
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Password<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">"body new"</span> <span class="na">onsubmit</span><span class="o">=</span><span class="p">{</span><span class="nx">changePassword</span><span class="p">}&gt;</span>
+				<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"New password"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">password</span><span class="p">}</span> <span class="na">required</span> <span class="na">minlength</span><span class="o">=</span><span class="s">"10"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"new-password"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"New password"</span> <span class="p">/&gt;</span>
+				<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"password"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Repeat"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">repeat</span><span class="p">}</span> <span class="na">required</span> <span class="na">minlength</span><span class="o">=</span><span class="s">"10"</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"new-password"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Repeat password"</span> <span class="p">/&gt;</span>
+				<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span><span class="p">&gt;</span>Change<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">passwordError</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;{</span><span class="nx">passwordError</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>ends all sessions, this one too<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-		&lt;section class="panel"&gt;
-			&lt;div class="panel-title"&gt;Two-Factor Authentication&lt;/div&gt;
-			&lt;div class="body"&gt;
-				{#if recoveryCodes}
-					&lt;div class="created"&gt;
-						&lt;div&gt;Recovery codes (shown once; each works once, instead of an app code):&lt;/div&gt;
-						&lt;div class="codes mono"&gt;
-							{#each recoveryCodes as c (c)}&lt;code&gt;{c}&lt;/code&gt;{/each}
-						&lt;/div&gt;
-						&lt;button type="button" class="btn" onclick={copyCodes}&gt;{recoveryCopied ? 'Copied' : 'Copy'}&lt;/button&gt;
-					&lt;/div&gt;
-				{/if}
-				{#if totp === null}
-					{#if totpError}&lt;p class="error" role="alert"&gt;{totpError}&lt;/p&gt;{/if}
-				{:else if setup}
-					&lt;div class="setup"&gt;
-						&lt;img class="qr" src={`data:image/svg+xml;utf8,${encodeURIComponent(setup.qr)}`} alt="QR code for the authenticator app" /&gt;
-						&lt;div class="steps"&gt;
-							&lt;p&gt;Scan with an authenticator app, or enter the key:&lt;/p&gt;
-							&lt;code class="key"&gt;{grouped(setup.secret)}&lt;/code&gt;
-							&lt;form class="new" onsubmit={enable}&gt;
-								&lt;input
-									placeholder="Code from the app"
-									bind:value={totpCode}
-									required
-									autocomplete="one-time-code"
-									inputmode="numeric"
-									aria-label="Code from the app"
-								/&gt;
-								&lt;button type="submit" class="btn primary"&gt;Enable&lt;/button&gt;
-								&lt;button type="button" class="btn" onclick={() =&gt; (setup = null)}&gt;Cancel&lt;/button&gt;
-							&lt;/form&gt;
-						&lt;/div&gt;
-					&lt;/div&gt;
-				{:else if totp.enabled}
-					&lt;p&gt;On &lt;span class="muted"&gt;· {totp.recovery_codes} recovery codes left&lt;/span&gt;&lt;/p&gt;
-					&lt;form class="new" onsubmit={(e) =&gt; e.preventDefault()}&gt;
-						&lt;input placeholder="Code or recovery code" bind:value={totpCode} required autocomplete="one-time-code" aria-label="Code or recovery code" /&gt;
-						&lt;button type="button" class="btn" disabled={!totpCode.trim()} onclick={newRecoveryCodes}&gt;New Recovery Codes&lt;/button&gt;
-						&lt;button type="button" class="btn danger" disabled={!totpCode.trim()} onclick={disable}&gt;Turn Off&lt;/button&gt;
-					&lt;/form&gt;
-				{:else}
-					&lt;div class="new"&gt;
-						&lt;span&gt;Off&lt;/span&gt;
-						&lt;button type="button" class="btn primary" onclick={startSetup}&gt;Set Up&lt;/button&gt;
-					&lt;/div&gt;
-				{/if}
-				{#if totp !== null &amp;&amp; totpError}&lt;p class="error" role="alert"&gt;{totpError}&lt;/p&gt;{/if}
-			&lt;/div&gt;
-		&lt;/section&gt;
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>Two-Factor Authentication<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">recoveryCodes</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"created"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>Recovery codes (shown once; each works once, instead of an app code):<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"codes mono"</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">recoveryCodes</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">c</span><span class="w"> </span><span class="p">(</span><span class="nx">c</span><span class="p">)}&lt;</span><span class="nt">code</span><span class="p">&gt;{</span><span class="nx">c</span><span class="p">}&lt;/</span><span class="nt">code</span><span class="p">&gt;{</span><span class="k">/each</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">copyCodes</span><span class="p">}&gt;{</span><span class="nx">recoveryCopied</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Copied'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Copy'</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">totp</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">}</span>
+					<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">totpError</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;{</span><span class="nx">totpError</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">setup</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"setup"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"qr"</span> <span class="na">src</span><span class="o">=</span><span class="p">{</span><span class="sb">`data:image/svg+xml;utf8,</span><span class="si">${</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">setup</span><span class="p">.</span><span class="nx">qr</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">}</span> <span class="na">alt</span><span class="o">=</span><span class="s">"QR code for the authenticator app"</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"steps"</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>Scan with an authenticator app, or enter the key:<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">code</span> <span class="na">class</span><span class="o">=</span><span class="s">"key"</span><span class="p">&gt;{</span><span class="nx">grouped</span><span class="p">(</span><span class="nx">setup</span><span class="p">.</span><span class="nx">secret</span><span class="p">)}&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">"new"</span> <span class="na">onsubmit</span><span class="o">=</span><span class="p">{</span><span class="nx">enable</span><span class="p">}&gt;</span>
+								<span class="p">&lt;</span><span class="nt">input</span>
+									<span class="na">placeholder</span><span class="o">=</span><span class="s">"Code from the app"</span>
+									<span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">totpCode</span><span class="p">}</span>
+									<span class="na">required</span>
+									<span class="na">autocomplete</span><span class="o">=</span><span class="s">"one-time-code"</span>
+									<span class="na">inputmode</span><span class="o">=</span><span class="s">"numeric"</span>
+									<span class="na">aria-label</span><span class="o">=</span><span class="s">"Code from the app"</span>
+								<span class="p">/&gt;</span>
+								<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span><span class="p">&gt;</span>Enable<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">setup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">)}&gt;</span>Cancel<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">totp</span><span class="p">.</span><span class="nx">enabled</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>On <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>· <span class="p">{</span><span class="nx">totp</span><span class="p">.</span><span class="nx">recovery_codes</span><span class="p">}</span> recovery codes left<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">"new"</span> <span class="na">onsubmit</span><span class="o">=</span><span class="p">{(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">preventDefault</span><span class="p">()}&gt;</span>
+						<span class="p">&lt;</span><span class="nt">input</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Code or recovery code"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">totpCode</span><span class="p">}</span> <span class="na">required</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">"one-time-code"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Code or recovery code"</span> <span class="p">/&gt;</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">totpCode</span><span class="p">.</span><span class="nx">trim</span><span class="p">()}</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">newRecoveryCodes</span><span class="p">}&gt;</span>New Recovery Codes<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn danger"</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">totpCode</span><span class="p">.</span><span class="nx">trim</span><span class="p">()}</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">disable</span><span class="p">}&gt;</span>Turn Off<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"new"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">span</span><span class="p">&gt;</span>Off<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">startSetup</span><span class="p">}&gt;</span>Set Up<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">totp</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">totpError</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;{</span><span class="nx">totpError</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
 
-		&lt;section class="panel"&gt;
-			&lt;div class="panel-title"&gt;API Tokens&lt;/div&gt;
-			&lt;div class="body"&gt;
-				{#if created}
-					&lt;div class="created"&gt;
-						&lt;div&gt;Token "{created.name}" (shown once):&lt;/div&gt;
-						&lt;div class="secret"&gt;
-							&lt;code&gt;{created.token}&lt;/code&gt;
-							&lt;button type="button" class="btn" onclick={copy}&gt;{copied ? 'Copied' : 'Copy'}&lt;/button&gt;
-						&lt;/div&gt;
-						&lt;pre class="mono example"&gt;curl -X POST {location.origin}/api/v1/services/HOST/SERVICE/result \
-  -H 'Authorization: Bearer {created.token}' \
+		<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel-title"</span><span class="p">&gt;</span>API Tokens<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">created</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"created"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span><span class="p">&gt;</span>Token "<span class="p">{</span><span class="nx">created</span><span class="p">.</span><span class="nx">name</span><span class="p">}</span>" (shown once):<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"secret"</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">code</span><span class="p">&gt;{</span><span class="nx">created</span><span class="p">.</span><span class="nx">token</span><span class="p">}&lt;/</span><span class="nt">code</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">copy</span><span class="p">}&gt;{</span><span class="nx">copied</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Copied'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Copy'</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">pre</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono example"</span><span class="p">&gt;</span>curl -X POST <span class="p">{</span><span class="nx">location</span><span class="p">.</span><span class="nx">origin</span><span class="p">}</span>/api/v1/services/HOST/SERVICE/result \
+  -H 'Authorization: Bearer <span class="p">{</span><span class="nx">created</span><span class="p">.</span><span class="nx">token</span><span class="p">}</span>' \
   -H 'content-type: application/json' \
-  -d '&amp;#123;"exit_code": 0, "output": "BACKUP OK"&amp;#125;'&lt;/pre&gt;
-					&lt;/div&gt;
-				{/if}
-				&lt;form class="new" onsubmit={create}&gt;
-					&lt;input placeholder="Name, e.g. backup-cron" bind:value={name} required maxlength="100" aria-label="Token name" /&gt;
-					&lt;button type="submit" class="btn primary"&gt;Create token&lt;/button&gt;
-				&lt;/form&gt;
-				{#if error}&lt;p class="error" role="alert"&gt;{error}&lt;/p&gt;{/if}
-			&lt;/div&gt;
-			{#if tokens.length &gt; 0}
-				&lt;table class="grid"&gt;
-					&lt;thead&gt;
-						&lt;tr&gt;
-							&lt;th&gt;Name&lt;/th&gt;
-							&lt;th class="hide-narrow"&gt;Created&lt;/th&gt;
-							&lt;th&gt;Last Used&lt;/th&gt;
-							&lt;th&gt;&lt;/th&gt;
-						&lt;/tr&gt;
-					&lt;/thead&gt;
-					&lt;tbody&gt;
-						{#each tokens as t (t.id)}
-							&lt;tr&gt;
-								&lt;td&gt;{t.name}&lt;/td&gt;
-								&lt;td class="nowrap hide-narrow"&gt;{datetime(t.created)}&lt;/td&gt;
-								&lt;td class="nowrap"&gt;{t.last_used ? datetime(t.last_used) : 'never'}&lt;/td&gt;
-								&lt;td class="actions"&gt;&lt;button type="button" class="btn" onclick={() =&gt; revoke(t)}&gt;Revoke&lt;/button&gt;&lt;/td&gt;
-							&lt;/tr&gt;
-						{/each}
-					&lt;/tbody&gt;
-				&lt;/table&gt;
-			{/if}
-		&lt;/section&gt;
-	{/if}
-&lt;/div&gt;
+  -d '<span class="ni">&amp;#123;</span>"exit_code": 0, "output": "BACKUP OK"<span class="ni">&amp;#125;</span>'<span class="p">&lt;/</span><span class="nt">pre</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">"new"</span> <span class="na">onsubmit</span><span class="o">=</span><span class="p">{</span><span class="nx">create</span><span class="p">}&gt;</span>
+					<span class="p">&lt;</span><span class="nt">input</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Name, e.g. backup-cron"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">name</span><span class="p">}</span> <span class="na">required</span> <span class="na">maxlength</span><span class="o">=</span><span class="s">"100"</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Token name"</span> <span class="p">/&gt;</span>
+					<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"submit"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span><span class="p">&gt;</span>Create token<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">error</span><span class="p">}&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">tokens</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Name<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Created<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Last Used<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">tokens</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">id</span><span class="p">)}</span>
+							<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">t</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">created</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">t</span><span class="p">.</span><span class="nx">last_used</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">datetime</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">last_used</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'never'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"actions"</span><span class="p">&gt;&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">revoke</span><span class="p">(</span><span class="nx">t</span><span class="p">)}&gt;</span>Revoke<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+							<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.kv th {
-		width: 170px;
-		background: var(--panel-alt);
-		border-bottom: 1px solid var(--line);
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">kv</span><span class="w"> </span><span class="nt">th</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">170</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body {
-		padding: 12px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.created {
-		margin-bottom: 12px;
-		padding: 10px;
-		border: 1px solid var(--ok);
-		border-radius: var(--radius);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">created</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.secret {
-		display: flex;
-		gap: 8px;
-		align-items: center;
-		flex-wrap: wrap;
-		margin: 6px 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">secret</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.secret code {
-		padding: 4px 8px;
-		background: var(--panel-alt);
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		overflow-wrap: anywhere;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">secret</span><span class="w"> </span><span class="nt">code</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">overflow-wrap</span><span class="p">:</span><span class="w"> </span><span class="n">anywhere</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.example {
-		margin: 6px 0 0;
-		padding: 8px;
-		background: var(--panel-alt);
-		border-radius: var(--radius);
-		overflow-x: auto;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">example</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">overflow-x</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.new {
-		display: flex;
-		gap: 8px;
-		flex-wrap: wrap;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">new</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.new input {
-		flex: 1;
-		min-width: 220px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">new</span><span class="w"> </span><span class="nt">input</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">flex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">220</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.actions {
-		text-align: right;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">actions</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">right</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.setup {
-		display: flex;
-		gap: 16px;
-		flex-wrap: wrap;
-		align-items: flex-start;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">setup</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">flex-wrap</span><span class="p">:</span><span class="w"> </span><span class="kc">wrap</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">flex-start</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.setup p {
-		margin: 0 0 8px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">setup</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.qr {
-		width: 200px;
-		height: 200px;
-		image-rendering: pixelated;
-		border-radius: var(--radius);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">qr</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">image-rendering</span><span class="p">:</span><span class="w"> </span><span class="kc">pixelated</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.steps {
-		flex: 1;
-		min-width: 240px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">steps</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">flex</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.key {
-		display: inline-block;
-		margin-bottom: 10px;
-		padding: 4px 8px;
-		background: var(--panel-alt);
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		overflow-wrap: anywhere;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">key</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel-alt</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">overflow-wrap</span><span class="p">:</span><span class="w"> </span><span class="n">anywhere</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.codes {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-		gap: 4px 12px;
-		margin: 8px 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">codes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">repeat</span><span class="p">(</span><span class="kc">auto</span><span class="nv">-fill</span><span class="p">,</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">120</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">));</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.btn.danger {
-		color: var(--crit);
-		border-color: var(--crit);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">btn</span><span class="p">.</span><span class="nc">danger</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.error {
-		color: var(--crit);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

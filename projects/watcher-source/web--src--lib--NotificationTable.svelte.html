@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/NotificationTable.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/NotificationTable.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/NotificationTable.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -145,82 +145,82 @@
 <span class="normal">68</span>
 <span class="normal">69</span>
 <span class="normal">70</span>
-<span class="normal">71</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- The notification log: who got what, over which channel, and whether it arrived. Newest first. --&gt;
-&lt;script lang="ts"&gt;
-	import type { SentNotification } from './api.ts';
-	import { datetime } from './format.ts';
-	import Status from './Status.svelte';
+<span class="normal">71</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- The notification log: who got what, over which channel, and whether it arrived. Newest first. --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">SentNotification</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">datetime</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Status</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./Status.svelte'</span><span class="p">;</span>
 
-	interface Props {
-		notifications: SentNotification[];
-		empty?: string;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">notifications</span><span class="o">:</span><span class="w"> </span><span class="kt">SentNotification</span><span class="p">[];</span>
+<span class="w">		</span><span class="nx">empty?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { notifications, empty = 'No notifications.' }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">notifications</span><span class="p">,</span><span class="w"> </span><span class="nx">empty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'No notifications.'</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	const KIND = {
-		problem: 'PROBLEM',
-		recovery: 'RECOVERY',
-		flappingstart: 'FLAPPINGSTART',
-		flappingstop: 'FLAPPINGSTOP',
-		downtimestart: 'DOWNTIMESTART',
-		downtimeend: 'DOWNTIMEEND'
-	} as const;
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">KIND</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">problem</span><span class="o">:</span><span class="w"> </span><span class="s1">'PROBLEM'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">recovery</span><span class="o">:</span><span class="w"> </span><span class="s1">'RECOVERY'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">flappingstart</span><span class="o">:</span><span class="w"> </span><span class="s1">'FLAPPINGSTART'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">flappingstop</span><span class="o">:</span><span class="w"> </span><span class="s1">'FLAPPINGSTOP'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">downtimestart</span><span class="o">:</span><span class="w"> </span><span class="s1">'DOWNTIMESTART'</span><span class="p">,</span>
+<span class="w">		</span><span class="nx">downtimeend</span><span class="o">:</span><span class="w"> </span><span class="s1">'DOWNTIMEEND'</span>
+<span class="w">	</span><span class="p">}</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">;</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-{#if notifications.length === 0}
-	&lt;div class="empty"&gt;{empty}&lt;/div&gt;
-{:else}
-	&lt;table class="grid"&gt;
-		&lt;thead&gt;
-			&lt;tr&gt;
-				&lt;th&gt;Time&lt;/th&gt;
-				&lt;th&gt;Type&lt;/th&gt;
-				&lt;th&gt;Status&lt;/th&gt;
-				&lt;th&gt;Contact&lt;/th&gt;
-				&lt;th class="hide-narrow"&gt;Channel&lt;/th&gt;
-				&lt;th&gt;Result&lt;/th&gt;
-			&lt;/tr&gt;
-		&lt;/thead&gt;
-		&lt;tbody&gt;
-			{#each notifications as n, i (i)}
-				&lt;tr&gt;
-					&lt;td class="nowrap"&gt;{datetime(n.ts)}&lt;/td&gt;
-					&lt;td class="nowrap"&gt;
-						{KIND[n.kind]}{#if n.repeat}&lt;span class="tag" title="Sent again while open: a repeat or an escalation"&gt;again&lt;/span&gt;{/if}
-					&lt;/td&gt;
-					&lt;td class="nowrap"&gt;&lt;Status state={n.state} /&gt;&lt;/td&gt;
-					&lt;td class="nowrap"&gt;{n.contact}&lt;/td&gt;
-					&lt;td class="nowrap hide-narrow"&gt;{n.channel || '–'}&lt;/td&gt;
-					&lt;td class="info"&gt;
-						{#if n.error}&lt;span class="failed"&gt;FAILED&lt;/span&gt; {n.error}{:else}&lt;span class="sent"&gt;SENT&lt;/span&gt;{/if}
-					&lt;/td&gt;
-				&lt;/tr&gt;
-			{/each}
-		&lt;/tbody&gt;
-	&lt;/table&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">notifications</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;{</span><span class="nx">empty</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Time<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Type<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Status<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Contact<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Channel<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Result<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">notifications</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">n</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+				<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">datetime</span><span class="p">(</span><span class="nx">n</span><span class="p">.</span><span class="nx">ts</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="nx">KIND</span><span class="p">[</span><span class="nx">n</span><span class="p">.</span><span class="nx">kind</span><span class="p">]}{</span><span class="k">#if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">repeat</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"tag"</span> <span class="na">title</span><span class="o">=</span><span class="s">"Sent again while open: a repeat or an escalation"</span><span class="p">&gt;</span>again<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;&lt;</span><span class="nt">Status</span> <span class="na">state</span><span class="o">=</span><span class="p">{</span><span class="nx">n</span><span class="p">.</span><span class="nx">state</span><span class="p">}</span> <span class="p">/&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;{</span><span class="nx">n</span><span class="p">.</span><span class="nx">contact</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;{</span><span class="nx">n</span><span class="p">.</span><span class="nx">channel</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'–'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"info"</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">n</span><span class="p">.</span><span class="nx">error</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"failed"</span><span class="p">&gt;</span>FAILED<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> <span class="p">{</span><span class="nx">n</span><span class="p">.</span><span class="nx">error</span><span class="p">}{</span><span class="k">:else</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"sent"</span><span class="p">&gt;</span>SENT<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 
-&lt;style&gt;
-	.tag {
-		margin-left: 4px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">tag</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.sent {
-		color: var(--ok);
-		font-weight: 600;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">sent</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.failed {
-		color: var(--crit);
-		font-weight: 600;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">failed</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

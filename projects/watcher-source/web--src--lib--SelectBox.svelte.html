@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/SelectBox.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/SelectBox.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/SelectBox.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -99,36 +99,36 @@
 <span class="normal">22</span>
 <span class="normal">23</span>
 <span class="normal">24</span>
-<span class="normal">25</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	The checkbox of a table row, or without `target` the header's box for
-	all rows on the page (half-ticked while only some are selected).
---&gt;
-&lt;script lang="ts"&gt;
-	import { id, type Target } from './actions.svelte.ts';
-	import type { Selection } from './selection.svelte.ts';
+<span class="normal">25</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	The checkbox of a table row, or without `target` the header's box for</span>
+<span class="cm">	all rows on the page (half-ticked while only some are selected).</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Target</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./actions.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Selection</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./selection.svelte.ts'</span><span class="p">;</span>
 
-	let { selection, target }: { selection: Selection; target?: Target } = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">selection</span><span class="p">,</span><span class="w"> </span><span class="nx">target</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">selection</span><span class="o">:</span><span class="w"> </span><span class="kt">Selection</span><span class="p">;</span><span class="w"> </span><span class="nx">target?</span><span class="o">:</span><span class="w"> </span><span class="kt">Target</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let checked = $derived(target ? selection.has(target) : selection.all);
-	let some = $derived(!target &amp;&amp; !selection.all &amp;&amp; selection.targets.length &gt; 0);
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">checked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">target</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">selection</span><span class="p">.</span><span class="nx">has</span><span class="p">(</span><span class="nx">target</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">selection</span><span class="p">.</span><span class="nx">all</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">some</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="o">!</span><span class="nx">target</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">selection</span><span class="p">.</span><span class="nx">all</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">selection</span><span class="p">.</span><span class="nx">targets</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-{#if target}
-	&lt;input
-		type="checkbox"
-		{checked}
-		aria-label="Select {id(target)}"
-		title="Select; shift-click selects a range"
-		onclick={(e) =&gt; selection.click(target, e.shiftKey)}
-	/&gt;
-{:else}
-	&lt;input type="checkbox" {checked} indeterminate={some} aria-label="Select all on this page" onclick={() =&gt; selection.setAll(!selection.all)} /&gt;
-{/if}
+<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">target</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">input</span>
+		<span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span>
+		<span class="p">{</span><span class="nx">checked</span><span class="p">}</span>
+		<span class="na">aria-label</span><span class="o">=</span><span class="s">"Select </span><span class="p">{</span><span class="nx">id</span><span class="p">(</span><span class="nx">target</span><span class="p">)}</span><span class="s">"</span>
+		<span class="na">title</span><span class="o">=</span><span class="s">"Select; shift-click selects a range"</span>
+		<span class="na">onclick</span><span class="o">=</span><span class="p">{(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">selection</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">target</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">shiftKey</span><span class="p">)}</span>
+	<span class="p">/&gt;</span>
+<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+	<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"checkbox"</span> <span class="p">{</span><span class="nx">checked</span><span class="p">}</span> <span class="na">indeterminate</span><span class="o">=</span><span class="p">{</span><span class="nx">some</span><span class="p">}</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Select all on this page"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">selection</span><span class="p">.</span><span class="nx">setAll</span><span class="p">(</span><span class="o">!</span><span class="nx">selection</span><span class="p">.</span><span class="nx">all</span><span class="p">)}</span> <span class="p">/&gt;</span>
+<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

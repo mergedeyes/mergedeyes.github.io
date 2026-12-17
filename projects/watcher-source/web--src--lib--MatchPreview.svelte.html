@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/MatchPreview.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/MatchPreview.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/MatchPreview.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -173,110 +173,110 @@
 <span class="normal">96</span>
 <span class="normal">97</span>
 <span class="normal">98</span>
-<span class="normal">99</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!-- What a selector or member list matches in the running config: "12 hosts: web01 (name web*), …". --&gt;
-&lt;script lang="ts"&gt;
-	import { count } from './format.ts';
-	import { api, hostHref, serviceHref } from './api.ts';
+<span class="normal">99</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!-- What a selector or member list matches in the running config: "12 hosts: web01 (name web*), …". --&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">hostHref</span><span class="p">,</span><span class="w"> </span><span class="nx">serviceHref</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
 
-	interface Props {
-		kind: 'host' | 'service';
-		/** Selectors as written; a match of any counts. Empty: nothing to show. */
-		selectors: unknown[];
-		/** Text when a selector is absent, e.g. "all hosts" for notify rules. */
-		none?: string;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s1">'host'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'service'</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Selectors as written; a match of any counts. Empty: nothing to show. */</span>
+<span class="w">		</span><span class="nx">selectors</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">[];</span>
+<span class="w">		</span><span class="cm">/** Text when a selector is absent, e.g. "all hosts" for notify rules. */</span>
+<span class="w">		</span><span class="nx">none?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { kind, selectors, none }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">kind</span><span class="p">,</span><span class="w"> </span><span class="nx">selectors</span><span class="p">,</span><span class="w"> </span><span class="nx">none</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let result = $state&lt;{ total: number; matches: { name: string; why: string }[] } | null&gt;(null);
-	let error = $state&lt;string | null&gt;(null);
-	let all = $state(false);
-	const SHOWN = 12;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="p">{</span><span class="w"> </span><span class="nx">total</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span><span class="w"> </span><span class="nx">matches</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="nx">why</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}[]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">SHOWN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12</span><span class="p">;</span>
 
-	$effect(() =&gt; {
-		const json = JSON.stringify(selectors);
-		if (selectors.length === 0) {
-			result = null;
-			error = null;
-			return;
-		}
-		// Wait for typing to pause.
-		const timer = setTimeout(() =&gt; {
-			api.match(kind, JSON.parse(json)).then(
-				(r) =&gt; {
-					result = r;
-					error = null;
-				},
-				(e) =&gt; {
-					result = null;
-					error = e instanceof Error ? e.message : String(e);
-				}
-			);
-		}, 300);
-		return () =&gt; clearTimeout(timer);
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">selectors</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">selectors</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">			</span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="c1">// Wait for typing to pause.</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">setTimeout</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">api</span><span class="p">.</span><span class="nx">match</span><span class="p">(</span><span class="nx">kind</span><span class="p">,</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">parse</span><span class="p">(</span><span class="nx">json</span><span class="p">)).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">				</span><span class="p">(</span><span class="nx">r</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">					</span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">r</span><span class="p">;</span>
+<span class="w">					</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">				</span><span class="p">},</span>
+<span class="w">				</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">					</span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">					</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">				</span><span class="p">}</span>
+<span class="w">			</span><span class="p">);</span>
+<span class="w">		</span><span class="p">},</span><span class="w"> </span><span class="mf">300</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">clearTimeout</span><span class="p">(</span><span class="nx">timer</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function href(name: string) {
-		if (kind === 'host') return hostHref(name);
-		const [h, ...s] = name.split('/');
-		return serviceHref(h ?? '', s.join('/'));
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">href</span><span class="p">(</span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">hostHref</span><span class="p">(</span><span class="nx">name</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">h</span><span class="p">,</span><span class="w"> </span><span class="p">...</span><span class="nx">s</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">name</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">'/'</span><span class="p">);</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">serviceHref</span><span class="p">(</span><span class="nx">h</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">s</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">'/'</span><span class="p">));</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let shown = $derived(result ? (all ? result.matches : result.matches.slice(0, SHOWN)) : []);
-	let unit = $derived(kind === 'host' ? 'host' : 'service');
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">shown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">result</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">(</span><span class="nx">all</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">result.matches</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">result.matches.slice</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="nx">SHOWN</span><span class="p">))</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="p">[]);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'host'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'service'</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="preview"&gt;
-	{#if error}
-		&lt;span class="error"&gt;{error}&lt;/span&gt;
-	{:else if selectors.length === 0}
-		{#if none}&lt;span class="muted"&gt;{none}&lt;/span&gt;{/if}
-	{:else if result}
-		&lt;span class="count"&gt;{result.total === 0 ? `No ${unit}s` : `${result.total} ${unit}${result.total === 1 ? '' : 's'}`}&lt;/span&gt;{#if result.total &gt; 0}:{/if}
-		{#each shown as m, i (m.name)}
-			{i ? ', ' : ' '}&lt;a href={href(m.name)} title={m.why}&gt;{m.name}&lt;/a&gt;{#if m.why !== 'listed' &amp;&amp; !m.why.startsWith('all')}&lt;span class="why"&gt; ({m.why})&lt;/span&gt;{/if}
-		{/each}
-		{#if result.matches.length &gt; SHOWN}
-			&lt;button type="button" class="more" onclick={() =&gt; (all = !all)}&gt;{all ? 'less' : `+${count(result.total - SHOWN)} more`}&lt;/button&gt;
-		{/if}
-	{/if}
-&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"preview"</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">error</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">selectors</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">none</span><span class="p">}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">none</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">result</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"count"</span><span class="p">&gt;{</span><span class="nx">result</span><span class="p">.</span><span class="nx">total</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`No </span><span class="si">${</span><span class="nx">unit</span><span class="si">}</span><span class="sb">s`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">result</span><span class="p">.</span><span class="nx">total</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">unit</span><span class="si">}${</span><span class="nx">result</span><span class="p">.</span><span class="nx">total</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'s'</span><span class="si">}</span><span class="sb">`</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">#if</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">total</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>:<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">shown</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">m</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span>
+			<span class="p">{</span><span class="nx">i</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">', '</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">' '</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">href</span><span class="p">(</span><span class="nx">m</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span> <span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">m</span><span class="p">.</span><span class="nx">why</span><span class="p">}&gt;{</span><span class="nx">m</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">#if</span><span class="w"> </span><span class="nx">m</span><span class="p">.</span><span class="nx">why</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'listed'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nx">m</span><span class="p">.</span><span class="nx">why</span><span class="p">.</span><span class="nx">startsWith</span><span class="p">(</span><span class="s1">'all'</span><span class="p">)}&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"why"</span><span class="p">&gt;</span> (<span class="p">{</span><span class="nx">m</span><span class="p">.</span><span class="nx">why</span><span class="p">}</span>)<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">matches</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">SHOWN</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"more"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="nx">all</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="nx">all</span><span class="p">)}&gt;{</span><span class="nx">all</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'less'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sb">`+</span><span class="si">${</span><span class="nx">count</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">total</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">SHOWN</span><span class="p">)</span><span class="si">}</span><span class="sb"> more`</span><span class="p">}&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.preview {
-		margin-top: 4px;
-		font-size: 12px;
-		line-height: 1.5;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">preview</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.count {
-		font-weight: 600;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">count</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.why,
-	.muted {
-		color: var(--muted);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">why</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">muted</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.error {
-		color: var(--crit);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.more {
-		margin-left: 6px;
-		border: 0;
-		padding: 0;
-		background: none;
-		color: var(--link);
-		font: inherit;
-		cursor: pointer;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">more</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin-left</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--link</span><span class="p">);</span>
+<span class="w">		</span><span class="k">font</span><span class="p">:</span><span class="w"> </span><span class="kc">inherit</span><span class="p">;</span>
+<span class="w">		</span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

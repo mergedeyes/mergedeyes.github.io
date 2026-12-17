@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/ApplyDialog.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/ApplyDialog.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/ApplyDialog.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -302,239 +302,239 @@
 <span class="normal">225</span>
 <span class="normal">226</span>
 <span class="normal">227</span>
-<span class="normal">228</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	Preview and apply config changes: errors, or the effective changes
-	(hosts, services, groups, contacts, notify rules, dependencies, sinks) with a confirm.
---&gt;
-&lt;script lang="ts"&gt;
-	import { api, ApiError, type Change, type Changes, type Conflict, type Preview, type Problem } from './api.ts';
+<span class="normal">228</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	Preview and apply config changes: errors, or the effective changes</span>
+<span class="cm">	(hosts, services, groups, contacts, notify rules, dependencies, sinks) with a confirm.</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">api</span><span class="p">,</span><span class="w"> </span><span class="nx">ApiError</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Change</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Changes</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Conflict</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Preview</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Problem</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
 
-	interface Props {
-		/** Opens the dialog when set. */
-		changes: Change[] | null;
-		title?: string;
-		/** Closed; `applied` after a successful apply. */
-		onclose: (applied: boolean) =&gt; void;
-		/** A file changed since it was read. */
-		onconflict?: (conflict: Conflict) =&gt; void;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="cm">/** Opens the dialog when set. */</span>
+<span class="w">		</span><span class="nx">changes</span><span class="o">:</span><span class="w"> </span><span class="kt">Change</span><span class="p">[]</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">title?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Closed; `applied` after a successful apply. */</span>
+<span class="w">		</span><span class="nx">onclose</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">applied</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** A file changed since it was read. */</span>
+<span class="w">		</span><span class="nx">onconflict</span><span class="o">?:</span><span class="w"> </span><span class="p">(</span><span class="nx">conflict</span><span class="o">:</span><span class="w"> </span><span class="kt">Conflict</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { changes, title = 'Apply Changes', onclose, onconflict }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">changes</span><span class="p">,</span><span class="w"> </span><span class="nx">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Apply Changes'</span><span class="p">,</span><span class="w"> </span><span class="nx">onclose</span><span class="p">,</span><span class="w"> </span><span class="nx">onconflict</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let dialog: HTMLDialogElement;
-	let preview = $state&lt;Preview | null&gt;(null);
-	let error = $state&lt;string | null&gt;(null);
-	let busy = $state(false);
-	/** Reported by the close event. */
-	let applied = false;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">dialog</span><span class="o">:</span><span class="w"> </span><span class="kt">HTMLDialogElement</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="nx">Preview</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="o">&lt;</span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">(</span><span class="kc">null</span><span class="p">);</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="w">	</span><span class="cm">/** Reported by the close event. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">applied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
 
-	$effect(() =&gt; {
-		if (!changes) return;
-		const current = changes;
-		preview = null;
-		error = null;
-		dialog.showModal();
-		api.preview(current).then(
-			(p) =&gt; {
-				if (changes === current) preview = p;
-			},
-			(e) =&gt; failed(e)
-		);
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">changes</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">changes</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">dialog</span><span class="p">.</span><span class="nx">showModal</span><span class="p">();</span>
+<span class="w">		</span><span class="nx">api</span><span class="p">.</span><span class="nx">preview</span><span class="p">(</span><span class="nx">current</span><span class="p">).</span><span class="nx">then</span><span class="p">(</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">p</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">changes</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">current</span><span class="p">)</span><span class="w"> </span><span class="nx">preview</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">p</span><span class="p">;</span>
+<span class="w">			</span><span class="p">},</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">failed</span><span class="p">(</span><span class="nx">e</span><span class="p">)</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function failed(e: unknown) {
-		if (e instanceof ApiError &amp;&amp; e.status === 409 &amp;&amp; onconflict) {
-			dialog.close();
-			onconflict(e.body as unknown as Conflict);
-			return;
-		}
-		error = e instanceof Error ? e.message : String(e);
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">failed</span><span class="p">(</span><span class="nx">e</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="nx">ApiError</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">status</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">409</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">onconflict</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">dialog</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="w">			</span><span class="nx">onconflict</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">body</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">unknown</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Conflict</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">		</span><span class="nx">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="ow">instanceof</span><span class="w"> </span><span class="ne">Error</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">e.message</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="kt">String</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	async function apply() {
-		if (!changes) return;
-		busy = true;
-		try {
-			await api.apply(changes);
-			applied = true;
-			dialog.close();
-		} catch (e) {
-			failed(e);
-		} finally {
-			busy = false;
-		}
-	}
+<span class="w">	</span><span class="k">async</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">apply</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">changes</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">		</span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">apply</span><span class="p">(</span><span class="nx">changes</span><span class="p">);</span>
+<span class="w">			</span><span class="nx">applied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">			</span><span class="nx">dialog</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">failed</span><span class="p">(</span><span class="nx">e</span><span class="p">);</span>
+<span class="w">		</span><span class="p">}</span><span class="w"> </span><span class="k">finally</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">busy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function cancel() {
-		dialog.close();
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">cancel</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">dialog</span><span class="p">.</span><span class="nx">close</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
 
-	const SECTIONS: { key: keyof Changes; label: string }[] = [
-		{ key: 'hosts', label: 'Hosts' },
-		{ key: 'services', label: 'Services' },
-		{ key: 'groups', label: 'Groups' },
-		{ key: 'contacts', label: 'Contacts' },
-		{ key: 'notify', label: 'Notify Rules' },
-		{ key: 'dependencies', label: 'Dependencies' },
-		{ key: 'sinks', label: 'Sinks' }
-	];
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">SECTIONS</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">keyof</span><span class="w"> </span><span class="nx">Changes</span><span class="p">;</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'hosts'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Hosts'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'services'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Services'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'groups'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Groups'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'contacts'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Contacts'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'notify'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Notify Rules'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'dependencies'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Dependencies'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'sinks'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Sinks'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">	</span><span class="p">];</span>
 
-	function empty(c: Changes) {
-		return SECTIONS.every(({ key }) =&gt; c[key].added.length + c[key].removed.length + c[key].changed.length === 0);
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">empty</span><span class="p">(</span><span class="nx">c</span><span class="o">:</span><span class="w"> </span><span class="kt">Changes</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">SECTIONS</span><span class="p">.</span><span class="nx">every</span><span class="p">(({</span><span class="w"> </span><span class="nx">key</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">c</span><span class="p">[</span><span class="nx">key</span><span class="p">].</span><span class="nx">added</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">c</span><span class="p">[</span><span class="nx">key</span><span class="p">].</span><span class="nx">removed</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">c</span><span class="p">[</span><span class="nx">key</span><span class="p">].</span><span class="nx">changed</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function where(p: Problem) {
-		return p.path ? `${p.path}${p.line ? `:${p.line}` : ''}` : '';
-	}
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">where</span><span class="p">(</span><span class="nx">p</span><span class="o">:</span><span class="w"> </span><span class="kt">Problem</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">p</span><span class="p">.</span><span class="nx">path</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">p</span><span class="p">.</span><span class="nx">path</span><span class="si">}${</span><span class="nx">p</span><span class="p">.</span><span class="nx">line</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`:</span><span class="si">${</span><span class="nx">p</span><span class="p">.</span><span class="nx">line</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;dialog
-	bind:this={dialog}
-	onclose={() =&gt; {
-		onclose(applied);
-		applied = false;
-	}}
-	aria-labelledby="apply-title"
-&gt;
-	&lt;div class="head" id="apply-title"&gt;{title}&lt;/div&gt;
-	&lt;div class="body"&gt;
-		{#if error}
-			&lt;p class="error" role="alert"&gt;{error}&lt;/p&gt;
-		{:else if !preview}
-			&lt;p class="muted"&gt;Checking…&lt;/p&gt;
-		{:else}
-			{#if preview.valid}
-				{#if empty(preview.changes)}
-					&lt;p class="muted"&gt;No effective changes.&lt;/p&gt;
-				{:else}
-					&lt;table class="grid"&gt;
-						&lt;tbody&gt;
-							{#each SECTIONS as { key, label } (key)}
-								{@const d = preview.changes[key]}
-								{#each d.added as name (name)}
-									&lt;tr&gt;&lt;td class="op add"&gt;+&lt;/td&gt;&lt;td&gt;{label}&lt;/td&gt;&lt;td class="mono"&gt;{name}&lt;/td&gt;&lt;/tr&gt;
-								{/each}
-								{#each d.changed as name (name)}
-									&lt;tr&gt;&lt;td class="op chg"&gt;~&lt;/td&gt;&lt;td&gt;{label}&lt;/td&gt;&lt;td class="mono"&gt;{name}&lt;/td&gt;&lt;/tr&gt;
-								{/each}
-								{#each d.removed as name (name)}
-									&lt;tr&gt;&lt;td class="op del"&gt;−&lt;/td&gt;&lt;td&gt;{label}&lt;/td&gt;&lt;td class="mono"&gt;{name}&lt;/td&gt;&lt;/tr&gt;
-								{/each}
-							{/each}
-						&lt;/tbody&gt;
-					&lt;/table&gt;
-				{/if}
-			{:else}
-				&lt;p class="error"&gt;Config has errors; nothing applied.&lt;/p&gt;
-			{/if}
-			{#if preview.diagnostics.length &gt; 0}
-				&lt;ul class="problems"&gt;
-					{#each preview.diagnostics as p, i (i)}
-						&lt;li data-severity={p.severity}&gt;
-							&lt;span class="sev"&gt;{p.severity === 'error' ? 'ERROR' : 'WARNING'}&lt;/span&gt;
-							&lt;span class="mono"&gt;{where(p)}&lt;/span&gt;
-							{p.message}
-						&lt;/li&gt;
-					{/each}
-				&lt;/ul&gt;
-			{/if}
-		{/if}
-	&lt;/div&gt;
-	&lt;div class="foot"&gt;
-		&lt;button type="button" class="btn" onclick={cancel}&gt;Cancel&lt;/button&gt;
-		&lt;button type="button" class="btn primary" onclick={apply} disabled={!preview?.valid || busy}&gt;
-			{busy ? 'Applying…' : 'Apply'}
-		&lt;/button&gt;
-	&lt;/div&gt;
-&lt;/dialog&gt;
+<span class="p">&lt;</span><span class="nt">dialog</span>
+	<span class="na">bind:this</span><span class="o">=</span><span class="p">{</span><span class="nx">dialog</span><span class="p">}</span>
+	<span class="na">onclose</span><span class="o">=</span><span class="p">{()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">onclose</span><span class="p">(</span><span class="nx">applied</span><span class="p">);</span>
+<span class="w">		</span><span class="nx">applied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}}</span>
+	<span class="na">aria-labelledby</span><span class="o">=</span><span class="s">"apply-title"</span>
+<span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"head"</span> <span class="na">id</span><span class="o">=</span><span class="s">"apply-title"</span><span class="p">&gt;{</span><span class="nx">title</span><span class="p">}&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"body"</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">error</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span> <span class="na">role</span><span class="o">=</span><span class="s">"alert"</span><span class="p">&gt;{</span><span class="nx">error</span><span class="p">}&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="nx">preview</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>Checking…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">preview</span><span class="p">.</span><span class="nx">valid</span><span class="p">}</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">empty</span><span class="p">(</span><span class="nx">preview</span><span class="p">.</span><span class="nx">changes</span><span class="p">)}</span>
+					<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;</span>No effective changes.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">SECTIONS</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">(</span><span class="nx">key</span><span class="p">)}</span>
+								<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">preview</span><span class="p">.</span><span class="nx">changes</span><span class="p">[</span><span class="nx">key</span><span class="p">]}</span>
+								<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">added</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="p">)}</span>
+									<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"op add"</span><span class="p">&gt;</span>+<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+								<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">changed</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="p">)}</span>
+									<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"op chg"</span><span class="p">&gt;</span>~<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+								<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">d</span><span class="p">.</span><span class="nx">removed</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">name</span><span class="w"> </span><span class="p">(</span><span class="nx">name</span><span class="p">)}</span>
+									<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"op del"</span><span class="p">&gt;</span>−<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">label</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+							<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"error"</span><span class="p">&gt;</span>Config has errors; nothing applied.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">preview</span><span class="p">.</span><span class="nx">diagnostics</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">}</span>
+				<span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">"problems"</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">preview</span><span class="p">.</span><span class="nx">diagnostics</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">p</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+						<span class="p">&lt;</span><span class="nt">li</span> <span class="na">data-severity</span><span class="o">=</span><span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">severity</span><span class="p">}&gt;</span>
+							<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"sev"</span><span class="p">&gt;{</span><span class="nx">p</span><span class="p">.</span><span class="nx">severity</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'error'</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'ERROR'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'WARNING'</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">where</span><span class="p">(</span><span class="nx">p</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="nx">p</span><span class="p">.</span><span class="nx">message</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
+					<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+				<span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+			<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"foot"</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">cancel</span><span class="p">}&gt;</span>Cancel<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">"button"</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span> <span class="na">onclick</span><span class="o">=</span><span class="p">{</span><span class="nx">apply</span><span class="p">}</span> <span class="na">disabled</span><span class="o">=</span><span class="p">{</span><span class="o">!</span><span class="nx">preview</span><span class="o">?</span><span class="p">.</span><span class="nx">valid</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">busy</span><span class="p">}&gt;</span>
+			<span class="p">{</span><span class="nx">busy</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'Applying…'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'Apply'</span><span class="p">}</span>
+		<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+	<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">dialog</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	dialog {
-		width: min(640px, calc(100vw - 32px));
-		padding: 0;
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		background: var(--panel);
-		color: var(--text);
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="nt">dialog</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="nf">min</span><span class="p">(</span><span class="mi">640</span><span class="kt">px</span><span class="p">,</span><span class="w"> </span><span class="nb">calc</span><span class="p">(</span><span class="mi">100</span><span class="kt">vw</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">32</span><span class="kt">px</span><span class="p">));</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--panel</span><span class="p">);</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	dialog::backdrop {
-		background: rgb(0 0 0 / 0.35);
-	}
+<span class="w">	</span><span class="nt">dialog</span><span class="p">::</span><span class="nd">backdrop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nb">rgb</span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.35</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.head {
-		padding: 10px 14px;
-		font-weight: 600;
-		border-bottom: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">head</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body {
-		padding: 12px 14px;
-		max-height: 60vh;
-		overflow: auto;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">max-height</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="kt">vh</span><span class="p">;</span>
+<span class="w">		</span><span class="k">overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body &gt; p {
-		margin: 0;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nt">p</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.foot {
-		display: flex;
-		justify-content: flex-end;
-		gap: 8px;
-		padding: 10px 14px;
-		border-top: 1px solid var(--line);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">foot</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">flex-end</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">14</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">border-top</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.body table {
-		width: auto;
-		min-width: 60%;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">body</span><span class="w"> </span><span class="nt">table</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="kc">auto</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.op {
-		width: 18px;
-		font-weight: 700;
-		text-align: center;
-	}
-	.add {
-		color: var(--ok);
-	}
-	.chg {
-		color: var(--warn);
-	}
-	.del {
-		color: var(--crit);
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">op</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span>
+<span class="w">		</span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">add</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--ok</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">chg</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--warn</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">del</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.problems {
-		list-style: none;
-		margin: 10px 0 0;
-		padding: 0;
-		display: grid;
-		gap: 4px;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">problems</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.sev {
-		display: inline-block;
-		min-width: 64px;
-		font-size: 11px;
-		font-weight: 700;
-	}
+<span class="w">	</span><span class="p">.</span><span class="nc">sev</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-width</span><span class="p">:</span><span class="w"> </span><span class="mi">64</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	[data-severity='error'] .sev,
-	.error {
-		color: var(--crit);
-	}
+<span class="w">	</span><span class="o">[</span><span class="nt">data-severity</span><span class="o">=</span><span class="s1">'error'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">sev</span><span class="o">,</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--crit</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	[data-severity='warning'] .sev {
-		color: var(--unknown);
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="o">[</span><span class="nt">data-severity</span><span class="o">=</span><span class="s1">'warning'</span><span class="o">]</span><span class="w"> </span><span class="p">.</span><span class="nc">sev</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--unknown</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

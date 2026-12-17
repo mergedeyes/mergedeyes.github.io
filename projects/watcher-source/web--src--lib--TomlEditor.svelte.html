@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/lib/TomlEditor.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/lib/TomlEditor.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/lib/TomlEditor.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -213,150 +213,150 @@
 <span class="normal">136</span>
 <span class="normal">137</span>
 <span class="normal">138</span>
-<span class="normal">139</span></pre></div></td><td class="code"><div><pre><span></span>&lt;!--
-	TOML editor (CodeMirror 6) with problem markers. With `original` set,
-	differences to it are shown inline and can be reverted per chunk.
---&gt;
-&lt;script lang="ts"&gt;
-	import { onDestroy, onMount } from 'svelte';
-	import { EditorView, basicSetup } from 'codemirror';
-	import { Compartment, EditorState } from '@codemirror/state';
-	import { HighlightStyle, StreamLanguage, syntaxHighlighting } from '@codemirror/language';
-	import { toml } from '@codemirror/legacy-modes/mode/toml';
-	import { lintGutter, setDiagnostics, type Diagnostic } from '@codemirror/lint';
-	import { unifiedMergeView } from '@codemirror/merge';
-	import { tags } from '@lezer/highlight';
-	import type { Problem } from './api.ts';
+<span class="normal">139</span></pre></div></td><td class="code"><div><pre><span></span><span class="cm">&lt;!--</span>
+<span class="cm">	TOML editor (CodeMirror 6) with problem markers. With `original` set,</span>
+<span class="cm">	differences to it are shown inline and can be reverted per chunk.</span>
+<span class="cm">--&gt;</span>
+<span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">onDestroy</span><span class="p">,</span><span class="w"> </span><span class="nx">onMount</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">EditorView</span><span class="p">,</span><span class="w"> </span><span class="nx">basicSetup</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'codemirror'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Compartment</span><span class="p">,</span><span class="w"> </span><span class="nx">EditorState</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@codemirror/state'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">HighlightStyle</span><span class="p">,</span><span class="w"> </span><span class="nx">StreamLanguage</span><span class="p">,</span><span class="w"> </span><span class="nx">syntaxHighlighting</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@codemirror/language'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">toml</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@codemirror/legacy-modes/mode/toml'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">lintGutter</span><span class="p">,</span><span class="w"> </span><span class="nx">setDiagnostics</span><span class="p">,</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="nx">Diagnostic</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@codemirror/lint'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">unifiedMergeView</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@codemirror/merge'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">tags</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@lezer/highlight'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">Problem</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'./api.ts'</span><span class="p">;</span>
 
-	interface Props {
-		value: string;
-		readonly?: boolean;
-		/** Problems for this file; lines are 1-based. */
-		problems?: Problem[];
-		/** Text to compare with, e.g. the file as changed by someone else. */
-		original?: string | null;
-		/** Line to show first. */
-		line?: number;
-	}
+<span class="w">	</span><span class="kd">interface</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">value</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
+<span class="w">		</span><span class="k">readonly</span><span class="nx">?</span><span class="o">:</span><span class="w"> </span><span class="kt">boolean</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Problems for this file; lines are 1-based. */</span>
+<span class="w">		</span><span class="nx">problems?</span><span class="o">:</span><span class="w"> </span><span class="kt">Problem</span><span class="p">[];</span>
+<span class="w">		</span><span class="cm">/** Text to compare with, e.g. the file as changed by someone else. */</span>
+<span class="w">		</span><span class="nx">original?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">		</span><span class="cm">/** Line to show first. */</span>
+<span class="w">		</span><span class="nx">line?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let { value = $bindable(), readonly = false, problems = [], original = null, line = 0 }: Props = $props();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$bindable</span><span class="p">(),</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="nx">problems</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nx">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span><span class="w"> </span><span class="nx">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="p">}</span><span class="o">:</span><span class="w"> </span><span class="nx">Props</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$props</span><span class="p">();</span>
 
-	let box: HTMLDivElement;
-	let view: EditorView | null = null;
-	const editable = new Compartment();
-	const merge = new Compartment();
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">box</span><span class="o">:</span><span class="w"> </span><span class="kt">HTMLDivElement</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">view</span><span class="o">:</span><span class="w"> </span><span class="kt">EditorView</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">editable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Compartment</span><span class="p">();</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">merge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">Compartment</span><span class="p">();</span>
 
-	const highlight = HighlightStyle.define([
-		{ tag: tags.comment, color: 'var(--muted)', fontStyle: 'italic' },
-		{ tag: [tags.string, tags.special(tags.string)], color: 'var(--cm-string)' },
-		{ tag: [tags.number, tags.bool, tags.atom], color: 'var(--cm-number)' },
-		{ tag: [tags.heading, tags.keyword, tags.typeName], color: 'var(--cm-header)', fontWeight: '600' },
-		{ tag: [tags.propertyName, tags.variableName, tags.attributeName], color: 'var(--text)' }
-	]);
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">highlight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">HighlightStyle</span><span class="p">.</span><span class="nx">define</span><span class="p">([</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">tag</span><span class="o">:</span><span class="w"> </span><span class="kt">tags.comment</span><span class="p">,</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--muted)'</span><span class="p">,</span><span class="w"> </span><span class="nx">fontStyle</span><span class="o">:</span><span class="w"> </span><span class="s1">'italic'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">tag</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">tags</span><span class="p">.</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">tags</span><span class="p">.</span><span class="nx">special</span><span class="p">(</span><span class="nx">tags</span><span class="p">.</span><span class="kt">string</span><span class="p">)],</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--cm-string)'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">tag</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">tags</span><span class="p">.</span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">tags</span><span class="p">.</span><span class="nx">bool</span><span class="p">,</span><span class="w"> </span><span class="nx">tags</span><span class="p">.</span><span class="nx">atom</span><span class="p">],</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--cm-number)'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">tag</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">tags</span><span class="p">.</span><span class="nx">heading</span><span class="p">,</span><span class="w"> </span><span class="nx">tags</span><span class="p">.</span><span class="nx">keyword</span><span class="p">,</span><span class="w"> </span><span class="nx">tags</span><span class="p">.</span><span class="nx">typeName</span><span class="p">],</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--cm-header)'</span><span class="p">,</span><span class="w"> </span><span class="nx">fontWeight</span><span class="o">:</span><span class="w"> </span><span class="s1">'600'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="p">{</span><span class="w"> </span><span class="nx">tag</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="nx">tags</span><span class="p">.</span><span class="nx">propertyName</span><span class="p">,</span><span class="w"> </span><span class="nx">tags</span><span class="p">.</span><span class="nx">variableName</span><span class="p">,</span><span class="w"> </span><span class="nx">tags</span><span class="p">.</span><span class="nx">attributeName</span><span class="p">],</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--text)'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">	</span><span class="p">]);</span>
 
-	const theme = EditorView.theme({
-		'&amp;': { fontSize: '12.5px', background: 'var(--panel)', color: 'var(--text)', height: '100%' },
-		'.cm-content': { fontFamily: 'var(--mono)', caretColor: 'var(--text)' },
-		'.cm-scroller': { fontFamily: 'var(--mono)', lineHeight: '1.5' },
-		'.cm-gutters': { background: 'var(--panel-alt)', color: 'var(--muted)', borderRight: '1px solid var(--line)' },
-		'.cm-activeLine': { background: 'color-mix(in srgb, var(--link) 6%, transparent)' },
-		'.cm-activeLineGutter': { background: 'color-mix(in srgb, var(--link) 10%, transparent)' },
-		'&amp;.cm-focused': { outline: 'none' },
-		'.cm-selectionBackground, &amp;.cm-focused .cm-selectionBackground, ::selection': {
-			background: 'color-mix(in srgb, var(--link) 25%, transparent) !important'
-		},
-		'.cm-cursor': { borderLeftColor: 'var(--text)' },
-		'.cm-tooltip': { background: 'var(--panel)', border: '1px solid var(--line)', color: 'var(--text)' }
-	});
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">theme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">EditorView</span><span class="p">.</span><span class="nx">theme</span><span class="p">({</span>
+<span class="w">		</span><span class="s1">'&amp;'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fontSize</span><span class="o">:</span><span class="w"> </span><span class="s1">'12.5px'</span><span class="p">,</span><span class="w"> </span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--panel)'</span><span class="p">,</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--text)'</span><span class="p">,</span><span class="w"> </span><span class="nx">height</span><span class="o">:</span><span class="w"> </span><span class="s1">'100%'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'.cm-content'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fontFamily</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--mono)'</span><span class="p">,</span><span class="w"> </span><span class="nx">caretColor</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--text)'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'.cm-scroller'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">fontFamily</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--mono)'</span><span class="p">,</span><span class="w"> </span><span class="nx">lineHeight</span><span class="o">:</span><span class="w"> </span><span class="s1">'1.5'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'.cm-gutters'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--panel-alt)'</span><span class="p">,</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--muted)'</span><span class="p">,</span><span class="w"> </span><span class="nx">borderRight</span><span class="o">:</span><span class="w"> </span><span class="s1">'1px solid var(--line)'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'.cm-activeLine'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">'color-mix(in srgb, var(--link) 6%, transparent)'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'.cm-activeLineGutter'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">'color-mix(in srgb, var(--link) 10%, transparent)'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'&amp;.cm-focused'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">outline</span><span class="o">:</span><span class="w"> </span><span class="s1">'none'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'.cm-selectionBackground, &amp;.cm-focused .cm-selectionBackground, ::selection'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">'color-mix(in srgb, var(--link) 25%, transparent) !important'</span>
+<span class="w">		</span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'.cm-cursor'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">borderLeftColor</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--text)'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">		</span><span class="s1">'.cm-tooltip'</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">background</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--panel)'</span><span class="p">,</span><span class="w"> </span><span class="nx">border</span><span class="o">:</span><span class="w"> </span><span class="s1">'1px solid var(--line)'</span><span class="p">,</span><span class="w"> </span><span class="nx">color</span><span class="o">:</span><span class="w"> </span><span class="s1">'var(--text)'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function mergeExtension(text: string | null) {
-		return text === null ? [] : unifiedMergeView({ original: text, mergeControls: true, gutter: true });
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">mergeExtension</span><span class="p">(</span><span class="nx">text</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">unifiedMergeView</span><span class="p">({</span><span class="w"> </span><span class="nx">original</span><span class="o">:</span><span class="w"> </span><span class="kt">text</span><span class="p">,</span><span class="w"> </span><span class="nx">mergeControls</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span><span class="w"> </span><span class="nx">gutter</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	function markers(state: EditorState, list: Problem[]): Diagnostic[] {
-		return list.map((p) =&gt; {
-			const n = Math.min(Math.max(p.line, 1), state.doc.lines);
-			const l = state.doc.line(n);
-			return { from: l.from, to: l.to, severity: p.severity, message: p.message };
-		});
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">markers</span><span class="p">(</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">EditorState</span><span class="p">,</span><span class="w"> </span><span class="nx">list</span><span class="o">:</span><span class="w"> </span><span class="kt">Problem</span><span class="p">[])</span><span class="o">:</span><span class="w"> </span><span class="nx">Diagnostic</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">list</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">p</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">p</span><span class="p">.</span><span class="nx">line</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">),</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">doc</span><span class="p">.</span><span class="nx">lines</span><span class="p">);</span>
+<span class="w">			</span><span class="kd">const</span><span class="w"> </span><span class="nx">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">state</span><span class="p">.</span><span class="nx">doc</span><span class="p">.</span><span class="nx">line</span><span class="p">(</span><span class="nx">n</span><span class="p">);</span>
+<span class="w">			</span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">l.from</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="kt">l.to</span><span class="p">,</span><span class="w"> </span><span class="nx">severity</span><span class="o">:</span><span class="w"> </span><span class="kt">p.severity</span><span class="p">,</span><span class="w"> </span><span class="nx">message</span><span class="o">:</span><span class="w"> </span><span class="kt">p.message</span><span class="w"> </span><span class="p">};</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">	</span><span class="p">}</span>
 
-	onMount(() =&gt; {
-		view = new EditorView({
-			parent: box,
-			state: EditorState.create({
-				doc: value,
-				extensions: [
-					basicSetup,
-					StreamLanguage.define(toml),
-					syntaxHighlighting(highlight),
-					lintGutter(),
-					theme,
-					EditorState.tabSize.of(2),
-					editable.of([EditorState.readOnly.of(readonly), EditorView.editable.of(!readonly)]),
-					merge.of(mergeExtension(original)),
-					EditorView.updateListener.of((u) =&gt; {
-						if (u.docChanged) value = u.state.doc.toString();
-					})
-				]
-			})
-		});
-		if (line &gt; 0) goto(line);
-	});
+<span class="w">	</span><span class="nx">onMount</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="nx">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">EditorView</span><span class="p">({</span>
+<span class="w">			</span><span class="nx">parent</span><span class="o">:</span><span class="w"> </span><span class="kt">box</span><span class="p">,</span>
+<span class="w">			</span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">EditorState.create</span><span class="p">({</span>
+<span class="w">				</span><span class="nx">doc</span><span class="o">:</span><span class="w"> </span><span class="kt">value</span><span class="p">,</span>
+<span class="w">				</span><span class="nx">extensions</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">					</span><span class="nx">basicSetup</span><span class="p">,</span>
+<span class="w">					</span><span class="nx">StreamLanguage</span><span class="p">.</span><span class="nx">define</span><span class="p">(</span><span class="nx">toml</span><span class="p">),</span>
+<span class="w">					</span><span class="nx">syntaxHighlighting</span><span class="p">(</span><span class="nx">highlight</span><span class="p">),</span>
+<span class="w">					</span><span class="nx">lintGutter</span><span class="p">(),</span>
+<span class="w">					</span><span class="nx">theme</span><span class="p">,</span>
+<span class="w">					</span><span class="nx">EditorState</span><span class="p">.</span><span class="nx">tabSize</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="mf">2</span><span class="p">),</span>
+<span class="w">					</span><span class="nx">editable</span><span class="p">.</span><span class="k">of</span><span class="p">([</span><span class="nx">EditorState</span><span class="p">.</span><span class="nx">readOnly</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="k">readonly</span><span class="p">),</span><span class="w"> </span><span class="nx">EditorView</span><span class="p">.</span><span class="nx">editable</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="o">!</span><span class="k">readonly</span><span class="p">)]),</span>
+<span class="w">					</span><span class="nx">merge</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="nx">mergeExtension</span><span class="p">(</span><span class="nx">original</span><span class="p">)),</span>
+<span class="w">					</span><span class="nx">EditorView</span><span class="p">.</span><span class="nx">updateListener</span><span class="p">.</span><span class="k">of</span><span class="p">((</span><span class="nx">u</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">						</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">u</span><span class="p">.</span><span class="nx">docChanged</span><span class="p">)</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">u</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">doc</span><span class="p">.</span><span class="nx">toString</span><span class="p">();</span>
+<span class="w">					</span><span class="p">})</span>
+<span class="w">				</span><span class="p">]</span>
+<span class="w">			</span><span class="p">})</span>
+<span class="w">		</span><span class="p">});</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">line</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="kr">goto</span><span class="p">(</span><span class="nx">line</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	onDestroy(() =&gt; view?.destroy());
+<span class="w">	</span><span class="nx">onDestroy</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">view</span><span class="o">?</span><span class="p">.</span><span class="nx">destroy</span><span class="p">());</span>
 
-	export function goto(n: number) {
-		if (!view) return;
-		const l = view.state.doc.line(Math.min(Math.max(n, 1), view.state.doc.lines));
-		view.dispatch({ selection: { anchor: l.from }, effects: EditorView.scrollIntoView(l.from, { y: 'center' }) });
-		view.focus();
-	}
+<span class="w">	</span><span class="k">export</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="kr">goto</span><span class="p">(</span><span class="nx">n</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">view</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">view</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">doc</span><span class="p">.</span><span class="nx">line</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">n</span><span class="p">,</span><span class="w"> </span><span class="mf">1</span><span class="p">),</span><span class="w"> </span><span class="nx">view</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">doc</span><span class="p">.</span><span class="nx">lines</span><span class="p">));</span>
+<span class="w">		</span><span class="nx">view</span><span class="p">.</span><span class="nx">dispatch</span><span class="p">({</span><span class="w"> </span><span class="nx">selection</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">anchor</span><span class="o">:</span><span class="w"> </span><span class="kt">l.from</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nx">effects</span><span class="o">:</span><span class="w"> </span><span class="kt">EditorView.scrollIntoView</span><span class="p">(</span><span class="nx">l</span><span class="p">.</span><span class="kr">from</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">y</span><span class="o">:</span><span class="w"> </span><span class="s1">'center'</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">});</span>
+<span class="w">		</span><span class="nx">view</span><span class="p">.</span><span class="nx">focus</span><span class="p">();</span>
+<span class="w">	</span><span class="p">}</span>
 
-	// Outside changes to the text (e.g. loading the file again).
-	$effect(() =&gt; {
-		const text = value;
-		if (view &amp;&amp; text !== view.state.doc.toString()) {
-			view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
-		}
-	});
+<span class="w">	</span><span class="c1">// Outside changes to the text (e.g. loading the file again).</span>
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">value</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">view</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="nx">view</span><span class="p">.</span><span class="nx">state</span><span class="p">.</span><span class="nx">doc</span><span class="p">.</span><span class="nx">toString</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="nx">view</span><span class="p">.</span><span class="nx">dispatch</span><span class="p">({</span><span class="w"> </span><span class="nx">changes</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">from</span><span class="o">:</span><span class="w"> </span><span class="kt">0</span><span class="p">,</span><span class="w"> </span><span class="nx">to</span><span class="o">:</span><span class="w"> </span><span class="kt">view.state.doc.length</span><span class="p">,</span><span class="w"> </span><span class="nx">insert</span><span class="o">:</span><span class="w"> </span><span class="kt">text</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">});</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">});</span>
 
-	$effect(() =&gt; {
-		const list = problems;
-		if (view) view.dispatch(setDiagnostics(view.state, markers(view.state, list)));
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">problems</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">view</span><span class="p">)</span><span class="w"> </span><span class="nx">view</span><span class="p">.</span><span class="nx">dispatch</span><span class="p">(</span><span class="nx">setDiagnostics</span><span class="p">(</span><span class="nx">view</span><span class="p">.</span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nx">markers</span><span class="p">(</span><span class="nx">view</span><span class="p">.</span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nx">list</span><span class="p">)));</span>
+<span class="w">	</span><span class="p">});</span>
 
-	$effect(() =&gt; {
-		const ro = readonly;
-		view?.dispatch({ effects: editable.reconfigure([EditorState.readOnly.of(ro), EditorView.editable.of(!ro)]) });
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">ro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">readonly</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">view</span><span class="o">?</span><span class="p">.</span><span class="nx">dispatch</span><span class="p">({</span><span class="w"> </span><span class="nx">effects</span><span class="o">:</span><span class="w"> </span><span class="kt">editable.reconfigure</span><span class="p">([</span><span class="nx">EditorState</span><span class="p">.</span><span class="nx">readOnly</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="nx">ro</span><span class="p">),</span><span class="w"> </span><span class="nx">EditorView</span><span class="p">.</span><span class="nx">editable</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="o">!</span><span class="nx">ro</span><span class="p">)])</span><span class="w"> </span><span class="p">});</span>
+<span class="w">	</span><span class="p">});</span>
 
-	$effect(() =&gt; {
-		const text = original;
-		view?.dispatch({ effects: merge.reconfigure(mergeExtension(text)) });
-	});
-&lt;/script&gt;
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">original</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">view</span><span class="o">?</span><span class="p">.</span><span class="nx">dispatch</span><span class="p">({</span><span class="w"> </span><span class="nx">effects</span><span class="o">:</span><span class="w"> </span><span class="kt">merge.reconfigure</span><span class="p">(</span><span class="nx">mergeExtension</span><span class="p">(</span><span class="nx">text</span><span class="p">))</span><span class="w"> </span><span class="p">});</span>
+<span class="w">	</span><span class="p">});</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="editor" bind:this={box}&gt;&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"editor"</span> <span class="na">bind:this</span><span class="o">=</span><span class="p">{</span><span class="nx">box</span><span class="p">}&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.editor {
-		border: 1px solid var(--line);
-		border-radius: var(--radius);
-		overflow: hidden;
-		height: 100%;
-		min-height: 320px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">editor</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--line</span><span class="p">);</span>
+<span class="w">		</span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--radius</span><span class="p">);</span>
+<span class="w">		</span><span class="k">overflow</span><span class="p">:</span><span class="w"> </span><span class="kc">hidden</span><span class="p">;</span>
+<span class="w">		</span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">		</span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">320</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	.editor :global(.cm-editor) {
-		height: 100%;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">.</span><span class="nc">editor</span><span class="w"> </span><span class="p">:</span><span class="nd">global</span><span class="o">(</span><span class="p">.</span><span class="nc">cm-editor</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

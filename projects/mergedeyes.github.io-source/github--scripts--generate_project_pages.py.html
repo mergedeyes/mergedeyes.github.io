@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>.github/scripts/generate_project_pages.py — Personal Website — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file=".github/scripts/generate_project_pages.py" data-code-nav="../mergedeyes.github.io-source-index.json?v=e1853312f7">
+      <section class="section source-page" data-file=".github/scripts/generate_project_pages.py" data-code-nav="../mergedeyes.github.io-source-index.json?v=b968d6fd87">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../mergedeyes.github.io.html" class="link">mergedeyes.github.io</a> / source
@@ -1723,7 +1723,132 @@
 <span class="normal">1646</span>
 <span class="normal">1647</span>
 <span class="normal">1648</span>
-<span class="normal">1649</span></pre></div></td><td class="code"><div><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="normal">1649</span>
+<span class="normal">1650</span>
+<span class="normal">1651</span>
+<span class="normal">1652</span>
+<span class="normal">1653</span>
+<span class="normal">1654</span>
+<span class="normal">1655</span>
+<span class="normal">1656</span>
+<span class="normal">1657</span>
+<span class="normal">1658</span>
+<span class="normal">1659</span>
+<span class="normal">1660</span>
+<span class="normal">1661</span>
+<span class="normal">1662</span>
+<span class="normal">1663</span>
+<span class="normal">1664</span>
+<span class="normal">1665</span>
+<span class="normal">1666</span>
+<span class="normal">1667</span>
+<span class="normal">1668</span>
+<span class="normal">1669</span>
+<span class="normal">1670</span>
+<span class="normal">1671</span>
+<span class="normal">1672</span>
+<span class="normal">1673</span>
+<span class="normal">1674</span>
+<span class="normal">1675</span>
+<span class="normal">1676</span>
+<span class="normal">1677</span>
+<span class="normal">1678</span>
+<span class="normal">1679</span>
+<span class="normal">1680</span>
+<span class="normal">1681</span>
+<span class="normal">1682</span>
+<span class="normal">1683</span>
+<span class="normal">1684</span>
+<span class="normal">1685</span>
+<span class="normal">1686</span>
+<span class="normal">1687</span>
+<span class="normal">1688</span>
+<span class="normal">1689</span>
+<span class="normal">1690</span>
+<span class="normal">1691</span>
+<span class="normal">1692</span>
+<span class="normal">1693</span>
+<span class="normal">1694</span>
+<span class="normal">1695</span>
+<span class="normal">1696</span>
+<span class="normal">1697</span>
+<span class="normal">1698</span>
+<span class="normal">1699</span>
+<span class="normal">1700</span>
+<span class="normal">1701</span>
+<span class="normal">1702</span>
+<span class="normal">1703</span>
+<span class="normal">1704</span>
+<span class="normal">1705</span>
+<span class="normal">1706</span>
+<span class="normal">1707</span>
+<span class="normal">1708</span>
+<span class="normal">1709</span>
+<span class="normal">1710</span>
+<span class="normal">1711</span>
+<span class="normal">1712</span>
+<span class="normal">1713</span>
+<span class="normal">1714</span>
+<span class="normal">1715</span>
+<span class="normal">1716</span>
+<span class="normal">1717</span>
+<span class="normal">1718</span>
+<span class="normal">1719</span>
+<span class="normal">1720</span>
+<span class="normal">1721</span>
+<span class="normal">1722</span>
+<span class="normal">1723</span>
+<span class="normal">1724</span>
+<span class="normal">1725</span>
+<span class="normal">1726</span>
+<span class="normal">1727</span>
+<span class="normal">1728</span>
+<span class="normal">1729</span>
+<span class="normal">1730</span>
+<span class="normal">1731</span>
+<span class="normal">1732</span>
+<span class="normal">1733</span>
+<span class="normal">1734</span>
+<span class="normal">1735</span>
+<span class="normal">1736</span>
+<span class="normal">1737</span>
+<span class="normal">1738</span>
+<span class="normal">1739</span>
+<span class="normal">1740</span>
+<span class="normal">1741</span>
+<span class="normal">1742</span>
+<span class="normal">1743</span>
+<span class="normal">1744</span>
+<span class="normal">1745</span>
+<span class="normal">1746</span>
+<span class="normal">1747</span>
+<span class="normal">1748</span>
+<span class="normal">1749</span>
+<span class="normal">1750</span>
+<span class="normal">1751</span>
+<span class="normal">1752</span>
+<span class="normal">1753</span>
+<span class="normal">1754</span>
+<span class="normal">1755</span>
+<span class="normal">1756</span>
+<span class="normal">1757</span>
+<span class="normal">1758</span>
+<span class="normal">1759</span>
+<span class="normal">1760</span>
+<span class="normal">1761</span>
+<span class="normal">1762</span>
+<span class="normal">1763</span>
+<span class="normal">1764</span>
+<span class="normal">1765</span>
+<span class="normal">1766</span>
+<span class="normal">1767</span>
+<span class="normal">1768</span>
+<span class="normal">1769</span>
+<span class="normal">1770</span>
+<span class="normal">1771</span>
+<span class="normal">1772</span>
+<span class="normal">1773</span>
+<span class="normal">1774</span></pre></div></td><td class="code"><div><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="sd">"""</span>
 <span class="sd">Generates a standalone HTML page under /projects for every project card in</span>
 <span class="sd">index.html that has a "Repository" link pointing at GitHub. Each page gets:</span>
@@ -1820,10 +1945,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">bs4</span><span class="w"> </span><span class="kn">import</span> <span class="n">BeautifulSoup</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pygments</span><span class="w"> </span><span class="kn">import</span> <span class="n">highlight</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pygments.formatters</span><span class="w"> </span><span class="kn">import</span> <span class="n">HtmlFormatter</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pygments.lexers</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextLexer</span><span class="p">,</span> <span class="n">get_lexer_for_filename</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pygments.lexer</span><span class="w"> </span><span class="kn">import</span> <span class="n">bygroups</span><span class="p">,</span> <span class="n">inherit</span><span class="p">,</span> <span class="n">using</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pygments.lexers</span><span class="w"> </span><span class="kn">import</span> <span class="n">HtmlLexer</span><span class="p">,</span> <span class="n">TextLexer</span><span class="p">,</span> <span class="n">TypeScriptLexer</span><span class="p">,</span> <span class="n">get_lexer_for_filename</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pygments.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pygments.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassNotFound</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pygments.token</span><span class="w"> </span><span class="kn">import</span> <span class="n">Comment</span><span class="p">,</span> <span class="n">Keyword</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Operator</span><span class="p">,</span> <span class="n">Punctuation</span><span class="p">,</span> <span class="n">Token</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pygments.token</span><span class="w"> </span><span class="kn">import</span> <span class="n">Comment</span><span class="p">,</span> <span class="n">Keyword</span><span class="p">,</span> <span class="n">Name</span><span class="p">,</span> <span class="n">Operator</span><span class="p">,</span> <span class="n">Punctuation</span><span class="p">,</span> <span class="n">String</span><span class="p">,</span> <span class="n">Text</span><span class="p">,</span> <span class="n">Token</span>
 
 <span class="c1"># Sits next to this file in .github/scripts/ - importable as-is, since</span>
 <span class="c1"># Python puts the running script's own directory first on sys.path.</span>
@@ -1853,6 +1979,15 @@
 <span class="c1"># 2: links to repo files kept as blob URLs, made local by link_repo_files</span>
 <span class="n">MARKDOWN_FORMAT</span> <span class="o">=</span> <span class="mi">2</span>
 <span class="n">MARKDOWN_EXTENSIONS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">".md"</span><span class="p">,</span> <span class="s2">".markdown"</span><span class="p">)</span>
+<span class="c1"># And for highlighted code, per file extension: the version of how files</span>
+<span class="c1"># with that extension get highlighted. A file is only reused from its</span>
+<span class="c1"># published page if its extension's entry is the same as on the build that</span>
+<span class="c1"># published it (recorded in the cache as "highlight_formats"), so a lexer</span>
+<span class="c1"># change re-fetches exactly the files it affects - every .svelte file in</span>
+<span class="c1"># every project, say - and nothing else. Extensions not listed are 0, so</span>
+<span class="c1"># adding one here never re-fetches the others.</span>
+<span class="c1"># .svelte 1: SvelteLexer (before: plain text - Pygments has no Svelte lexer)</span>
+<span class="n">HIGHLIGHT_FORMATS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".svelte"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
 <span class="c1"># A language has to make up at least this share of a repo's code (by</span>
 <span class="c1"># bytes, as GitHub counts it) to get a tag. Without a floor every repo</span>
 <span class="c1"># collects a tail of incidental languages - a Dockerfile, an install</span>
@@ -2432,6 +2567,108 @@
     <span class="k">return</span> <span class="n">blob_re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="n">repl</span><span class="p">,</span> <span class="n">html</span><span class="p">)</span>
 
 
+<span class="c1"># A balanced {...}, up to three levels deep - a Svelte template expression</span>
+<span class="c1"># such as {items.map((x) =&gt; ({ id: x }))} or {#each list as { id, name }}.</span>
+<span class="c1"># Single characters, not runs, in the repetitions: [^{}]+ inside (...)*</span>
+<span class="c1"># would make the match ambiguous, and an unclosed "{" would then backtrack</span>
+<span class="c1"># exponentially instead of just failing.</span>
+<span class="n">SVELTE_EXPRESSION</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"\{(?:[^</span><span class="si">{}</span><span class="s2">]|\{(?:[^</span><span class="si">{}</span><span class="s2">]|\{[^</span><span class="si">{}</span><span class="s2">]*\})*\})*\}"</span>
+<span class="c1"># {#if ...}, {:else}, {/each}, {@html ...}, {@render ...}, {#snippet ...}</span>
+<span class="n">SVELTE_BLOCK_TAG_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\s*)([#:/@][a-z]+)"</span><span class="p">)</span>
+<span class="n">_TYPESCRIPT_LEXER</span> <span class="o">=</span> <span class="n">TypeScriptLexer</span><span class="p">()</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_svelte_expression</span><span class="p">(</span><span class="n">lexer</span><span class="p">,</span> <span class="n">match</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Lexes one {...} of a Svelte template: the braces as punctuation, a</span>
+<span class="sd">    leading block tag ({#each, {:else, {/if, {@render) as a keyword - so</span>
+<span class="sd">    code_nav.py can see `{#snippet name(...)}` define `name` - and</span>
+<span class="sd">    everything else as TypeScript, as one piece. Lexing it in one go</span>
+<span class="sd">    rather than through rules that stop at every brace is what keeps an</span>
+<span class="sd">    expression with its own braces in it (an arrow function returning an</span>
+<span class="sd">    object, a destructuring {#each}) tokenized as the TypeScript it is."""</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">text</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">start</span><span class="p">(),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="n">start</span><span class="p">,</span> <span class="n">Punctuation</span><span class="p">,</span> <span class="s2">"{"</span>
+    <span class="n">inner</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="n">text</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="n">tag</span> <span class="o">=</span> <span class="n">SVELTE_BLOCK_TAG_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">inner</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">tag</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">tag</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span>
+            <span class="k">yield</span> <span class="n">offset</span><span class="p">,</span> <span class="n">Text</span><span class="o">.</span><span class="n">Whitespace</span><span class="p">,</span> <span class="n">tag</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">tag</span><span class="o">.</span><span class="n">start</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="n">Keyword</span><span class="p">,</span> <span class="n">tag</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">inner</span><span class="p">,</span> <span class="n">offset</span> <span class="o">=</span> <span class="n">inner</span><span class="p">[</span><span class="n">tag</span><span class="o">.</span><span class="n">end</span><span class="p">():],</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">tag</span><span class="o">.</span><span class="n">end</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">_TYPESCRIPT_LEXER</span><span class="o">.</span><span class="n">get_tokens_unprocessed</span><span class="p">(</span><span class="n">inner</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">offset</span> <span class="o">+</span> <span class="n">index</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">value</span>
+    <span class="k">yield</span> <span class="n">match</span><span class="o">.</span><span class="n">end</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">Punctuation</span><span class="p">,</span> <span class="s2">"}"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SvelteLexer</span><span class="p">(</span><span class="n">HtmlLexer</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Svelte components (.svelte), which Pygments has no lexer for - they</span>
+<span class="sd">    used to be shown as plain text, so code navigation had no tokens to</span>
+<span class="sd">    work with either. A component is HTML with a &lt;script&gt; and a &lt;style&gt;,</span>
+<span class="sd">    so this is Pygments' own HtmlLexer with three changes:</span>
+<span class="sd">      - the &lt;script&gt; is TypeScript rather than JavaScript (`lang="ts"` is</span>
+<span class="sd">        the norm, and TypeScript lexes plain JavaScript just as well)</span>
+<span class="sd">      - every {...} in the markup is a TypeScript expression (see</span>
+<span class="sd">        _svelte_expression): text content ({count}), attribute values</span>
+<span class="sd">        (onclick={handler}, class="row {active ? 'on' : ''}"), and the</span>
+<span class="sd">        attribute shorthands ({value}, {...props})</span>
+<span class="sd">      - block tags ({#if}, {:else}, {/each}, {@render}) are keywords</span>
+<span class="sd">    &lt;style&gt; stays CSS, as in HtmlLexer. A "{" that doesn't close within</span>
+<span class="sd">    three levels of nesting just falls back to plain text, as before."""</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"Svelte"</span>
+    <span class="n">aliases</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"svelte"</span><span class="p">]</span>
+    <span class="n">filenames</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"*.svelte"</span><span class="p">]</span>
+
+    <span class="n">tokens</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"root"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">SVELTE_EXPRESSION</span><span class="p">,</span> <span class="n">_svelte_expression</span><span class="p">),</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s2">"[^&lt;&amp;{]+"</span><span class="p">,</span> <span class="n">Text</span><span class="p">),</span>
+            <span class="n">inherit</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="s2">"tag"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">SVELTE_EXPRESSION</span><span class="p">,</span> <span class="n">_svelte_expression</span><span class="p">),</span>
+            <span class="n">inherit</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="s2">"attr"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">SVELTE_EXPRESSION</span><span class="p">,</span> <span class="n">_svelte_expression</span><span class="p">,</span> <span class="s2">"#pop"</span><span class="p">),</span>
+            <span class="c1"># A quoted value with an expression in it - plain quoted</span>
+            <span class="c1"># values are still the single String token HtmlLexer makes.</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s1">'"(?=[^"]*\{)'</span><span class="p">,</span> <span class="n">String</span><span class="p">,</span> <span class="s2">"attr-double"</span><span class="p">),</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s2">"'(?=[^']*\{)"</span><span class="p">,</span> <span class="n">String</span><span class="p">,</span> <span class="s2">"attr-single"</span><span class="p">),</span>
+            <span class="n">inherit</span><span class="p">,</span>
+        <span class="p">],</span>
+        <span class="s2">"attr-double"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s1">'"'</span><span class="p">,</span> <span class="n">String</span><span class="p">,</span> <span class="s2">"#pop:2"</span><span class="p">),</span>  <span class="c1"># this state and "attr"</span>
+            <span class="p">(</span><span class="n">SVELTE_EXPRESSION</span><span class="p">,</span> <span class="n">_svelte_expression</span><span class="p">),</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s1">'[^"{]+|\{'</span><span class="p">,</span> <span class="n">String</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="s2">"attr-single"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s2">"'"</span><span class="p">,</span> <span class="n">String</span><span class="p">,</span> <span class="s2">"#pop:2"</span><span class="p">),</span>
+            <span class="p">(</span><span class="n">SVELTE_EXPRESSION</span><span class="p">,</span> <span class="n">_svelte_expression</span><span class="p">),</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s2">"[^'{]+|\{"</span><span class="p">,</span> <span class="n">String</span><span class="p">),</span>
+        <span class="p">],</span>
+        <span class="s2">"script-content"</span><span class="p">:</span> <span class="p">[</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s2">"(&lt;)(\s*)(/)(\s*)(script)(\s*)(&gt;)"</span><span class="p">,</span>
+             <span class="n">bygroups</span><span class="p">(</span><span class="n">Punctuation</span><span class="p">,</span> <span class="n">Text</span><span class="p">,</span> <span class="n">Punctuation</span><span class="p">,</span> <span class="n">Text</span><span class="p">,</span> <span class="n">Name</span><span class="o">.</span><span class="n">Tag</span><span class="p">,</span> <span class="n">Text</span><span class="p">,</span> <span class="n">Punctuation</span><span class="p">),</span> <span class="s2">"#pop"</span><span class="p">),</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s2">".+?(?=&lt;\s*/\s*script\s*&gt;)"</span><span class="p">,</span> <span class="n">using</span><span class="p">(</span><span class="n">TypeScriptLexer</span><span class="p">)),</span>
+            <span class="c1"># no closing tag: same fallbacks as HtmlLexer's</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s2">".+?\n"</span><span class="p">,</span> <span class="n">using</span><span class="p">(</span><span class="n">TypeScriptLexer</span><span class="p">),</span> <span class="s2">"#pop"</span><span class="p">),</span>
+            <span class="p">(</span><span class="sa">r</span><span class="s2">".+"</span><span class="p">,</span> <span class="n">using</span><span class="p">(</span><span class="n">TypeScriptLexer</span><span class="p">),</span> <span class="s2">"#pop"</span><span class="p">),</span>
+        <span class="p">],</span>
+    <span class="p">}</span>
+
+
+<span class="c1"># Lexers this script brings along itself, for file types Pygments doesn't</span>
+<span class="c1"># know (get_lexer_for_filename would fall back to plain text for them).</span>
+<span class="c1"># A change to how one of these highlights needs a HIGHLIGHT_FORMATS bump</span>
+<span class="c1"># for its extension, or reused pages keep the old output.</span>
+<span class="n">LOCAL_LEXERS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">".svelte"</span><span class="p">:</span> <span class="n">SvelteLexer</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">file_extension</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">""""src/App.svelte" -&gt; ".svelte"; "Dockerfile" -&gt; ""."""</span>
+    <span class="k">return</span> <span class="n">posixpath</span><span class="o">.</span><span class="n">splitext</span><span class="p">(</span><span class="n">path</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">fetch_highlighted_source</span><span class="p">(</span><span class="n">owner</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">repo</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Fetches one file's raw content and returns it pre-highlighted as</span>
 <span class="sd">    HTML (Pygments, at build time) - no client-side highlighter needed</span>
@@ -2448,7 +2685,8 @@
 
     <span class="n">code</span> <span class="o">=</span> <span class="n">resp</span><span class="o">.</span><span class="n">text</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">lexer</span> <span class="o">=</span> <span class="n">get_lexer_for_filename</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span>
+        <span class="n">local</span> <span class="o">=</span> <span class="n">LOCAL_LEXERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">file_extension</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+        <span class="n">lexer</span> <span class="o">=</span> <span class="n">local</span><span class="p">()</span> <span class="k">if</span> <span class="n">local</span> <span class="k">else</span> <span class="n">get_lexer_for_filename</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">code</span><span class="p">)</span>
     <span class="k">except</span> <span class="n">ClassNotFound</span><span class="p">:</span>
         <span class="n">lexer</span> <span class="o">=</span> <span class="n">TextLexer</span><span class="p">()</span>
 
@@ -3061,7 +3299,7 @@
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">?v=</span><span class="si">{</span><span class="n">hashlib</span><span class="o">.</span><span class="n">sha256</span><span class="p">(</span><span class="n">text</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s1">'utf-8'</span><span class="p">))</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()[:</span><span class="mi">10</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">generate_source_pages</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">rail_html_top</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">rail_html_nested</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">out_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">site_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">blob_shas</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">cached_files</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">branch</span><span class="p">,</span> <span class="n">markdown_current</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">generate_source_pages</span><span class="p">(</span><span class="n">project</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">rail_html_top</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">rail_html_nested</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">out_dir</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">site_root</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">blob_shas</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">cached_files</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">branch</span><span class="p">,</span> <span class="n">markdown_current</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">highlight_formats</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Writes &lt;slug&gt;-source.html (and, for multiple files, &lt;slug&gt;-source/</span>
 <span class="sd">    per-file pages plus a file-tree sidebar on every one of them).</span>
 
@@ -3073,7 +3311,9 @@
 <span class="sd">    cache) - so within one repo, only the files that actually changed</span>
 <span class="sd">    get re-fetched, not the whole source browser at once. Markdown files</span>
 <span class="sd">    additionally need markdown_current (last build used this</span>
-<span class="sd">    MARKDOWN_FORMAT) to be reused.</span>
+<span class="sd">    MARKDOWN_FORMAT) to be reused, and code files need their extension's</span>
+<span class="sd">    entry in highlight_formats (the HIGHLIGHT_FORMATS last build recorded</span>
+<span class="sd">    in the cache) to match this build's.</span>
 
 <span class="sd">    Returns the set of resolved paths it wrote, so main() can tell</span>
 <span class="sd">    cleanup_stale_files which files in projects/ are still current and</span>
@@ -3090,7 +3330,15 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">get_highlighted</span><span class="p">(</span><span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">existing_page_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">old_sha</span> <span class="o">=</span> <span class="n">cached_files</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
         <span class="n">new_sha</span> <span class="o">=</span> <span class="n">blob_shas</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
-        <span class="n">format_ok</span> <span class="o">=</span> <span class="n">markdown_current</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">is_markdown</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">is_markdown</span><span class="p">(</span><span class="n">file_path</span><span class="p">):</span>
+            <span class="n">format_ok</span> <span class="o">=</span> <span class="n">markdown_current</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Missing on both sides means 0 == 0, so an extension that has</span>
+            <span class="c1"># never been bumped keeps being reused - and so does every file</span>
+            <span class="c1"># of a cache entry written before highlight_formats existed,</span>
+            <span class="c1"># except the extensions listed in HIGHLIGHT_FORMATS.</span>
+            <span class="n">ext</span> <span class="o">=</span> <span class="n">file_extension</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span>
+            <span class="n">format_ok</span> <span class="o">=</span> <span class="n">highlight_formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ext</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="n">HIGHLIGHT_FORMATS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ext</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">old_sha</span> <span class="ow">and</span> <span class="n">new_sha</span> <span class="ow">and</span> <span class="n">old_sha</span> <span class="o">==</span> <span class="n">new_sha</span> <span class="ow">and</span> <span class="n">format_ok</span><span class="p">:</span>
             <span class="n">cached</span> <span class="o">=</span> <span class="n">extract_highlighted</span><span class="p">(</span><span class="n">existing_page_path</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">cached</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -3329,7 +3577,8 @@
 
         <span class="k">if</span> <span class="n">files</span><span class="p">:</span>
             <span class="n">markdown_current</span> <span class="o">=</span> <span class="n">cache_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"markdown_format"</span><span class="p">)</span> <span class="o">==</span> <span class="n">MARKDOWN_FORMAT</span>
-            <span class="n">written</span> <span class="o">|=</span> <span class="n">generate_source_pages</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">rail_html_top</span><span class="p">,</span> <span class="n">rail_html_nested</span><span class="p">,</span> <span class="n">PROJECTS_DIR</span><span class="p">,</span> <span class="n">SITE_ROOT</span><span class="p">,</span> <span class="n">blob_shas</span><span class="p">,</span> <span class="n">cached_files</span><span class="p">,</span> <span class="n">default_branch</span><span class="p">,</span> <span class="n">markdown_current</span><span class="p">)</span>
+            <span class="n">highlight_formats</span> <span class="o">=</span> <span class="n">cache_entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"highlight_formats"</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="n">written</span> <span class="o">|=</span> <span class="n">generate_source_pages</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">files</span><span class="p">,</span> <span class="n">rail_html_top</span><span class="p">,</span> <span class="n">rail_html_nested</span><span class="p">,</span> <span class="n">PROJECTS_DIR</span><span class="p">,</span> <span class="n">SITE_ROOT</span><span class="p">,</span> <span class="n">blob_shas</span><span class="p">,</span> <span class="n">cached_files</span><span class="p">,</span> <span class="n">default_branch</span><span class="p">,</span> <span class="n">markdown_current</span><span class="p">,</span> <span class="n">highlight_formats</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">commit_count</span> <span class="ow">and</span> <span class="n">commit_cards_html</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">commits_page</span> <span class="o">=</span> <span class="n">render_commits_page</span><span class="p">(</span><span class="n">project</span><span class="p">,</span> <span class="n">rail_html_top</span><span class="p">,</span> <span class="n">commit_cards_html</span><span class="p">)</span>
@@ -3349,6 +3598,7 @@
                 <span class="s2">"pushed_at"</span><span class="p">:</span> <span class="n">pushed_at</span><span class="p">,</span>
                 <span class="s2">"readme_format"</span><span class="p">:</span> <span class="n">README_FORMAT</span><span class="p">,</span>
                 <span class="s2">"markdown_format"</span><span class="p">:</span> <span class="n">MARKDOWN_FORMAT</span><span class="p">,</span>
+                <span class="s2">"highlight_formats"</span><span class="p">:</span> <span class="n">HIGHLIGHT_FORMATS</span><span class="p">,</span>
                 <span class="s2">"source_entries"</span><span class="p">:</span> <span class="n">project</span><span class="p">[</span><span class="s2">"source_entries"</span><span class="p">],</span>
                 <span class="s2">"files"</span><span class="p">:</span> <span class="n">blob_shas</span><span class="p">,</span>
                 <span class="s2">"source_entries_format"</span><span class="p">:</span> <span class="n">SOURCE_ENTRIES_FORMAT</span><span class="p">,</span>
@@ -3377,6 +3627,6 @@
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

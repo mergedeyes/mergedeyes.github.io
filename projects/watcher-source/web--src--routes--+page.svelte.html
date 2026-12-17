@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -131,68 +131,68 @@
 <span class="normal">54</span>
 <span class="normal">55</span>
 <span class="normal">56</span>
-<span class="normal">57</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { live } from '#lib/live.svelte.ts';
-	import HostProblemsPanel from '#lib/HostProblemsPanel.svelte';
-	import ServicePanel from '#lib/ServicePanel.svelte';
-	import Totals from '#lib/Totals.svelte';
+<span class="normal">57</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/live.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">HostProblemsPanel</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/HostProblemsPanel.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">ServicePanel</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/ServicePanel.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">Totals</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/Totals.svelte'</span><span class="p">;</span>
 
-	let summary = $derived(live.summary);
-&lt;/script&gt;
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">summary</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">live</span><span class="p">.</span><span class="nx">summary</span><span class="p">);</span>
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;div class="content"&gt;
-	&lt;div class="page-head"&gt;&lt;h1&gt;Tactical Overview&lt;/h1&gt;&lt;/div&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;</span>
+	<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"page-head"</span><span class="p">&gt;&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>Tactical Overview<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-	{#if !summary}
-		&lt;p class="notice"&gt;Loading…&lt;/p&gt;
-	{:else}
-		&lt;div class="totals"&gt;
-			&lt;Totals
-				title="Host Status Totals"
-				items={[
-					{ key: 'total', label: 'Total', count: summary.hosts.total, href: '/hosts' },
-					{ key: 'up', label: 'Up', count: summary.hosts.up, href: '/hosts?state=up', state: 'ok' },
-					{ key: 'down', label: 'Down', count: summary.hosts.down, href: '/hosts?state=down', state: 'critical' },
-					{ key: 'pending', label: 'Pending', count: summary.hosts.pending, href: '/hosts?state=pending' }
-				]}
-			/&gt;
-			&lt;Totals
-				title="Service Status Totals"
-				items={[
-					{ key: 'total', label: 'Total', count: summary.services.total, href: '/services' },
-					{ key: 'ok', label: 'OK', count: summary.services.ok, href: '/services?state=ok', state: 'ok' },
-					{ key: 'warning', label: 'Warning', count: summary.services.warning, href: '/services?state=warning', state: 'warning' },
-					{ key: 'critical', label: 'Critical', count: summary.services.critical, href: '/services?state=critical', state: 'critical' },
-					{ key: 'unknown', label: 'Unknown', count: summary.services.unknown, href: '/services?state=unknown', state: 'unknown' },
-					{ key: 'pending', label: 'Pending', count: summary.services.pending, href: '/services?state=pending' }
-				]}
-			/&gt;
-		&lt;/div&gt;
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">summary</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Loading…<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"totals"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">Totals</span>
+				<span class="na">title</span><span class="o">=</span><span class="s">"Host Status Totals"</span>
+				<span class="na">items</span><span class="o">=</span><span class="p">{[</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'total'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Total'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.hosts.total</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/hosts'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'up'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Up'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.hosts.up</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/hosts?state=up'</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s1">'ok'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'down'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Down'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.hosts.down</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/hosts?state=down'</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s1">'critical'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'pending'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Pending'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.hosts.pending</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/hosts?state=pending'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">				</span><span class="p">]}</span>
+			<span class="p">/&gt;</span>
+			<span class="p">&lt;</span><span class="nt">Totals</span>
+				<span class="na">title</span><span class="o">=</span><span class="s">"Service Status Totals"</span>
+				<span class="na">items</span><span class="o">=</span><span class="p">{[</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'total'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Total'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.services.total</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/services'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'ok'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'OK'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.services.ok</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/services?state=ok'</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s1">'ok'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'warning'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Warning'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.services.warning</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/services?state=warning'</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s1">'warning'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'critical'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Critical'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.services.critical</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/services?state=critical'</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s1">'critical'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'unknown'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Unknown'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.services.unknown</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/services?state=unknown'</span><span class="p">,</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="s1">'unknown'</span><span class="w"> </span><span class="p">},</span>
+<span class="w">					</span><span class="p">{</span><span class="w"> </span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="s1">'pending'</span><span class="p">,</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Pending'</span><span class="p">,</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="kt">summary.services.pending</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="s1">'/services?state=pending'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">				</span><span class="p">]}</span>
+			<span class="p">/&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-		&lt;HostProblemsPanel title="Hosts DOWN" hideEmpty /&gt;
-		&lt;ServicePanel title="Service Problems" filter={{ problems: true }} sort="status" empty="No problems." /&gt;
-	{/if}
-&lt;/div&gt;
+		<span class="p">&lt;</span><span class="nt">HostProblemsPanel</span> <span class="na">title</span><span class="o">=</span><span class="s">"Hosts DOWN"</span> <span class="na">hideEmpty</span> <span class="p">/&gt;</span>
+		<span class="p">&lt;</span><span class="nt">ServicePanel</span> <span class="na">title</span><span class="o">=</span><span class="s">"Service Problems"</span> <span class="na">filter</span><span class="o">=</span><span class="p">{{</span><span class="w"> </span><span class="nx">problems</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}}</span> <span class="na">sort</span><span class="o">=</span><span class="s">"status"</span> <span class="na">empty</span><span class="o">=</span><span class="s">"No problems."</span> <span class="p">/&gt;</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.totals {
-		display: grid;
-		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		gap: 16px;
-		margin-bottom: 16px;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">totals</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="k">grid</span><span class="p">;</span>
+<span class="w">		</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="n">fr</span><span class="p">)</span><span class="w"> </span><span class="nf">minmax</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="n">fr</span><span class="p">);</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	@media (max-width: 960px) {
-		.totals {
-			grid-template-columns: 1fr;
-		}
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="p">@</span><span class="k">media</span><span class="w"> </span><span class="o">(</span><span class="nt">max-width</span><span class="o">:</span><span class="w"> </span><span class="nt">960px</span><span class="o">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="p">.</span><span class="nc">totals</span><span class="w"> </span><span class="p">{</span>
+<span class="w">			</span><span class="k">grid-template-columns</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="n">fr</span><span class="p">;</span>
+<span class="w">		</span><span class="p">}</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>web/src/routes/config/[kind]/+page.svelte — Watcher — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
-  <script src="../../code-nav.js?v=0f437dd7" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=dbadceb1" />
+  <script src="../../code-nav.js?v=dbadceb1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="web/src/routes/config/[kind]/+page.svelte" data-code-nav="../watcher-source-index.json?v=c205dcd2a9">
+      <section class="section source-page" data-file="web/src/routes/config/[kind]/+page.svelte" data-code-nav="../watcher-source-index.json?v=f18d5b04ce">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../watcher.html" class="link">watcher</a> / source
@@ -329,266 +329,266 @@
 <span class="normal">252</span>
 <span class="normal">253</span>
 <span class="normal">254</span>
-<span class="normal">255</span></pre></div></td><td class="code"><div><pre><span></span>&lt;script lang="ts"&gt;
-	import { count } from '#lib/format.ts';
-	import { page } from '$app/state';
-	import type { ConfigObject } from '#lib/api.ts';
-	import { config, editHref, fileHref, objectId } from '#lib/config.svelte.ts';
-	import ConfigHead from '#lib/ConfigHead.svelte';
-	import EditMenu from '#lib/EditMenu.svelte';
-	import { live } from '#lib/live.svelte.ts';
-	import { RELATIONS, remote } from '#lib/membership.ts';
-	import { KINDS } from '#lib/schema.ts';
+<span class="normal">255</span></pre></div></td><td class="code"><div><pre><span></span><span class="p">&lt;</span><span class="nt">script</span> <span class="na">lang</span><span class="o">=</span><span class="s">"ts"</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">count</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/format.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'$app/state'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">ConfigObject</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/api.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">config</span><span class="p">,</span><span class="w"> </span><span class="nx">editHref</span><span class="p">,</span><span class="w"> </span><span class="nx">fileHref</span><span class="p">,</span><span class="w"> </span><span class="nx">objectId</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/config.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">ConfigHead</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/ConfigHead.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="nx">EditMenu</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/EditMenu.svelte'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">live</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/live.svelte.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">RELATIONS</span><span class="p">,</span><span class="w"> </span><span class="nx">remote</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/membership.ts'</span><span class="p">;</span>
+<span class="w">	</span><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">KINDS</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'#lib/schema.ts'</span><span class="p">;</span>
 
-	/** A contact's channels besides email, in the form's order. */
-	const CHANNELS = ['webhook', 'slack', 'teams', 'telegram', 'ntfy', 'gotify', 'pagerduty', 'script'];
+<span class="w">	</span><span class="cm">/** A contact's channels besides email, in the form's order. */</span>
+<span class="w">	</span><span class="kd">const</span><span class="w"> </span><span class="nx">CHANNELS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'webhook'</span><span class="p">,</span><span class="w"> </span><span class="s1">'slack'</span><span class="p">,</span><span class="w"> </span><span class="s1">'teams'</span><span class="p">,</span><span class="w"> </span><span class="s1">'telegram'</span><span class="p">,</span><span class="w"> </span><span class="s1">'ntfy'</span><span class="p">,</span><span class="w"> </span><span class="s1">'gotify'</span><span class="p">,</span><span class="w"> </span><span class="s1">'pagerduty'</span><span class="p">,</span><span class="w"> </span><span class="s1">'script'</span><span class="p">];</span>
 
-	let kind = $derived(KINDS.find((k) =&gt; k.path === page.params.kind));
-	let query = $state('');
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">(</span><span class="nx">KINDS</span><span class="p">.</span><span class="nx">find</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">k</span><span class="p">.</span><span class="nx">path</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="nx">page</span><span class="p">.</span><span class="nx">params</span><span class="p">.</span><span class="nx">kind</span><span class="p">));</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$state</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span>
 
-	$effect(() =&gt; {
-		void live.reloads;
-		config.load();
-	});
+<span class="w">	</span><span class="nx">$effect</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="ow">void</span><span class="w"> </span><span class="nx">live</span><span class="p">.</span><span class="nx">reloads</span><span class="p">;</span>
+<span class="w">		</span><span class="nx">config</span><span class="p">.</span><span class="nx">load</span><span class="p">();</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function list(v: unknown): string {
-		if (v === undefined || v === null) return '';
-		return Array.isArray(v) ? v.join(', ') : String(v);
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">v</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">v</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">v</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">v</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	let rows = $derived.by(() =&gt; {
-		if (!kind) return [];
-		const q = query.trim().toLowerCase();
-		return config
-			.of(kind.kind)
-			.filter((o) =&gt; !q || JSON.stringify(o.fields).toLowerCase().includes(q))
-			.sort((a, b) =&gt; a.name.localeCompare(b.name, undefined, { numeric: true }));
-	});
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">.</span><span class="nx">by</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">kind</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">query</span><span class="p">.</span><span class="nx">trim</span><span class="p">().</span><span class="nx">toLowerCase</span><span class="p">();</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">config</span>
+<span class="w">			</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="p">)</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">o</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="o">!</span><span class="nx">q</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">JSON</span><span class="p">.</span><span class="nx">stringify</span><span class="p">(</span><span class="nx">o</span><span class="p">.</span><span class="nx">fields</span><span class="p">).</span><span class="nx">toLowerCase</span><span class="p">().</span><span class="nx">includes</span><span class="p">(</span><span class="nx">q</span><span class="p">))</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">sort</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nx">name</span><span class="p">.</span><span class="nx">localeCompare</span><span class="p">(</span><span class="nx">b</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="kc">undefined</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">numeric</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}));</span>
+<span class="w">	</span><span class="p">});</span>
 
-	/** On the check list: the built-in checks no check of the same name replaces. */
-	let builtins = $derived.by(() =&gt; {
-		if (kind?.kind !== 'check') return [];
-		const q = query.trim().toLowerCase();
-		return config.builtins.filter(
-			(b) =&gt; !config.find('check', b.name) &amp;&amp; (!q || `${b.name} ${b.title} ${b.summary}`.toLowerCase().includes(q))
-		);
-	});
+<span class="w">	</span><span class="cm">/** On the check list: the built-in checks no check of the same name replaces. */</span>
+<span class="w">	</span><span class="kd">let</span><span class="w"> </span><span class="nx">builtins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">$derived</span><span class="p">.</span><span class="nx">by</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">kind</span><span class="o">?</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'check'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">query</span><span class="p">.</span><span class="nx">trim</span><span class="p">().</span><span class="nx">toLowerCase</span><span class="p">();</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">builtins</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span>
+<span class="w">			</span><span class="p">(</span><span class="nx">b</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="o">!</span><span class="nx">config</span><span class="p">.</span><span class="nx">find</span><span class="p">(</span><span class="s1">'check'</span><span class="p">,</span><span class="w"> </span><span class="nx">b</span><span class="p">.</span><span class="nx">name</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">q</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">b</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">b</span><span class="p">.</span><span class="nx">title</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">b</span><span class="p">.</span><span class="nx">summary</span><span class="si">}</span><span class="sb">`</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">().</span><span class="nx">includes</span><span class="p">(</span><span class="nx">q</span><span class="p">))</span>
+<span class="w">		</span><span class="p">);</span>
+<span class="w">	</span><span class="p">});</span>
 
-	function keys(o: ConfigObject) {
-		return Object.keys(o.fields)
-			.filter((k) =&gt; k !== 'name')
-			.join(', ');
-	}
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">keys</span><span class="p">(</span><span class="nx">o</span><span class="o">:</span><span class="w"> </span><span class="kt">ConfigObject</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">keys</span><span class="p">(</span><span class="nx">o</span><span class="p">.</span><span class="nx">fields</span><span class="p">)</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">k</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">k</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'name'</span><span class="p">)</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** Schedule windows in one line: `sun 02:00-04:00; daily 12:00-12:30`. */
-	function windows(v: unknown): string {
-		if (!Array.isArray(v)) return '';
-		return v
-			.map((w) =&gt; {
-				const t = (w ?? {}) as Record&lt;string, unknown&gt;;
-				const days = Array.isArray(t.days) &amp;&amp; t.days.length ? t.days.join(', ') : String(t.from ?? '').includes('-') ? '' : 'daily';
-				return `${days} ${t.from ?? ''}-${t.to ?? ''}`.trim();
-			})
-			.join('; ');
-	}
+<span class="w">	</span><span class="cm">/** Schedule windows in one line: `sun 02:00-04:00; daily 12:00-12:30`. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">windows</span><span class="p">(</span><span class="nx">v</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">v</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">v</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">w</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">				</span><span class="kd">const</span><span class="w"> </span><span class="nx">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">w</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="p">{})</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">unknown</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">				</span><span class="kd">const</span><span class="w"> </span><span class="nx">days</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="nx">days</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">days</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">t</span><span class="p">.</span><span class="nx">days</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">t</span><span class="p">.</span><span class="kr">from</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">).</span><span class="nx">includes</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">''</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">'daily'</span><span class="p">;</span>
+<span class="w">				</span><span class="k">return</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">days</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">t</span><span class="p">.</span><span class="kr">from</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="sb">-</span><span class="si">${</span><span class="nx">t</span><span class="p">.</span><span class="nx">to</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="sb">`</span><span class="p">.</span><span class="nx">trim</span><span class="p">();</span>
+<span class="w">			</span><span class="p">})</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">'; '</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-	/** A selector in one line: `all`, a list, or `groups: prod; node: dc1`. */
-	function selector(v: unknown): string {
-		if (v === undefined || v === null) return '';
-		if (Array.isArray(v)) return v.join(', ');
-		if (typeof v !== 'object') return String(v);
-		const entries = Object.entries(v as Record&lt;string, unknown&gt;);
-		if (entries.length === 0) return 'all';
-		return entries
-			.map(([k, x]) =&gt; `${k}: ${x !== null &amp;&amp; typeof x === 'object' &amp;&amp; !Array.isArray(x) ? selector(x) : list(x)}`)
-			.join('; ');
-	}
+<span class="w">	</span><span class="cm">/** A selector in one line: `all`, a list, or `groups: prod; node: dc1`. */</span>
+<span class="w">	</span><span class="kd">function</span><span class="w"> </span><span class="nx">selector</span><span class="p">(</span><span class="nx">v</span><span class="o">:</span><span class="w"> </span><span class="kt">unknown</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">v</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">v</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">v</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="ow">typeof</span><span class="w"> </span><span class="nx">v</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="s1">'object'</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">v</span><span class="p">);</span>
+<span class="w">		</span><span class="kd">const</span><span class="w"> </span><span class="nx">entries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">entries</span><span class="p">(</span><span class="nx">v</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">Record</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">unknown</span><span class="o">&gt;</span><span class="p">);</span>
+<span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">entries</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s1">'all'</span><span class="p">;</span>
+<span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">entries</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">map</span><span class="p">(([</span><span class="nx">k</span><span class="p">,</span><span class="w"> </span><span class="nx">x</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">k</span><span class="si">}</span><span class="sb">: </span><span class="si">${</span><span class="nx">x</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="ow">typeof</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'object'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="nb">Array</span><span class="p">.</span><span class="nx">isArray</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">selector</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="p">)</span>
+<span class="w">			</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="s1">'; '</span><span class="p">);</span>
+<span class="w">	</span><span class="p">}</span>
 
-&lt;/script&gt;
+<span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
 
-&lt;!-- A membership list: what the object lists, then (muted) what lists it on the other side. --&gt;
-{#snippet both(o: ConfigObject)}
-	{@const rel = RELATIONS[o.kind]}
-	{#if rel}
-		{@const own = list(o.fields[rel.field])}
-		{own}{#each remote(config.objects, o.kind, o.name, own.split(', ').filter(Boolean)) as r, i (r.name)}{own || i ? ', ' : ''}&lt;span
-				class="muted" title={r.pattern ? `${rel.other} ${r.name}: pattern ${r.pattern}` : `listed on ${rel.other} ${r.name}`}&gt;{r.name}&lt;/span
-			&gt;{/each}
-	{/if}
-{/snippet}
+<span class="cm">&lt;!-- A membership list: what the object lists, then (muted) what lists it on the other side. --&gt;</span>
+<span class="p">{</span><span class="k">#snippet</span><span class="w"> </span><span class="nx">both</span><span class="p">(</span><span class="nx">o</span><span class="o">:</span><span class="w"> </span><span class="kt">ConfigObject</span><span class="p">)}</span>
+	<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">rel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">RELATIONS</span><span class="p">[</span><span class="nx">o</span><span class="p">.</span><span class="nx">kind</span><span class="p">]}</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">rel</span><span class="p">}</span>
+		<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">own</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">o</span><span class="p">.</span><span class="nx">fields</span><span class="p">[</span><span class="nx">rel</span><span class="p">.</span><span class="nx">field</span><span class="p">])}</span>
+		<span class="p">{</span><span class="nx">own</span><span class="p">}{</span><span class="k">#each</span><span class="w"> </span><span class="nx">remote</span><span class="p">(</span><span class="nx">config</span><span class="p">.</span><span class="nx">objects</span><span class="p">,</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">kind</span><span class="p">,</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">name</span><span class="p">,</span><span class="w"> </span><span class="nx">own</span><span class="p">.</span><span class="nx">split</span><span class="p">(</span><span class="s1">', '</span><span class="p">).</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">))</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">r</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">r</span><span class="p">.</span><span class="nx">name</span><span class="p">)}{</span><span class="nx">own</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">', '</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;</span><span class="nt">span</span>
+				<span class="na">class</span><span class="o">=</span><span class="s">"muted"</span> <span class="na">title</span><span class="o">=</span><span class="p">{</span><span class="nx">r</span><span class="p">.</span><span class="nx">pattern</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">rel</span><span class="p">.</span><span class="nx">other</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">r</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">: pattern </span><span class="si">${</span><span class="nx">r</span><span class="p">.</span><span class="nx">pattern</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="sb">`listed on </span><span class="si">${</span><span class="nx">rel</span><span class="p">.</span><span class="nx">other</span><span class="si">}</span><span class="sb"> </span><span class="si">${</span><span class="nx">r</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">`</span><span class="p">}&gt;{</span><span class="nx">r</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">span</span>
+			<span class="p">&gt;{</span><span class="k">/each</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">{</span><span class="k">/snippet</span><span class="p">}</span>
 
-&lt;div class="content"&gt;
-	{#if !kind}
-		&lt;p class="notice"&gt;Unknown object type.&lt;/p&gt;
-	{:else}
-		&lt;div class="page-head"&gt;
-			&lt;h1&gt;{kind.label} &lt;span class="muted"&gt;{count(rows.length + builtins.length)}&lt;/span&gt;&lt;/h1&gt;
-			&lt;div class="actions"&gt;
-				&lt;input type="search" placeholder="Search" bind:value={query} aria-label="Search" /&gt;
-				{#if config.writable &amp;&amp; kind.kind === 'host'}
-					&lt;!-- Kinds of hosts with settings of their own get a form with those settings open. --&gt;
-					&lt;EditMenu
-						label="Add Host"
-						primary
-						targets={[
-							{ label: 'Host', href: editHref(kind.path) },
-							{ label: 'Proxmox VE', href: `${editHref(kind.path)}?type=proxmox`, hint: 'a Proxmox VE server, or a VM or container on one' }
-						]}
-					/&gt;
-				{:else if config.writable}
-					&lt;a class="btn primary" href={editHref(kind.path)}&gt;Add {kind.one}&lt;/a&gt;
-				{/if}
-			&lt;/div&gt;
-		&lt;/div&gt;
-		&lt;ConfigHead /&gt;
+<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"content"</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="o">!</span><span class="nx">kind</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">"notice"</span><span class="p">&gt;</span>Unknown object type.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+	<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+		<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"page-head"</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;{</span><span class="nx">kind</span><span class="p">.</span><span class="nx">label</span><span class="p">}</span> <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">count</span><span class="p">(</span><span class="nx">rows</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">builtins</span><span class="p">.</span><span class="nx">length</span><span class="p">)}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+			<span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"actions"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">"search"</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">"Search"</span> <span class="na">bind:value</span><span class="o">=</span><span class="p">{</span><span class="nx">query</span><span class="p">}</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">"Search"</span> <span class="p">/&gt;</span>
+				<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">writable</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="p">}</span>
+					<span class="cm">&lt;!-- Kinds of hosts with settings of their own get a form with those settings open. --&gt;</span>
+					<span class="p">&lt;</span><span class="nt">EditMenu</span>
+						<span class="na">label</span><span class="o">=</span><span class="s">"Add Host"</span>
+						<span class="na">primary</span>
+						<span class="na">targets</span><span class="o">=</span><span class="p">{[</span>
+<span class="w">							</span><span class="p">{</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Host'</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="kt">editHref</span><span class="p">(</span><span class="nx">kind</span><span class="p">.</span><span class="nx">path</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">							</span><span class="p">{</span><span class="w"> </span><span class="nx">label</span><span class="o">:</span><span class="w"> </span><span class="s1">'Proxmox VE'</span><span class="p">,</span><span class="w"> </span><span class="nx">href</span><span class="o">:</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">editHref</span><span class="p">(</span><span class="nx">kind</span><span class="p">.</span><span class="nx">path</span><span class="p">)</span><span class="si">}</span><span class="sb">?type=proxmox`</span><span class="p">,</span><span class="w"> </span><span class="nx">hint</span><span class="o">:</span><span class="w"> </span><span class="s1">'a Proxmox VE server, or a VM or container on one'</span><span class="w"> </span><span class="p">}</span>
+<span class="w">						</span><span class="p">]}</span>
+					<span class="p">/&gt;</span>
+				<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">writable</span><span class="p">}</span>
+					<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"btn primary"</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">editHref</span><span class="p">(</span><span class="nx">kind</span><span class="p">.</span><span class="nx">path</span><span class="p">)}&gt;</span>Add <span class="p">{</span><span class="nx">kind</span><span class="p">.</span><span class="nx">one</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+				<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+			<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+		<span class="p">&lt;</span><span class="nt">ConfigHead</span> <span class="p">/&gt;</span>
 
-		{#if config.loaded}
-			&lt;section class="panel"&gt;
-				&lt;table class="grid"&gt;
-					&lt;thead&gt;
-						&lt;tr&gt;
-							&lt;th&gt;Name&lt;/th&gt;
-							{#if kind.kind === 'host'}
-								&lt;th&gt;Address&lt;/th&gt;
-								&lt;th&gt;Host Groups&lt;/th&gt;
-								&lt;th class="hide-narrow"&gt;Services&lt;/th&gt;
-							{:else if kind.kind === 'service'}
-								&lt;th&gt;Check&lt;/th&gt;
-								&lt;th class="hide-narrow"&gt;Service Groups&lt;/th&gt;
-							{:else if kind.kind === 'check'}
-								&lt;th&gt;Command&lt;/th&gt;
-							{:else if kind.kind === 'hostgroup'}
-								&lt;th&gt;Title&lt;/th&gt;
-								&lt;th&gt;Members&lt;/th&gt;
-								&lt;th class="hide-narrow"&gt;Services&lt;/th&gt;
-							{:else if kind.kind === 'servicegroup'}
-								&lt;th&gt;Title&lt;/th&gt;
-								&lt;th&gt;Services&lt;/th&gt;
-							{:else if kind.kind === 'contactgroup'}
-								&lt;th&gt;Title&lt;/th&gt;
-								&lt;th&gt;Members&lt;/th&gt;
-							{:else if kind.kind === 'downtimegroup'}
-								&lt;th&gt;Title&lt;/th&gt;
-								&lt;th&gt;Hosts&lt;/th&gt;
-								&lt;th&gt;Schedule&lt;/th&gt;
-							{:else if kind.kind === 'timeperiod'}
-								&lt;th&gt;Title&lt;/th&gt;
-								&lt;th&gt;Schedule&lt;/th&gt;
-							{:else if kind.kind === 'contact'}
-								&lt;th&gt;Email&lt;/th&gt;
-								&lt;th class="hide-narrow"&gt;Channels&lt;/th&gt;
-								&lt;th class="hide-narrow"&gt;Groups&lt;/th&gt;
-							{:else if kind.kind === 'notify'}
-								&lt;th&gt;To&lt;/th&gt;
-								&lt;th&gt;Match&lt;/th&gt;
-								&lt;th class="hide-narrow"&gt;States&lt;/th&gt;
-								&lt;th class="hide-narrow"&gt;Time Period&lt;/th&gt;
-							{:else if kind.kind === 'dependency'}
-								&lt;th&gt;On&lt;/th&gt;
-								&lt;th&gt;Match&lt;/th&gt;
-								&lt;th class="hide-narrow"&gt;States&lt;/th&gt;
-							{:else}
-								&lt;th&gt;Fields&lt;/th&gt;
-							{/if}
-							&lt;th class="hide-narrow"&gt;File&lt;/th&gt;
-							{#if config.writable}&lt;th&gt;&lt;/th&gt;{/if}
-						&lt;/tr&gt;
-					&lt;/thead&gt;
-					&lt;tbody&gt;
-						{#each rows as o, i (i)}
-							{@const f = o.fields}
-							&lt;tr class:disabled={f.enabled === false}&gt;
-								&lt;td class="nowrap"&gt;
-									{#if o.name}&lt;a href={editHref(kind.path, o.name)}&gt;{o.name}&lt;/a&gt;{:else}&lt;a class="muted" href={editHref(kind.path, objectId(o))}&gt;(unnamed)&lt;/a&gt;{/if}
-								&lt;/td&gt;
-								{#if kind.kind === 'host'}
-									&lt;td class="mono"&gt;{f.address ?? ''}&lt;/td&gt;
-									&lt;td&gt;{@render both(o)}&lt;/td&gt;
-									&lt;td class="hide-narrow"&gt;{[list(f.services), list(f.servicegroups)].filter(Boolean).join(' · ')}&lt;/td&gt;
-								{:else if kind.kind === 'service'}
-									&lt;td class="mono info"&gt;{f.passive === true ? 'passive' : f.command !== undefined ? list(f.command) : list(f.check ?? o.name)}&lt;/td&gt;
-									&lt;td class="hide-narrow"&gt;{@render both(o)}&lt;/td&gt;
-								{:else if kind.kind === 'check'}
-									&lt;td class="mono info"&gt;{f.passive === true ? 'passive' : f.builtin !== undefined ? `built-in ${list(f.builtin)}` : list(f.command)}&lt;/td&gt;
-								{:else if kind.kind === 'hostgroup'}
-									&lt;td&gt;{list(f.title)}&lt;/td&gt;
-									&lt;td class="mono"&gt;{@render both(o)}&lt;/td&gt;
-									&lt;td class="hide-narrow"&gt;{[list(f.services), list(f.servicegroups)].filter(Boolean).join(' · ')}&lt;/td&gt;
-								{:else if kind.kind === 'servicegroup'}
-									&lt;td&gt;{list(f.title)}&lt;/td&gt;
-									&lt;td class="mono"&gt;{@render both(o)}&lt;/td&gt;
-								{:else if kind.kind === 'contactgroup'}
-									&lt;td&gt;{list(f.title)}&lt;/td&gt;
-									&lt;td class="mono"&gt;{@render both(o)}&lt;/td&gt;
-								{:else if kind.kind === 'downtimegroup'}
-									&lt;td&gt;{list(f.title)}&lt;/td&gt;
-									&lt;td class="mono"&gt;{[list(f.members), list(f.hostgroups)].filter(Boolean).join(' · ')}&lt;/td&gt;
-									&lt;td class="mono"&gt;{windows(f.schedule)}&lt;/td&gt;
-								{:else if kind.kind === 'timeperiod'}
-									&lt;td&gt;{list(f.title)}&lt;/td&gt;
-									&lt;td class="mono"&gt;{windows(f.schedule)}&lt;/td&gt;
-								{:else if kind.kind === 'contact'}
-									&lt;td&gt;{list(f.email)}&lt;/td&gt;
-									&lt;td class="hide-narrow"&gt;{CHANNELS.filter((c) =&gt; f[c] !== undefined).join(', ')}&lt;/td&gt;
-									&lt;td class="hide-narrow"&gt;{@render both(o)}&lt;/td&gt;
-								{:else if kind.kind === 'notify'}
-									&lt;td&gt;{[list(f.contacts), list(f.contact_groups)].filter(Boolean).join(', ')}&lt;/td&gt;
-									&lt;td class="mono"&gt;{[f.hosts !== undefined ? `hosts ${selector(f.hosts)}` : '', f.services !== undefined ? `services ${selector(f.services)}` : ''].filter(Boolean).join(' · ') || 'all'}&lt;/td&gt;
-									&lt;td class="hide-narrow"&gt;{list(f.states) || 'all'}&lt;/td&gt;
-									&lt;td class="hide-narrow"&gt;{list(f.period) || 'always'}&lt;/td&gt;
-								{:else if kind.kind === 'dependency'}
-									&lt;td class="mono"&gt;{list(f.on)}&lt;/td&gt;
-									&lt;td class="mono"&gt;{[f.hosts !== undefined ? `hosts ${selector(f.hosts)}` : '', f.services !== undefined ? `services ${selector(f.services)}` : ''].filter(Boolean).join(' · ') || 'all'}&lt;/td&gt;
-									&lt;td class="hide-narrow"&gt;{list(f.states) || 'defaults'}&lt;/td&gt;
-								{:else}
-									&lt;td class="mono"&gt;{keys(o)}&lt;/td&gt;
-								{/if}
-								&lt;td class="nowrap hide-narrow"&gt;&lt;a class="mono" href={fileHref(o.path, o.line)}&gt;{o.path}:{o.line}&lt;/a&gt;&lt;/td&gt;
-								{#if config.writable}
-									&lt;td class="nowrap"&gt;&lt;a href="/config/{kind.path}/edit?clone={encodeURIComponent(objectId(o))}"&gt;Clone&lt;/a&gt;&lt;/td&gt;
-								{/if}
-							&lt;/tr&gt;
-						{:else}
-							{#if builtins.length === 0}&lt;tr&gt;&lt;td colspan="7" class="empty"&gt;No {kind.label.toLowerCase()}.&lt;/td&gt;&lt;/tr&gt;{/if}
-						{/each}
-						{#each builtins as b (b.name)}
-							&lt;tr class="builtin"&gt;
-								&lt;td class="nowrap mono"&gt;{b.name}&lt;/td&gt;
-								&lt;td&gt;&lt;span class="title"&gt;{b.title}&lt;/span&gt; &lt;span class="muted"&gt;{b.summary}&lt;/span&gt;&lt;/td&gt;
-								&lt;td class="hide-narrow muted"&gt;built-in&lt;/td&gt;
-								{#if config.writable}
-									&lt;td class="nowrap"&gt;&lt;a href="/config/services/edit?check={encodeURIComponent(b.name)}"&gt;New Service&lt;/a&gt;&lt;/td&gt;
-								{/if}
-							&lt;/tr&gt;
-						{/each}
-					&lt;/tbody&gt;
-				&lt;/table&gt;
-			&lt;/section&gt;
-		{/if}
-	{/if}
-&lt;/div&gt;
+		<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">loaded</span><span class="p">}</span>
+			<span class="p">&lt;</span><span class="nt">section</span> <span class="na">class</span><span class="o">=</span><span class="s">"panel"</span><span class="p">&gt;</span>
+				<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"grid"</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+						<span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+							<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Name<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Address<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Host Groups<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Services<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'service'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Check<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Service Groups<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'check'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Command<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'hostgroup'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Title<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Members<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Services<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'servicegroup'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Title<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Services<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'contactgroup'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Title<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Members<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'downtimegroup'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Title<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Hosts<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Schedule<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'timeperiod'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Title<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Schedule<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'contact'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Email<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Channels<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Groups<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'notify'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>To<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Match<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>States<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>Time Period<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'dependency'</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>On<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Match<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>States<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>Fields<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">th</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;</span>File<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">writable</span><span class="p">}&lt;</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">th</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+					<span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+					<span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">rows</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">o</span><span class="p">,</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="p">(</span><span class="nx">i</span><span class="p">)}</span>
+							<span class="p">{</span><span class="k">@const</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">fields</span><span class="p">}</span>
+							<span class="p">&lt;</span><span class="nt">tr</span> <span class="na">class:disabled</span><span class="o">=</span><span class="p">{</span><span class="nx">f</span><span class="p">.</span><span class="nx">enabled</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">false</span><span class="p">}&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;</span>
+									<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">editHref</span><span class="p">(</span><span class="nx">kind</span><span class="p">.</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">name</span><span class="p">)}&gt;{</span><span class="nx">o</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">:else</span><span class="p">}&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">editHref</span><span class="p">(</span><span class="nx">kind</span><span class="p">.</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">objectId</span><span class="p">(</span><span class="nx">o</span><span class="p">))}&gt;</span>(unnamed)<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+								<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'host'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">f</span><span class="p">.</span><span class="nx">address</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="s1">''</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">both</span><span class="p">(</span><span class="nx">o</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{[</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">services</span><span class="p">),</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">servicegroups</span><span class="p">)].</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">' · '</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'service'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono info"</span><span class="p">&gt;{</span><span class="nx">f</span><span class="p">.</span><span class="nx">passive</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'passive'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">command</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">command</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">check</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">name</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">both</span><span class="p">(</span><span class="nx">o</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'check'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono info"</span><span class="p">&gt;{</span><span class="nx">f</span><span class="p">.</span><span class="nx">passive</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s1">'passive'</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">builtin</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`built-in </span><span class="si">${</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">builtin</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">command</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'hostgroup'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">title</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">both</span><span class="p">(</span><span class="nx">o</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{[</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">services</span><span class="p">),</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">servicegroups</span><span class="p">)].</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">' · '</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'servicegroup'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">title</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">both</span><span class="p">(</span><span class="nx">o</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'contactgroup'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">title</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">both</span><span class="p">(</span><span class="nx">o</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'downtimegroup'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">title</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{[</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">members</span><span class="p">),</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">hostgroups</span><span class="p">)].</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">' · '</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">windows</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">schedule</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'timeperiod'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">title</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">windows</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">schedule</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'contact'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">email</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="nx">CHANNELS</span><span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">c</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">f</span><span class="p">[</span><span class="nx">c</span><span class="p">]</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="k">@render</span><span class="w"> </span><span class="nx">both</span><span class="p">(</span><span class="nx">o</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'notify'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;{[</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">contacts</span><span class="p">),</span><span class="w"> </span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">contact_groups</span><span class="p">)].</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">', '</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{[</span><span class="nx">f</span><span class="p">.</span><span class="nx">hosts</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`hosts </span><span class="si">${</span><span class="nx">selector</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">hosts</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">services</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`services </span><span class="si">${</span><span class="nx">selector</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">services</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">].</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">' · '</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'all'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">states</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'all'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">period</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'always'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nx">kind</span><span class="p">.</span><span class="nx">kind</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'dependency'</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">on</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{[</span><span class="nx">f</span><span class="p">.</span><span class="nx">hosts</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`hosts </span><span class="si">${</span><span class="nx">selector</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">hosts</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">,</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">services</span><span class="w"> </span><span class="o">!==</span><span class="w"> </span><span class="kc">undefined</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="sb">`services </span><span class="si">${</span><span class="nx">selector</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">services</span><span class="p">)</span><span class="si">}</span><span class="sb">`</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s1">''</span><span class="p">].</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">).</span><span class="nx">join</span><span class="p">(</span><span class="s1">' · '</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'all'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow"</span><span class="p">&gt;{</span><span class="nx">list</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">states</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'defaults'</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span><span class="p">&gt;{</span><span class="nx">keys</span><span class="p">(</span><span class="nx">o</span><span class="p">)}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap hide-narrow"</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">"mono"</span> <span class="na">href</span><span class="o">=</span><span class="p">{</span><span class="nx">fileHref</span><span class="p">(</span><span class="nx">o</span><span class="p">.</span><span class="nx">path</span><span class="p">,</span><span class="w"> </span><span class="nx">o</span><span class="p">.</span><span class="nx">line</span><span class="p">)}&gt;{</span><span class="nx">o</span><span class="p">.</span><span class="nx">path</span><span class="p">}</span>:<span class="p">{</span><span class="nx">o</span><span class="p">.</span><span class="nx">line</span><span class="p">}&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">writable</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/config/</span><span class="p">{</span><span class="nx">kind</span><span class="p">.</span><span class="nx">path</span><span class="p">}</span><span class="s">/edit?clone=</span><span class="p">{</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">objectId</span><span class="p">(</span><span class="nx">o</span><span class="p">))}</span><span class="s">"</span><span class="p">&gt;</span>Clone<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">:else</span><span class="p">}</span>
+							<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">builtins</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">}&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">colspan</span><span class="o">=</span><span class="s">"7"</span> <span class="na">class</span><span class="o">=</span><span class="s">"empty"</span><span class="p">&gt;</span>No <span class="p">{</span><span class="nx">kind</span><span class="p">.</span><span class="nx">label</span><span class="p">.</span><span class="nx">toLowerCase</span><span class="p">()}</span>.<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;{</span><span class="k">/if</span><span class="p">}</span>
+						<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+						<span class="p">{</span><span class="k">#each</span><span class="w"> </span><span class="nx">builtins</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="nx">b</span><span class="w"> </span><span class="p">(</span><span class="nx">b</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span>
+							<span class="p">&lt;</span><span class="nt">tr</span> <span class="na">class</span><span class="o">=</span><span class="s">"builtin"</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap mono"</span><span class="p">&gt;{</span><span class="nx">b</span><span class="p">.</span><span class="nx">name</span><span class="p">}&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"title"</span><span class="p">&gt;{</span><span class="nx">b</span><span class="p">.</span><span class="nx">title</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"muted"</span><span class="p">&gt;{</span><span class="nx">b</span><span class="p">.</span><span class="nx">summary</span><span class="p">}&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"hide-narrow muted"</span><span class="p">&gt;</span>built-in<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">#if</span><span class="w"> </span><span class="nx">config</span><span class="p">.</span><span class="nx">writable</span><span class="p">}</span>
+									<span class="p">&lt;</span><span class="nt">td</span> <span class="na">class</span><span class="o">=</span><span class="s">"nowrap"</span><span class="p">&gt;&lt;</span><span class="nt">a</span> <span class="na">href</span><span class="o">=</span><span class="s">"/config/services/edit?check=</span><span class="p">{</span><span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">b</span><span class="p">.</span><span class="nx">name</span><span class="p">)}</span><span class="s">"</span><span class="p">&gt;</span>New Service<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+								<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+							<span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+						<span class="p">{</span><span class="k">/each</span><span class="p">}</span>
+					<span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+				<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+			<span class="p">&lt;/</span><span class="nt">section</span><span class="p">&gt;</span>
+		<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+	<span class="p">{</span><span class="k">/if</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 
-&lt;style&gt;
-	.actions {
-		display: flex;
-		gap: 8px;
-		align-items: center;
-	}
+<span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">	</span><span class="p">.</span><span class="nc">actions</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">		</span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">		</span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	tr.builtin .title {
-		font-weight: 500;
-	}
+<span class="w">	</span><span class="nt">tr</span><span class="p">.</span><span class="nc">builtin</span><span class="w"> </span><span class="p">.</span><span class="nc">title</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
 
-	tr.disabled td {
-		color: var(--muted);
-		text-decoration: line-through;
-	}
-&lt;/style&gt;
+<span class="w">	</span><span class="nt">tr</span><span class="p">.</span><span class="nc">disabled</span><span class="w"> </span><span class="nt">td</span><span class="w"> </span><span class="p">{</span>
+<span class="w">		</span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--muted</span><span class="p">);</span>
+<span class="w">		</span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">line-through</span><span class="p">;</span>
+<span class="w">	</span><span class="p">}</span>
+<span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
 </pre></div></td></tr></table></div>
 
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=0f437dd7"></script>
+  <script src="../../script.js?v=dbadceb1"></script>
 </body>
 </html>
