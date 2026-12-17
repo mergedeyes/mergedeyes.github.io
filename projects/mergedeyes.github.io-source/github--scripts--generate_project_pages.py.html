@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>.github/scripts/generate_project_pages.py — Personal Website — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=1a29b1db" />
-  <script src="../../code-nav.js?v=1a29b1db" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=0f437dd7" />
+  <script src="../../code-nav.js?v=0f437dd7" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file=".github/scripts/generate_project_pages.py" data-code-nav="../mergedeyes.github.io-source-index.json?v=07ed4778c9">
+      <section class="section source-page" data-file=".github/scripts/generate_project_pages.py" data-code-nav="../mergedeyes.github.io-source-index.json?v=e1853312f7">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../mergedeyes.github.io.html" class="link">mergedeyes.github.io</a> / source
@@ -1710,7 +1710,20 @@
 <span class="normal">1633</span>
 <span class="normal">1634</span>
 <span class="normal">1635</span>
-<span class="normal">1636</span></pre></div></td><td class="code"><div><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="normal">1636</span>
+<span class="normal">1637</span>
+<span class="normal">1638</span>
+<span class="normal">1639</span>
+<span class="normal">1640</span>
+<span class="normal">1641</span>
+<span class="normal">1642</span>
+<span class="normal">1643</span>
+<span class="normal">1644</span>
+<span class="normal">1645</span>
+<span class="normal">1646</span>
+<span class="normal">1647</span>
+<span class="normal">1648</span>
+<span class="normal">1649</span></pre></div></td><td class="code"><div><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
 <span class="sd">"""</span>
 <span class="sd">Generates a standalone HTML page under /projects for every project card in</span>
 <span class="sd">index.html that has a "Repository" link pointing at GitHub. Each page gets:</span>
@@ -2768,7 +2781,7 @@
 <span class="c1"># the page itself - on &lt;=900px the tree is a static block above the code</span>
 <span class="c1"># (see styles.css), and the page jumping down to it on load would be its</span>
 <span class="c1"># own bug. It's inlined right after the &lt;nav&gt; (not in script.js, which</span>
-<span class="c1"># generated pages don't load) so it runs before the code below it is</span>
+<span class="c1"># only runs at the end of the page) so it runs before the code below it is</span>
 <span class="c1"># parsed and the tree never visibly flashes at the top first; the</span>
 <span class="c1"># render-blocking stylesheet in &lt;head&gt; guarantees layout is ready by then.</span>
 <span class="n">FILE_TREE_SCROLL_SCRIPT</span> <span class="o">=</span> <span class="s2">"""&lt;script&gt;</span>
@@ -2802,6 +2815,16 @@
 <span class="s2">&lt;/script&gt;"""</span>
 
 
+<span class="c1"># Every generated page ends by loading the site's script.js, the same one</span>
+<span class="c1"># index.html and the skill pages load, for the rail extract_rail() copies</span>
+<span class="c1"># in: on &lt;=900px the rail is a top bar whose menu only opens through</span>
+<span class="c1"># script.js's toggle - without it the menu button did nothing on every</span>
+<span class="c1"># project, source and commit page (it was simply never loaded here). The</span>
+<span class="c1"># rest of script.js has nothing to act on on these pages (no .reveal</span>
+<span class="c1"># elements, no data-href cards) and is written to be a no-op then. It goes</span>
+<span class="c1"># at the end of &lt;body&gt; like on the hand-written pages: it runs straight</span>
+<span class="c1"># away and needs the rail to exist. Cache-busted with ASSET_VERSION like</span>
+<span class="c1"># styles.css, so it needs no manual ?v= bump here.</span>
 <span class="n">PAGE_TEMPLATE</span> <span class="o">=</span> <span class="s2">"""&lt;!DOCTYPE html&gt;</span>
 <span class="s2">&lt;html lang="en"&gt;</span>
 <span class="s2">&lt;head&gt;</span>
@@ -2835,6 +2858,7 @@
 <span class="s2">      &lt;/section&gt;</span>
 <span class="s2">    &lt;/main&gt;</span>
 <span class="s2">  &lt;/div&gt;</span>
+<span class="s2">  &lt;script src="../script.js?v=</span><span class="si">{asset_version}</span><span class="s2">"&gt;&lt;/script&gt;</span>
 <span class="s2">&lt;/body&gt;</span>
 <span class="s2">&lt;/html&gt;</span>
 <span class="s2">"""</span>
@@ -2874,6 +2898,7 @@
 <span class="s2">      &lt;/section&gt;</span>
 <span class="s2">    &lt;/main&gt;</span>
 <span class="s2">  &lt;/div&gt;</span>
+<span class="s2">  &lt;script src="</span><span class="si">{up}</span><span class="s2">script.js?v=</span><span class="si">{asset_version}</span><span class="s2">"&gt;&lt;/script&gt;</span>
 <span class="s2">&lt;/body&gt;</span>
 <span class="s2">&lt;/html&gt;</span>
 <span class="s2">"""</span>
@@ -2912,6 +2937,7 @@
 <span class="s2">      &lt;/section&gt;</span>
 <span class="s2">    &lt;/main&gt;</span>
 <span class="s2">  &lt;/div&gt;</span>
+<span class="s2">  &lt;script src="../script.js?v=</span><span class="si">{asset_version}</span><span class="s2">"&gt;&lt;/script&gt;</span>
 <span class="s2">&lt;/body&gt;</span>
 <span class="s2">&lt;/html&gt;</span>
 <span class="s2">"""</span>
@@ -3351,5 +3377,6 @@
       </section>
     </main>
   </div>
+  <script src="../../script.js?v=0f437dd7"></script>
 </body>
 </html>
