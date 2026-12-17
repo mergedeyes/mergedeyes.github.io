@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>.github/scripts/code_nav.py — Personal Website — Jan</title>
+  <link rel="stylesheet" href="../../styles.css?v=1a29b1db" />
+  <script src="../../code-nav.js?v=1a29b1db" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="layout">
+    <header class="rail h-card" id="rail">
+<div class="rail__top">
+<a class="brand" href="../../index.html#top">
+<span class="brand__name p-name">Jan</span>
+<span class="brand__meta p-note">systems &amp; infrastructure<br/>Code, Code &amp; Code</span>
+</a>
+<!-- h-card: canonical URL of this identity (microformats, not shown) -->
+<a aria-hidden="true" class="u-url u-uid" hidden="" href="https://mergedcloud.de/" tabindex="-1"></a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Toggle menu" class="menu-toggle" id="menuToggle">
+<span></span><span></span><span></span>
+</button>
+</div>
+<nav aria-label="Sections" class="nav" id="nav">
+<a data-path="~/projects" href="../../index.html#projects">Projects</a>
+<a data-path="~/work" href="../../index.html#work">Work</a>
+<a data-path="~/education" href="../../index.html#education">Education</a>
+<a data-path="~/skills" href="../../index.html#skills">Skills</a>
+<a data-path="~/about" href="../../index.html#about">About Me</a>
+<a data-path="~/log" href="https://blog.mergedcloud.de/">Blog</a>
+<a data-path="~/contact" href="../../index.html#contact">Contact</a>
+</nav>
+<div class="rail__status">
+<span aria-hidden="true" class="dot"></span>
+<span>open to work</span>
+</div>
+</header>
+    <nav class="file-tree" data-tree-key="mergedeyes.github.io"><p class="file-tree__title">Files</p><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">.github/</span><ul class="tree"><li class="tree-dir"><span class="tree-dir__name">scripts/</span><ul class="tree"><li class="tree-file tree-file--active"><a href="github--scripts--code_nav.py.html">code_nav.py</a></li><li class="tree-file"><a href="github--scripts--commit_and_push.sh.html">commit_and_push.sh</a></li><li class="tree-file"><a href="github--scripts--generate_project_pages.py.html">generate_project_pages.py</a></li><li class="tree-file"><a href="github--scripts--update_visitor_count.py.html">update_visitor_count.py</a></li></ul></li><li class="tree-dir"><span class="tree-dir__name">workflows/</span><ul class="tree"><li class="tree-file"><a href="github--workflows--generate-project-pages.yml.html">generate-project-pages.yml</a></li><li class="tree-file"><a href="github--workflows--jekyll-gh-pages.yml.html">jekyll-gh-pages.yml</a></li><li class="tree-file"><a href="github--workflows--update-visitor-count.yml.html">update-visitor-count.yml</a></li></ul></li></ul></li><li class="tree-dir"><span class="tree-dir__name">skills/</span><ul class="tree"><li class="tree-file"><a href="skills--dns.html.html">dns.html</a></li><li class="tree-file"><a href="skills--ibm.html.html">ibm.html</a></li><li class="tree-file"><a href="skills--linux.html.html">linux.html</a></li><li class="tree-file"><a href="skills--monitoring.html.html">monitoring.html</a></li><li class="tree-file"><a href="skills--nagios.html.html">nagios.html</a></li><li class="tree-file"><a href="skills--networking.html.html">networking.html</a></li><li class="tree-file"><a href="skills--nginx.html.html">nginx.html</a></li></ul></li><li class="tree-file"><a href="404.html.html">404.html</a></li><li class="tree-file"><a href="code-nav.js.html">code-nav.js</a></li><li class="tree-file"><a href="index.html.html">index.html</a></li><li class="tree-file"><a href="llms.txt.html">llms.txt</a></li><li class="tree-file"><a href="robots.txt.html">robots.txt</a></li><li class="tree-file"><a href="script.js.html">script.js</a></li><li class="tree-file"><a href="sitemap.xml.html">sitemap.xml</a></li><li class="tree-file"><a href="styles.css.html">styles.css</a></li></ul></nav><script>
+(function () {
+  var tree = document.currentScript.previousElementSibling;
+  var key = "file-tree-scroll:" + tree.dataset.treeKey;
+  var saved = null;
+  try {
+    saved = sessionStorage.getItem(key);
+    sessionStorage.removeItem(key);
+  } catch (e) {}
+
+  if (saved !== null) {
+    tree.scrollTop = +saved;
+  } else {
+    var active = tree.querySelector(".tree-file--active");
+    if (active) {
+      var a = active.getBoundingClientRect();
+      var t = tree.getBoundingClientRect();
+      if (a.bottom > t.bottom) {
+        tree.scrollTop += a.top - t.top - (tree.clientHeight - a.height) / 2;
+      }
+    }
+  }
+
+  tree.addEventListener("click", function (e) {
+    if (!e.target.closest("a")) return;
+    try { sessionStorage.setItem(key, String(tree.scrollTop)); } catch (err) {}
+  });
+})();
+</script>
+    <main class="main" id="main">
+      <section class="section source-page" data-file=".github/scripts/code_nav.py" data-code-nav="../mergedeyes.github.io-source-index.json?v=07ed4778c9">
+        <p class="section__path">
+          <a href="../../index.html#projects" class="link">~/projects</a> /
+          <a href="../mergedeyes.github.io.html" class="link">mergedeyes.github.io</a> / source
+        </p>
+        <div class="source-page__head">
+          <h1 class="section__title">.github/scripts/code_nav.py</h1>
+          <a href="../mergedeyes.github.io.html" class="link">← Back to Personal Website</a>
+        </div>
+        <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">  1</span>
+<span class="normal">  2</span>
+<span class="normal">  3</span>
+<span class="normal">  4</span>
+<span class="normal">  5</span>
+<span class="normal">  6</span>
+<span class="normal">  7</span>
+<span class="normal">  8</span>
+<span class="normal">  9</span>
+<span class="normal"> 10</span>
+<span class="normal"> 11</span>
+<span class="normal"> 12</span>
+<span class="normal"> 13</span>
+<span class="normal"> 14</span>
+<span class="normal"> 15</span>
+<span class="normal"> 16</span>
+<span class="normal"> 17</span>
+<span class="normal"> 18</span>
+<span class="normal"> 19</span>
+<span class="normal"> 20</span>
+<span class="normal"> 21</span>
+<span class="normal"> 22</span>
+<span class="normal"> 23</span>
+<span class="normal"> 24</span>
+<span class="normal"> 25</span>
+<span class="normal"> 26</span>
+<span class="normal"> 27</span>
+<span class="normal"> 28</span>
+<span class="normal"> 29</span>
+<span class="normal"> 30</span>
+<span class="normal"> 31</span>
+<span class="normal"> 32</span>
+<span class="normal"> 33</span>
+<span class="normal"> 34</span>
+<span class="normal"> 35</span>
+<span class="normal"> 36</span>
+<span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span>
+<span class="normal">172</span>
+<span class="normal">173</span>
+<span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span>
+<span class="normal">289</span>
+<span class="normal">290</span>
+<span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span>
+<span class="normal">428</span>
+<span class="normal">429</span>
+<span class="normal">430</span>
+<span class="normal">431</span>
+<span class="normal">432</span>
+<span class="normal">433</span>
+<span class="normal">434</span>
+<span class="normal">435</span>
+<span class="normal">436</span>
+<span class="normal">437</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span>
+<span class="normal">448</span>
+<span class="normal">449</span>
+<span class="normal">450</span>
+<span class="normal">451</span>
+<span class="normal">452</span>
+<span class="normal">453</span>
+<span class="normal">454</span>
+<span class="normal">455</span>
+<span class="normal">456</span>
+<span class="normal">457</span>
+<span class="normal">458</span>
+<span class="normal">459</span>
+<span class="normal">460</span>
+<span class="normal">461</span>
+<span class="normal">462</span>
+<span class="normal">463</span>
+<span class="normal">464</span>
+<span class="normal">465</span>
+<span class="normal">466</span>
+<span class="normal">467</span>
+<span class="normal">468</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span>
+<span class="normal">472</span>
+<span class="normal">473</span>
+<span class="normal">474</span>
+<span class="normal">475</span>
+<span class="normal">476</span>
+<span class="normal">477</span>
+<span class="normal">478</span>
+<span class="normal">479</span>
+<span class="normal">480</span>
+<span class="normal">481</span>
+<span class="normal">482</span>
+<span class="normal">483</span>
+<span class="normal">484</span>
+<span class="normal">485</span>
+<span class="normal">486</span>
+<span class="normal">487</span>
+<span class="normal">488</span>
+<span class="normal">489</span>
+<span class="normal">490</span>
+<span class="normal">491</span>
+<span class="normal">492</span>
+<span class="normal">493</span>
+<span class="normal">494</span>
+<span class="normal">495</span>
+<span class="normal">496</span>
+<span class="normal">497</span>
+<span class="normal">498</span>
+<span class="normal">499</span>
+<span class="normal">500</span>
+<span class="normal">501</span>
+<span class="normal">502</span>
+<span class="normal">503</span>
+<span class="normal">504</span>
+<span class="normal">505</span>
+<span class="normal">506</span>
+<span class="normal">507</span>
+<span class="normal">508</span>
+<span class="normal">509</span>
+<span class="normal">510</span>
+<span class="normal">511</span>
+<span class="normal">512</span>
+<span class="normal">513</span>
+<span class="normal">514</span>
+<span class="normal">515</span>
+<span class="normal">516</span>
+<span class="normal">517</span>
+<span class="normal">518</span>
+<span class="normal">519</span>
+<span class="normal">520</span>
+<span class="normal">521</span>
+<span class="normal">522</span>
+<span class="normal">523</span>
+<span class="normal">524</span>
+<span class="normal">525</span>
+<span class="normal">526</span>
+<span class="normal">527</span>
+<span class="normal">528</span>
+<span class="normal">529</span>
+<span class="normal">530</span>
+<span class="normal">531</span>
+<span class="normal">532</span>
+<span class="normal">533</span>
+<span class="normal">534</span>
+<span class="normal">535</span>
+<span class="normal">536</span>
+<span class="normal">537</span>
+<span class="normal">538</span>
+<span class="normal">539</span>
+<span class="normal">540</span>
+<span class="normal">541</span>
+<span class="normal">542</span>
+<span class="normal">543</span>
+<span class="normal">544</span>
+<span class="normal">545</span>
+<span class="normal">546</span>
+<span class="normal">547</span>
+<span class="normal">548</span>
+<span class="normal">549</span>
+<span class="normal">550</span>
+<span class="normal">551</span>
+<span class="normal">552</span>
+<span class="normal">553</span>
+<span class="normal">554</span>
+<span class="normal">555</span>
+<span class="normal">556</span>
+<span class="normal">557</span>
+<span class="normal">558</span>
+<span class="normal">559</span>
+<span class="normal">560</span>
+<span class="normal">561</span>
+<span class="normal">562</span>
+<span class="normal">563</span>
+<span class="normal">564</span>
+<span class="normal">565</span>
+<span class="normal">566</span>
+<span class="normal">567</span>
+<span class="normal">568</span>
+<span class="normal">569</span>
+<span class="normal">570</span>
+<span class="normal">571</span>
+<span class="normal">572</span>
+<span class="normal">573</span>
+<span class="normal">574</span>
+<span class="normal">575</span>
+<span class="normal">576</span>
+<span class="normal">577</span>
+<span class="normal">578</span>
+<span class="normal">579</span>
+<span class="normal">580</span>
+<span class="normal">581</span>
+<span class="normal">582</span>
+<span class="normal">583</span>
+<span class="normal">584</span>
+<span class="normal">585</span>
+<span class="normal">586</span>
+<span class="normal">587</span>
+<span class="normal">588</span>
+<span class="normal">589</span>
+<span class="normal">590</span>
+<span class="normal">591</span>
+<span class="normal">592</span>
+<span class="normal">593</span>
+<span class="normal">594</span>
+<span class="normal">595</span>
+<span class="normal">596</span>
+<span class="normal">597</span>
+<span class="normal">598</span>
+<span class="normal">599</span>
+<span class="normal">600</span>
+<span class="normal">601</span>
+<span class="normal">602</span>
+<span class="normal">603</span>
+<span class="normal">604</span>
+<span class="normal">605</span>
+<span class="normal">606</span>
+<span class="normal">607</span>
+<span class="normal">608</span>
+<span class="normal">609</span>
+<span class="normal">610</span>
+<span class="normal">611</span>
+<span class="normal">612</span>
+<span class="normal">613</span>
+<span class="normal">614</span>
+<span class="normal">615</span>
+<span class="normal">616</span>
+<span class="normal">617</span>
+<span class="normal">618</span>
+<span class="normal">619</span>
+<span class="normal">620</span>
+<span class="normal">621</span>
+<span class="normal">622</span>
+<span class="normal">623</span>
+<span class="normal">624</span>
+<span class="normal">625</span>
+<span class="normal">626</span>
+<span class="normal">627</span>
+<span class="normal">628</span>
+<span class="normal">629</span>
+<span class="normal">630</span>
+<span class="normal">631</span>
+<span class="normal">632</span>
+<span class="normal">633</span>
+<span class="normal">634</span>
+<span class="normal">635</span>
+<span class="normal">636</span>
+<span class="normal">637</span>
+<span class="normal">638</span>
+<span class="normal">639</span>
+<span class="normal">640</span>
+<span class="normal">641</span>
+<span class="normal">642</span>
+<span class="normal">643</span>
+<span class="normal">644</span>
+<span class="normal">645</span>
+<span class="normal">646</span>
+<span class="normal">647</span>
+<span class="normal">648</span>
+<span class="normal">649</span>
+<span class="normal">650</span>
+<span class="normal">651</span>
+<span class="normal">652</span>
+<span class="normal">653</span>
+<span class="normal">654</span>
+<span class="normal">655</span>
+<span class="normal">656</span>
+<span class="normal">657</span>
+<span class="normal">658</span>
+<span class="normal">659</span>
+<span class="normal">660</span>
+<span class="normal">661</span>
+<span class="normal">662</span>
+<span class="normal">663</span>
+<span class="normal">664</span>
+<span class="normal">665</span>
+<span class="normal">666</span>
+<span class="normal">667</span>
+<span class="normal">668</span>
+<span class="normal">669</span>
+<span class="normal">670</span>
+<span class="normal">671</span>
+<span class="normal">672</span>
+<span class="normal">673</span>
+<span class="normal">674</span>
+<span class="normal">675</span>
+<span class="normal">676</span>
+<span class="normal">677</span>
+<span class="normal">678</span>
+<span class="normal">679</span>
+<span class="normal">680</span>
+<span class="normal">681</span>
+<span class="normal">682</span>
+<span class="normal">683</span>
+<span class="normal">684</span>
+<span class="normal">685</span>
+<span class="normal">686</span>
+<span class="normal">687</span>
+<span class="normal">688</span>
+<span class="normal">689</span>
+<span class="normal">690</span>
+<span class="normal">691</span>
+<span class="normal">692</span>
+<span class="normal">693</span>
+<span class="normal">694</span>
+<span class="normal">695</span>
+<span class="normal">696</span>
+<span class="normal">697</span>
+<span class="normal">698</span>
+<span class="normal">699</span>
+<span class="normal">700</span>
+<span class="normal">701</span>
+<span class="normal">702</span>
+<span class="normal">703</span>
+<span class="normal">704</span>
+<span class="normal">705</span>
+<span class="normal">706</span>
+<span class="normal">707</span>
+<span class="normal">708</span>
+<span class="normal">709</span>
+<span class="normal">710</span>
+<span class="normal">711</span>
+<span class="normal">712</span>
+<span class="normal">713</span>
+<span class="normal">714</span>
+<span class="normal">715</span>
+<span class="normal">716</span>
+<span class="normal">717</span>
+<span class="normal">718</span>
+<span class="normal">719</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">"""</span>
+<span class="sd">Code navigation for the source browser: "go to definition", "find</span>
+<span class="sd">references" and a per-file symbol outline, the way GitHub's code view does</span>
+<span class="sd">it - but on a static site, with no language servers and no extra build</span>
+<span class="sd">dependencies.</span>
+
+<span class="sd">How it works, end to end:</span>
+<span class="sd">  - At build time (this module, called from generate_project_pages.py),</span>
+<span class="sd">    every source file of a project is tokenized again - not from the raw</span>
+<span class="sd">    code, but from the Pygments-highlighted HTML that's already on its</span>
+<span class="sd">    page. That's on purpose: most files on a run are reused out of their</span>
+<span class="sd">    already-published page without being fetched (see the change-skip cache</span>
+<span class="sd">    in generate_project_pages.py), so the highlighted HTML is the one thing</span>
+<span class="sd">    that's always at hand for every file, fetched or not. Pygments' own</span>
+<span class="sd">    spans are the tokens ("&lt;span class="nf"&gt;create_pool&lt;/span&gt;"), the text</span>
+<span class="sd">    between them is whitespace, and every line in its output is balanced</span>
+<span class="sd">    on its own, so counting newlines gives exact line numbers.</span>
+<span class="sd">  - Definitions are found with a small set of per-language rules on top of</span>
+<span class="sd">    those tokens (a "fn"/"struct"/"impl" in Rust, "function"/"class"/</span>
+<span class="sd">    "interface"/top-level "const" in TypeScript, "def"/"class" in Python,</span>
+<span class="sd">    "CREATE TABLE" in SQL, ...). Pygments' own token types can't be used</span>
+<span class="sd">    for this on their own: its TypeScript lexer calls every identifier</span>
+<span class="sd">    Name.Other, definition or not, and its SQL lexer tags the word TABLE</span>
+<span class="sd">    as a class name. References are every identifier token, anywhere in</span>
+<span class="sd">    the project, that spells the name of a known definition in the same</span>
+<span class="sd">    language.</span>
+<span class="sd">  - The result is one JSON index per project (&lt;slug&gt;-source-index.json,</span>
+<span class="sd">    next to its source pages), which code-nav.js loads on every source page</span>
+<span class="sd">    and uses to make identifiers clickable.</span>
+
+<span class="sd">This is "search-based" navigation, the same thing GitHub falls back to for</span>
+<span class="sd">languages without precise (compiler-backed) navigation: names are matched,</span>
+<span class="sd">not resolved. So clicking `new` in a Rust repo offers every `fn new` in it,</span>
+<span class="sd">not just the right one - code-nav.js ranks the candidates (a qualifier like</span>
+<span class="sd">`User::new` first picks the definitions inside `impl User`, then the</span>
+<span class="sd">same file, then the same folder) and lists all of them instead of</span>
+<span class="sd">pretending to know. Local variables are left out on purpose: without real</span>
+<span class="sd">scoping every `let result` in a repo would list every other one.</span>
+
+<span class="sd">Bump INDEX_FORMAT when the index's shape changes in a way code-nav.js has</span>
+<span class="sd">to know about (it refuses an index whose "format" it doesn't understand,</span>
+<span class="sd">rather than misreading it). Unlike README_FORMAT and friends it doesn't</span>
+<span class="sd">need to invalidate any cache - the index is rebuilt from scratch on every</span>
+<span class="sd">run anyway.</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">html</span><span class="w"> </span><span class="kn">import</span> <span class="n">unescape</span>
+
+<span class="c1"># 1: first version</span>
+<span class="n">INDEX_FORMAT</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="c1"># File extension -&gt; language family. Names are only matched within one</span>
+<span class="c1"># family: a SQL table called `users` mustn't become the "definition" of</span>
+<span class="c1"># every Rust variable called `users`. JavaScript and TypeScript share one,</span>
+<span class="c1"># since they import each other freely. A file whose extension isn't here</span>
+<span class="c1"># still gets line anchors from code-nav.js, just no symbols.</span>
+<span class="n">FAMILIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">".rs"</span><span class="p">:</span> <span class="s2">"rust"</span><span class="p">,</span>
+    <span class="s2">".ts"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".tsx"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".mts"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".cts"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span>
+    <span class="s2">".js"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".jsx"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".mjs"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span> <span class="s2">".cjs"</span><span class="p">:</span> <span class="s2">"ts"</span><span class="p">,</span>
+    <span class="s2">".py"</span><span class="p">:</span> <span class="s2">"python"</span><span class="p">,</span>
+    <span class="s2">".java"</span><span class="p">:</span> <span class="s2">"java"</span><span class="p">,</span>
+    <span class="s2">".sql"</span><span class="p">:</span> <span class="s2">"sql"</span><span class="p">,</span>
+    <span class="s2">".css"</span><span class="p">:</span> <span class="s2">"css"</span><span class="p">,</span>
+    <span class="s2">".proto"</span><span class="p">:</span> <span class="s2">"proto"</span><span class="p">,</span>
+    <span class="s2">".wgsl"</span><span class="p">:</span> <span class="s2">"wgsl"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1"># SQL identifiers are case-insensitive (unquoted ones, which is all these</span>
+<span class="c1"># migrations use) - `CREATE TABLE Users` defines `users` too. Names in such</span>
+<span class="c1"># a family are stored lowercased, and code-nav.js lowercases a clicked name</span>
+<span class="c1"># before looking it up (it reads this list from the index).</span>
+<span class="n">CASE_INSENSITIVE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"sql"</span><span class="p">,)</span>
+
+<span class="c1"># Pygments short class names that can be an identifier: Name and its</span>
+<span class="c1"># subtypes, minus Name.Builtin.Pseudo (self/this) and Name.Attribute (HTML</span>
+<span class="c1"># and JSX attributes - `className` isn't a reference to anything). Two</span>
+<span class="c1"># odd ones are here on purpose: Keyword.Type ("kt"), because the</span>
+<span class="c1"># TypeScript lexer tags every name after a ":" as a type keyword (so</span>
+<span class="c1"># `user: User` has `User` as kt), and Name.Builtin ("nb"), because Rust's</span>
+<span class="c1"># lexer calls Result/Option/String builtins even when the repo defines its</span>
+<span class="c1"># own `type Result&lt;T&gt; = ...`. Neither causes false hits: a token only</span>
+<span class="c1"># becomes a reference when a definition with its exact name exists.</span>
+<span class="n">IDENT_CLASSES</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span>
+    <span class="s2">"n"</span><span class="p">,</span> <span class="s2">"nx"</span><span class="p">,</span> <span class="s2">"nf"</span><span class="p">,</span> <span class="s2">"fm"</span><span class="p">,</span> <span class="s2">"nc"</span><span class="p">,</span> <span class="s2">"nn"</span><span class="p">,</span> <span class="s2">"nv"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">,</span> <span class="s2">"nl"</span><span class="p">,</span> <span class="s2">"py"</span><span class="p">,</span>
+    <span class="s2">"vc"</span><span class="p">,</span> <span class="s2">"vg"</span><span class="p">,</span> <span class="s2">"vi"</span><span class="p">,</span> <span class="s2">"vm"</span><span class="p">,</span> <span class="s2">"nt"</span><span class="p">,</span> <span class="s2">"nb"</span><span class="p">,</span> <span class="s2">"kt"</span><span class="p">,</span> <span class="s2">"ne"</span><span class="p">,</span>
+<span class="p">})</span>
+<span class="n">IDENT_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[A-Za-z_$][\w$]*\Z"</span><span class="p">)</span>
+<span class="n">CSS_VAR_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"--[\w-]+\Z"</span><span class="p">)</span>
+<span class="c1"># Token classes that braces, brackets, "," and "::" come in: Punctuation,</span>
+<span class="c1"># Operator (Bash and the TypeScript lexer use it for some of them) and</span>
+<span class="c1"># plain text.</span>
+<span class="n">PUNCT_CLASSES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="s2">"pm"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+
+<span class="c1"># What a qualified name's qualifier is joined to it with: `User::new`,</span>
+<span class="c1"># `api.posts`. See _qualified.</span>
+<span class="n">QUALIFIER_SEPARATORS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"::"</span><span class="p">,</span> <span class="s2">"."</span><span class="p">)</span>
+
+<span class="c1"># Where the code is in a page Pygments rendered with linenos="table" (see</span>
+<span class="c1"># fetch_highlighted_source in generate_project_pages.py). Markdown files in</span>
+<span class="c1"># the source browser are rendered instead of highlighted and simply don't</span>
+<span class="c1"># have this, which is how they're told apart.</span>
+<span class="n">CODE_START</span> <span class="o">=</span> <span class="s1">'&lt;td class="code"&gt;&lt;div&gt;&lt;pre&gt;'</span>
+<span class="n">CODE_END</span> <span class="o">=</span> <span class="s1">'&lt;/pre&gt;&lt;/div&gt;&lt;/td&gt;'</span>
+<span class="c1"># Pygments emits flat spans (never nested) with one short class each, and</span>
+<span class="c1"># plain escaped text for whitespace between them. The bare-tag branch</span>
+<span class="c1"># swallows the empty "&lt;span&gt;&lt;/span&gt;" it puts at the very start.</span>
+<span class="n">TOKEN_RE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'&lt;span class="([^"]*)"&gt;([^&lt;]*)&lt;/span&gt;|([^&lt;]+)|&lt;[^&gt;]*&gt;'</span><span class="p">)</span>
+
+<span class="c1"># A definition's preview line in the index (the line it's on, as shown in</span>
+<span class="c1"># the popover) is cut at this many characters - a minified one-liner</span>
+<span class="c1"># shouldn't bloat the whole index.</span>
+<span class="n">PREVIEW_MAX</span> <span class="o">=</span> <span class="mi">140</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Tok</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One Pygments token: its class ("nf", "" for plain text), its text</span>
+<span class="sd">    (unescaped), and where it starts (1-based line, 0-based column)."""</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"cls"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="s2">"col"</span><span class="p">,</span> <span class="s2">"is_def"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">col</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cls</span> <span class="o">=</span> <span class="bp">cls</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="n">text</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">line</span> <span class="o">=</span> <span class="n">line</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">col</span> <span class="o">=</span> <span class="n">col</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">is_def</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_ident</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name_re</span><span class="o">=</span><span class="n">IDENT_RE</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">cls</span> <span class="ow">in</span> <span class="n">IDENT_CLASSES</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">name_re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">text</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">family_for</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">dot</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">FAMILIES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="p">[</span><span class="n">dot</span><span class="p">:]</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span> <span class="k">if</span> <span class="n">dot</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="kc">None</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tokenize</span><span class="p">(</span><span class="n">highlighted</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Turns one file's highlighted HTML back into its token stream, plus</span>
+<span class="sd">    the plain text of each line (for previews). Returns (tokens, lines),</span>
+<span class="sd">    or None when the HTML isn't a highlighted code table - a rendered</span>
+<span class="sd">    markdown file, or the "Could not fetch ..." placeholder a failed fetch</span>
+<span class="sd">    leaves behind."""</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">highlighted</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">CODE_START</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">start</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">start</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">CODE_START</span><span class="p">)</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">highlighted</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">CODE_END</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">end</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="n">tokens</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">line</span><span class="p">,</span> <span class="n">col</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">match</span> <span class="ow">in</span> <span class="n">TOKEN_RE</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">highlighted</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">cls</span><span class="p">,</span> <span class="n">raw</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="k">elif</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">cls</span><span class="p">,</span> <span class="n">raw</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">unescape</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">text</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">tokens</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Tok</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">col</span><span class="p">))</span>
+        <span class="n">newlines</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">newlines</span><span class="p">:</span>
+            <span class="n">line</span> <span class="o">+=</span> <span class="n">newlines</span>
+            <span class="n">col</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">-</span> <span class="n">text</span><span class="o">.</span><span class="n">rfind</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">col</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+    <span class="n">plain</span> <span class="o">=</span> <span class="n">unescape</span><span class="p">(</span><span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"&lt;[^&gt;]*&gt;"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="n">highlighted</span><span class="p">[</span><span class="n">start</span><span class="p">:</span><span class="n">end</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">tokens</span><span class="p">,</span> <span class="n">plain</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">is_comment</span><span class="p">(</span><span class="bp">cls</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Comments, and doc comments/docstrings: Pygments calls Rust's `///`</span>
+<span class="sd">    and Python's docstrings String.Doc ("sd"), but they're prose, not</span>
+<span class="sd">    code. Mirrored in code-nav.js."""</span>
+    <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"c"</span><span class="p">)</span> <span class="ow">or</span> <span class="bp">cls</span> <span class="o">==</span> <span class="s2">"sd"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">significant</span><span class="p">(</span><span class="n">tokens</span><span class="p">:</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The tokens the definition rules look at: everything but whitespace</span>
+<span class="sd">    and comments. Comments go because a commented-out `fn old_name()`</span>
+<span class="sd">    isn't a definition (and Rust's #[attributes] are mostly Comment.Preproc,</span>
+<span class="sd">    so skipping them also lets a rule see past `#[derive(...)]`)."""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">t</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">tokens</span> <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">is_comment</span><span class="p">(</span><span class="n">t</span><span class="o">.</span><span class="n">cls</span><span class="p">)]</span>
+
+
+<span class="c1"># ============================================================</span>
+<span class="c1"># Definition rules</span>
+<span class="c1"># Every rule function takes a file's significant tokens and returns a list</span>
+<span class="c1"># of (token, kind, container) for the definitions in it: the name token</span>
+<span class="c1"># itself (so its exact line is known and it isn't counted as a reference</span>
+<span class="c1"># to itself), a short kind for the popover ("fn", "struct", ...) and the</span>
+<span class="c1"># name of the type/class/object it's defined in, or "" - that's what lets</span>
+<span class="c1"># code-nav.js pick the right `new` for `User::new`.</span>
+<span class="c1"># ============================================================</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_next_ident</span><span class="p">(</span><span class="n">sig</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">skip</span><span class="o">=</span><span class="p">(),</span> <span class="n">name_re</span><span class="o">=</span><span class="n">IDENT_RE</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The identifier right after sig[i], stepping over any words in skip</span>
+<span class="sd">    (`static mut X`, `function* gen`); None if something else comes</span>
+<span class="sd">    first (`const fn` - that `const` defines nothing, the `fn` does)."""</span>
+    <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span> <span class="ow">in</span> <span class="n">skip</span><span class="p">:</span>
+        <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="k">if</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">is_ident</span><span class="p">(</span><span class="n">name_re</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">j</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_Frame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One open brace in a brace-language file: the container it opened</span>
+<span class="sd">    (`impl User {` -&gt; name "User", kind "impl"), or name "" for any other</span>
+<span class="sd">    block (a function body, an `if`, an object literal nobody named).</span>
+<span class="sd">    parens is how many ( and [ were open when it opened: an entry of the</span>
+<span class="sd">    container (a variant, a member) only starts at that same depth - in</span>
+<span class="sd">    Java's `DE("de", Locale.GERMANY)` the `Locale` after the comma is a</span>
+<span class="sd">    constructor argument, not the next enum constant."""</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">,</span> <span class="s2">"parens"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">parens</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="n">kind</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">parens</span> <span class="o">=</span> <span class="n">parens</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">keywords</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">containers</span><span class="p">:</span> <span class="nb">set</span><span class="p">,</span> <span class="n">skip</span><span class="o">=</span><span class="p">(),</span> <span class="n">top_level_vars</span><span class="o">=</span><span class="p">(),</span>
+                <span class="n">rust_impl</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">class_methods</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">object_members</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">trust_nf</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The shared walker for the brace languages (Rust, TypeScript/JS,</span>
+<span class="sd">    Java, WGSL, protobuf). Tracks open braces so a definition knows what</span>
+<span class="sd">    it's inside of, and applies the rules the caller switches on:</span>
+<span class="sd">      keywords        - keyword -&gt; kind of the name that follows it</span>
+<span class="sd">      containers      - which of those kinds open a container (their</span>
+<span class="sd">                        braces hold methods/variants worth attributing)</span>
+<span class="sd">      top_level_vars  - keywords that define something only at the top</span>
+<span class="sd">                        level of the file (`const` in TypeScript - the same</span>
+<span class="sd">                        word inside a function is a local variable)</span>
+<span class="sd">      rust_impl       - `impl [Trait for] Type {` makes Type the container</span>
+<span class="sd">      class_methods   - `name(` directly in a class body is a method (TS)</span>
+<span class="sd">      object_members  - `key:` directly in a top-level `const X = {` is a</span>
+<span class="sd">                        member of X, nested objects too - TypeScript code</span>
+<span class="sd">                        organizes API clients as `export const api = {</span>
+<span class="sd">                        posts: { list: () =&gt; ... } }`</span>
+<span class="sd">      trust_nf        - Pygments' own Name.Function marks a definition</span>
+<span class="sd">                        (Java's lexer only uses it for declarations)</span>
+<span class="sd">    Enum variants are always recorded (`enum Status { Active, ... }`),</span>
+<span class="sd">    since `Status::Active` is the most common thing to click in Rust."""</span>
+    <span class="n">defs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">stack</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">pending</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># (name, kind) for the next "{" to open</span>
+    <span class="n">parens</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">container</span><span class="p">():</span>
+        <span class="k">return</span> <span class="n">stack</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">stack</span> <span class="k">else</span> <span class="kc">None</span>
+
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tok</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span>
+
+        <span class="c1"># Braces live in punctuation/operator tokens, sometimes several to</span>
+        <span class="c1"># a token ("::{", "});"), so count characters, in order. Strings</span>
+        <span class="c1"># and template literals are other token classes and never count.</span>
+        <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span> <span class="ow">in</span> <span class="n">PUNCT_CLASSES</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">ch</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">"{"</span><span class="p">:</span>
+                    <span class="n">stack</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_Frame</span><span class="p">(</span><span class="o">*</span><span class="n">pending</span><span class="p">,</span> <span class="n">parens</span><span class="p">)</span> <span class="k">if</span> <span class="n">pending</span> <span class="k">else</span> <span class="n">_Frame</span><span class="p">(</span><span class="n">parens</span><span class="o">=</span><span class="n">parens</span><span class="p">))</span>
+                    <span class="n">pending</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">"}"</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">stack</span><span class="p">:</span>
+                        <span class="n">parens</span> <span class="o">=</span> <span class="n">stack</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span><span class="o">.</span><span class="n">parens</span>
+                <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">"(["</span><span class="p">:</span>
+                    <span class="n">parens</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">elif</span> <span class="n">ch</span> <span class="ow">in</span> <span class="s2">")]"</span><span class="p">:</span>
+                    <span class="n">parens</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">parens</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+                <span class="k">elif</span> <span class="n">ch</span> <span class="o">==</span> <span class="s2">";"</span><span class="p">:</span>
+                    <span class="n">pending</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># `struct Unit;` - no body coming</span>
+            <span class="k">continue</span>
+
+        <span class="n">top</span> <span class="o">=</span> <span class="n">container</span><span class="p">()</span>
+        <span class="n">prev_tok</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">prev</span> <span class="o">=</span> <span class="n">prev_tok</span><span class="o">.</span><span class="n">text</span> <span class="k">if</span> <span class="n">prev_tok</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="c1"># Directly in the container's braces, not inside a call's parens</span>
+        <span class="c1"># in them; and "{" or "," must be real punctuation - a template</span>
+        <span class="c1"># literal's "${" (a string token) opens no entry.</span>
+        <span class="n">at_entry</span> <span class="o">=</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">parens</span> <span class="o">==</span> <span class="n">top</span><span class="o">.</span><span class="n">parens</span> <span class="ow">and</span> <span class="n">prev_tok</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> \
+            <span class="ow">and</span> <span class="n">prev_tok</span><span class="o">.</span><span class="n">cls</span> <span class="ow">in</span> <span class="n">PUNCT_CLASSES</span> <span class="ow">and</span> <span class="p">(</span><span class="n">prev</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">prev</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">","</span><span class="p">))</span>
+
+        <span class="c1"># Enum variants and object members: the first identifier of each</span>
+        <span class="c1"># entry directly inside the container's braces.</span>
+        <span class="k">if</span> <span class="n">at_entry</span> <span class="ow">and</span> <span class="n">tok</span><span class="o">.</span><span class="n">is_ident</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">top</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"enum"</span><span class="p">:</span>
+                <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tok</span><span class="p">,</span> <span class="s2">"variant"</span><span class="p">,</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="n">top</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"object"</span><span class="p">:</span>
+                <span class="n">member</span> <span class="o">=</span> <span class="n">_object_member</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">member</span><span class="p">:</span>
+                    <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tok</span><span class="p">,</span> <span class="s2">"member"</span><span class="p">,</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+                    <span class="k">if</span> <span class="n">member</span> <span class="o">==</span> <span class="s2">"object"</span><span class="p">:</span>
+                        <span class="n">pending</span> <span class="o">=</span> <span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="s2">"object"</span><span class="p">)</span>
+                <span class="k">continue</span>
+
+        <span class="k">if</span> <span class="n">class_methods</span> <span class="ow">and</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">top</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"class"</span> <span class="ow">and</span> <span class="n">parens</span> <span class="o">==</span> <span class="n">top</span><span class="o">.</span><span class="n">parens</span> \
+                <span class="ow">and</span> <span class="n">tok</span><span class="o">.</span><span class="n">is_ident</span><span class="p">()</span> <span class="ow">and</span> <span class="n">text</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">keywords</span> <span class="ow">and</span> <span class="n">text</span> <span class="o">!=</span> <span class="s2">"constructor"</span><span class="p">:</span>
+            <span class="n">nxt</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span> <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="n">after_member</span> <span class="o">=</span> <span class="n">prev</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">"{"</span><span class="p">,</span> <span class="s2">"}"</span><span class="p">,</span> <span class="s2">";"</span><span class="p">))</span> <span class="ow">or</span> <span class="p">(</span><span class="n">prev_tok</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">prev_tok</span><span class="o">.</span><span class="n">text</span> <span class="ow">in</span> <span class="n">skip</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">after_member</span> <span class="ow">and</span> <span class="p">(</span><span class="n">nxt</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"("</span><span class="p">)</span> <span class="ow">or</span> <span class="n">nxt</span> <span class="o">==</span> <span class="s2">"&lt;"</span><span class="p">):</span>
+                <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tok</span><span class="p">,</span> <span class="s2">"method"</span><span class="p">,</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+                <span class="k">continue</span>
+
+        <span class="k">if</span> <span class="n">trust_nf</span> <span class="ow">and</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span> <span class="o">==</span> <span class="s2">"nf"</span> <span class="ow">and</span> <span class="n">tok</span><span class="o">.</span><span class="n">is_ident</span><span class="p">():</span>
+            <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tok</span><span class="p">,</span> <span class="s2">"method"</span> <span class="k">if</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span> <span class="k">else</span> <span class="s2">"function"</span><span class="p">,</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">top</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+            <span class="k">continue</span>
+
+        <span class="k">if</span> <span class="n">rust_impl</span> <span class="ow">and</span> <span class="n">text</span> <span class="o">==</span> <span class="s2">"impl"</span> <span class="ow">and</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"k"</span><span class="p">):</span>
+            <span class="c1"># impl&lt;T&gt; path::Type&lt;T&gt; [for path::Other&lt;T&gt;] [where ...] {</span>
+            <span class="c1"># -&gt; the last name at angle depth 0, restarting after `for`.</span>
+            <span class="c1"># Only an impl *block* - not `impl Trait` in a type position,</span>
+            <span class="c1"># where `fn f(x: impl Display) -&gt; String {` would otherwise make</span>
+            <span class="c1"># that function's body an impl of String. Recognized by what's</span>
+            <span class="c1"># in front of it (a type follows ":", "(", ",", "-&gt;", "&amp;", ...)</span>
+            <span class="c1"># rather than by what an item starts after: before a block</span>
+            <span class="c1"># there can be anything an #[attribute] ends with.</span>
+            <span class="k">if</span> <span class="n">prev</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">":"</span><span class="p">,</span> <span class="s2">"("</span><span class="p">,</span> <span class="s2">","</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="s2">"&amp;"</span><span class="p">,</span> <span class="s2">"&lt;"</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="s2">"|"</span><span class="p">,</span> <span class="s2">"+"</span><span class="p">))</span> <span class="ow">or</span> <span class="n">prev</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"mut"</span><span class="p">,</span> <span class="s2">"dyn"</span><span class="p">,</span> <span class="s2">"as"</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">depth</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span>
+            <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:]:</span>
+                <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">t</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">";"</span> <span class="ow">or</span> <span class="n">t</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">"where"</span><span class="p">:</span>
+                    <span class="k">break</span>
+                <span class="n">depth</span> <span class="o">+=</span> <span class="n">t</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"&lt;"</span><span class="p">)</span> <span class="o">-</span> <span class="n">t</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"&gt;"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">depth</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">t</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">"for"</span><span class="p">:</span>
+                        <span class="n">target</span> <span class="o">=</span> <span class="kc">None</span>
+                    <span class="k">elif</span> <span class="n">t</span><span class="o">.</span><span class="n">is_ident</span><span class="p">():</span>
+                        <span class="n">target</span> <span class="o">=</span> <span class="n">t</span><span class="o">.</span><span class="n">text</span>
+            <span class="k">if</span> <span class="n">target</span><span class="p">:</span>
+                <span class="n">pending</span> <span class="o">=</span> <span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="s2">"impl"</span><span class="p">)</span>
+            <span class="k">continue</span>
+
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">keywords</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="ow">and</span> <span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">cls</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"k"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"fm"</span><span class="p">,)):</span>
+            <span class="k">if</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">top_level_vars</span> <span class="ow">and</span> <span class="p">(</span><span class="n">stack</span> <span class="ow">or</span> <span class="n">parens</span><span class="p">):</span>
+                <span class="k">continue</span>  <span class="c1"># a local variable (or a top-level `for (let i`), not worth indexing</span>
+            <span class="k">if</span> <span class="n">rust_impl</span> <span class="ow">and</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"type"</span> <span class="ow">and</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">top</span><span class="o">.</span><span class="n">kind</span> <span class="o">==</span> <span class="s2">"impl"</span><span class="p">:</span>
+                <span class="c1"># `type Err = String;` in an `impl FromStr for X` fills in</span>
+                <span class="c1"># the trait's associated type - it doesn't define a new</span>
+                <span class="c1"># name, and indexing it would make every `Err(..)` in the</span>
+                <span class="c1"># repo a "reference" to it.</span>
+                <span class="k">continue</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">_next_ident</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">skip</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">j</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">name_tok</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"fn"</span> <span class="ow">and</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+                <span class="n">kind</span> <span class="o">=</span> <span class="s2">"method"</span>
+            <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">name_tok</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">top</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">top</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">containers</span><span class="p">:</span>
+                <span class="n">pending</span> <span class="o">=</span> <span class="p">(</span><span class="n">name_tok</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">object_members</span> <span class="ow">and</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">top_level_vars</span><span class="p">:</span>
+                <span class="c1"># const X = {  (or const X: Type = {) -&gt; X's members follow</span>
+                <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">j</span> <span class="o">+</span> <span class="mi">40</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)):</span>
+                    <span class="k">if</span> <span class="n">sig</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">text</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">";"</span><span class="p">,</span> <span class="s2">"=&gt;"</span><span class="p">):</span>
+                        <span class="k">break</span>
+                    <span class="k">if</span> <span class="n">sig</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">"="</span><span class="p">:</span>
+                        <span class="k">if</span> <span class="n">sig</span><span class="p">[</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">):</span>
+                            <span class="n">pending</span> <span class="o">=</span> <span class="p">(</span><span class="n">name_tok</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="s2">"object"</span><span class="p">)</span>
+                        <span class="k">break</span>
+    <span class="k">return</span> <span class="n">defs</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_object_member</span><span class="p">(</span><span class="n">sig</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="nb">int</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Whether the key at sig[i] (first thing in an object entry) is worth</span>
+<span class="sd">    indexing as a member: "method" for a function (`get: (id) =&gt; ...`,</span>
+<span class="sd">    `list: async () =&gt; ...`, `get(id) { ... }`), "object" for a nested</span>
+<span class="sd">    object (`posts: { ... }`, whose own members follow), None for plain</span>
+<span class="sd">    data (`post: "Post"`, `ok: true`). Data keys are left out because</span>
+<span class="sd">    they're mostly lookup tables - a label map with a `post` key would</span>
+<span class="sd">    otherwise turn up for every `post` in the codebase."""</span>
+    <span class="n">nxt</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span> <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">nxt</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"("</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"method"</span>
+    <span class="k">if</span> <span class="n">nxt</span> <span class="o">!=</span> <span class="s2">":"</span> <span class="ow">or</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"{"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"object"</span>
+    <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"("</span><span class="p">)</span> <span class="ow">or</span> <span class="n">value</span><span class="o">.</span><span class="n">text</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"async"</span><span class="p">,</span> <span class="s2">"function"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"method"</span>
+    <span class="k">if</span> <span class="n">value</span><span class="o">.</span><span class="n">is_ident</span><span class="p">()</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">3</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"=&gt;"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"method"</span>  <span class="c1"># x =&gt; ...</span>
+    <span class="k">return</span> <span class="kc">None</span>
+
+
+<span class="n">RUST_KEYWORDS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"fn"</span><span class="p">:</span> <span class="s2">"fn"</span><span class="p">,</span> <span class="s2">"struct"</span><span class="p">:</span> <span class="s2">"struct"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">:</span> <span class="s2">"enum"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">:</span> <span class="s2">"union"</span><span class="p">,</span> <span class="s2">"trait"</span><span class="p">:</span> <span class="s2">"trait"</span><span class="p">,</span>
+    <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"type"</span><span class="p">,</span> <span class="s2">"mod"</span><span class="p">:</span> <span class="s2">"mod"</span><span class="p">,</span> <span class="s2">"const"</span><span class="p">:</span> <span class="s2">"const"</span><span class="p">,</span> <span class="s2">"static"</span><span class="p">:</span> <span class="s2">"static"</span><span class="p">,</span>
+    <span class="s2">"macro_rules!"</span><span class="p">:</span> <span class="s2">"macro"</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_defs_rust</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">RUST_KEYWORDS</span><span class="p">,</span> <span class="n">containers</span><span class="o">=</span><span class="p">{</span><span class="s2">"struct"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">,</span> <span class="s2">"union"</span><span class="p">,</span> <span class="s2">"trait"</span><span class="p">},</span>
+                       <span class="n">skip</span><span class="o">=</span><span class="p">(</span><span class="s2">"mut"</span><span class="p">,),</span> <span class="n">rust_impl</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="n">TS_KEYWORDS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"function"</span><span class="p">:</span> <span class="s2">"function"</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">:</span> <span class="s2">"class"</span><span class="p">,</span> <span class="s2">"interface"</span><span class="p">:</span> <span class="s2">"interface"</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"type"</span><span class="p">,</span>
+    <span class="s2">"enum"</span><span class="p">:</span> <span class="s2">"enum"</span><span class="p">,</span> <span class="s2">"const"</span><span class="p">:</span> <span class="s2">"const"</span><span class="p">,</span> <span class="s2">"let"</span><span class="p">:</span> <span class="s2">"let"</span><span class="p">,</span> <span class="s2">"var"</span><span class="p">:</span> <span class="s2">"var"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">TS_MODIFIERS</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"*"</span><span class="p">,</span> <span class="s2">"async"</span><span class="p">,</span> <span class="s2">"static"</span><span class="p">,</span> <span class="s2">"public"</span><span class="p">,</span> <span class="s2">"private"</span><span class="p">,</span> <span class="s2">"protected"</span><span class="p">,</span> <span class="s2">"readonly"</span><span class="p">,</span>
+                <span class="s2">"override"</span><span class="p">,</span> <span class="s2">"abstract"</span><span class="p">,</span> <span class="s2">"get"</span><span class="p">,</span> <span class="s2">"set"</span><span class="p">,</span> <span class="s2">"declare"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_defs_ts</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">TS_KEYWORDS</span><span class="p">,</span> <span class="n">containers</span><span class="o">=</span><span class="p">{</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">},</span> <span class="n">skip</span><span class="o">=</span><span class="n">TS_MODIFIERS</span><span class="p">,</span>
+                       <span class="n">top_level_vars</span><span class="o">=</span><span class="p">(</span><span class="s2">"const"</span><span class="p">,</span> <span class="s2">"let"</span><span class="p">,</span> <span class="s2">"var"</span><span class="p">),</span> <span class="n">class_methods</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">object_members</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="n">JAVA_KEYWORDS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"class"</span><span class="p">:</span> <span class="s2">"class"</span><span class="p">,</span> <span class="s2">"interface"</span><span class="p">:</span> <span class="s2">"interface"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">:</span> <span class="s2">"enum"</span><span class="p">,</span> <span class="s2">"record"</span><span class="p">:</span> <span class="s2">"record"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_defs_java</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">JAVA_KEYWORDS</span><span class="p">,</span> <span class="n">containers</span><span class="o">=</span><span class="p">{</span><span class="s2">"class"</span><span class="p">,</span> <span class="s2">"interface"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">,</span> <span class="s2">"record"</span><span class="p">},</span> <span class="n">trust_nf</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="n">WGSL_KEYWORDS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fn"</span><span class="p">:</span> <span class="s2">"fn"</span><span class="p">,</span> <span class="s2">"struct"</span><span class="p">:</span> <span class="s2">"struct"</span><span class="p">,</span> <span class="s2">"alias"</span><span class="p">:</span> <span class="s2">"type"</span><span class="p">,</span> <span class="s2">"const"</span><span class="p">:</span> <span class="s2">"const"</span><span class="p">,</span> <span class="s2">"override"</span><span class="p">:</span> <span class="s2">"const"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_defs_wgsl</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">WGSL_KEYWORDS</span><span class="p">,</span> <span class="n">containers</span><span class="o">=</span><span class="p">{</span><span class="s2">"struct"</span><span class="p">})</span>
+
+
+<span class="n">PROTO_KEYWORDS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"message"</span><span class="p">:</span> <span class="s2">"message"</span><span class="p">,</span> <span class="s2">"enum"</span><span class="p">:</span> <span class="s2">"enum"</span><span class="p">,</span> <span class="s2">"service"</span><span class="p">:</span> <span class="s2">"service"</span><span class="p">,</span> <span class="s2">"rpc"</span><span class="p">:</span> <span class="s2">"rpc"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_defs_proto</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">_brace_defs</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">PROTO_KEYWORDS</span><span class="p">,</span> <span class="n">containers</span><span class="o">=</span><span class="p">{</span><span class="s2">"message"</span><span class="p">,</span> <span class="s2">"service"</span><span class="p">})</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_defs_python</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Python has no braces - containers come from indentation instead: a</span>
+<span class="sd">    `class X:` owns every following line indented deeper than it. Brackets</span>
+<span class="sd">    are still counted, so the continuation lines of a long call (indented</span>
+<span class="sd">    however the author liked) never close a class early. Module-level</span>
+<span class="sd">    `NAME = ...` (and `NAME: type = ...`) count as definitions too - that's</span>
+<span class="sd">    how Python spells constants and config."""</span>
+    <span class="n">defs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">frames</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># (indent, name, kind) - kind "class" or "def"</span>
+    <span class="n">depth</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">last_line</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tok</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+        <span class="n">first_on_line</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">line</span> <span class="o">!=</span> <span class="n">last_line</span>
+        <span class="n">last_line</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">line</span>
+        <span class="c1"># A line that only continues a multi-line string (a docstring's</span>
+        <span class="c1"># body - Pygments gives every line of it its own string token)</span>
+        <span class="c1"># says nothing about indentation: its text can start anywhere,</span>
+        <span class="c1"># column 0 included, and would close the def it's documenting.</span>
+        <span class="n">continues_string</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"s"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">cls</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"s"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">first_on_line</span> <span class="ow">and</span> <span class="n">depth</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">continues_string</span><span class="p">:</span>
+            <span class="n">indent</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">col</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">lstrip</span><span class="p">())</span>
+            <span class="k">while</span> <span class="n">frames</span> <span class="ow">and</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">indent</span><span class="p">:</span>
+                <span class="n">frames</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+            <span class="n">nxt</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">frames</span> <span class="ow">and</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span> <span class="o">==</span> <span class="s2">"n"</span> <span class="ow">and</span> <span class="n">tok</span><span class="o">.</span><span class="n">is_ident</span><span class="p">()</span> <span class="ow">and</span> <span class="n">nxt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">nxt</span><span class="o">.</span><span class="n">line</span> <span class="o">==</span> <span class="n">tok</span><span class="o">.</span><span class="n">line</span> \
+                    <span class="ow">and</span> <span class="p">(</span><span class="n">nxt</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">"="</span> <span class="ow">or</span> <span class="n">nxt</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">":"</span><span class="p">):</span>
+                <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tok</span><span class="p">,</span> <span class="s2">"variable"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"p"</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">):</span>
+            <span class="n">depth</span> <span class="o">+=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s2">"([{"</span><span class="p">)</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s2">")]}"</span><span class="p">)</span>
+            <span class="n">depth</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">depth</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"def"</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"k"</span><span class="p">):</span>
+            <span class="n">j</span> <span class="o">=</span> <span class="n">_next_ident</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">j</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">owner</span> <span class="o">=</span> <span class="n">frames</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">frames</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">line_indent</span> <span class="o">=</span> <span class="n">_line_indent</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">"class"</span><span class="p">:</span>
+                <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="s2">"class"</span><span class="p">,</span> <span class="n">owner</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">owner</span> <span class="ow">and</span> <span class="n">owner</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"class"</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+                <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">line_indent</span><span class="p">,</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">in_class</span> <span class="o">=</span> <span class="n">owner</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">owner</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"class"</span>
+                <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="s2">"method"</span> <span class="k">if</span> <span class="n">in_class</span> <span class="k">else</span> <span class="s2">"function"</span><span class="p">,</span> <span class="n">owner</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">in_class</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+                <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">line_indent</span><span class="p">,</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">,</span> <span class="s2">"def"</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">defs</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_line_indent</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Column of the first significant token on sig[i]'s line (`async def`</span>
+<span class="sd">    starts at `async`, not at `def`)."""</span>
+    <span class="n">line</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">line</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">line</span> <span class="o">==</span> <span class="n">line</span><span class="p">:</span>
+        <span class="n">i</span> <span class="o">-=</span> <span class="mi">1</span>
+    <span class="k">return</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">col</span>
+
+
+<span class="n">SQL_OBJECTS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"TABLE"</span><span class="p">:</span> <span class="s2">"table"</span><span class="p">,</span> <span class="s2">"VIEW"</span><span class="p">:</span> <span class="s2">"view"</span><span class="p">,</span> <span class="s2">"INDEX"</span><span class="p">:</span> <span class="s2">"index"</span><span class="p">,</span> <span class="s2">"FUNCTION"</span><span class="p">:</span> <span class="s2">"function"</span><span class="p">,</span>
+    <span class="s2">"PROCEDURE"</span><span class="p">:</span> <span class="s2">"procedure"</span><span class="p">,</span> <span class="s2">"TYPE"</span><span class="p">:</span> <span class="s2">"type"</span><span class="p">,</span> <span class="s2">"TRIGGER"</span><span class="p">:</span> <span class="s2">"trigger"</span><span class="p">,</span> <span class="s2">"SEQUENCE"</span><span class="p">:</span> <span class="s2">"sequence"</span><span class="p">,</span>
+    <span class="s2">"DOMAIN"</span><span class="p">:</span> <span class="s2">"domain"</span><span class="p">,</span> <span class="s2">"SCHEMA"</span><span class="p">:</span> <span class="s2">"schema"</span><span class="p">,</span> <span class="s2">"POLICY"</span><span class="p">:</span> <span class="s2">"policy"</span><span class="p">,</span> <span class="s2">"AGGREGATE"</span><span class="p">:</span> <span class="s2">"aggregate"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">SQL_CREATE_SKIP</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"OR"</span><span class="p">,</span> <span class="s2">"REPLACE"</span><span class="p">,</span> <span class="s2">"UNIQUE"</span><span class="p">,</span> <span class="s2">"TEMP"</span><span class="p">,</span> <span class="s2">"TEMPORARY"</span><span class="p">,</span> <span class="s2">"UNLOGGED"</span><span class="p">,</span> <span class="s2">"MATERIALIZED"</span><span class="p">,</span> <span class="s2">"RECURSIVE"</span><span class="p">}</span>
+<span class="n">SQL_NAME_SKIP</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"IF"</span><span class="p">,</span> <span class="s2">"NOT"</span><span class="p">,</span> <span class="s2">"EXISTS"</span><span class="p">,</span> <span class="s2">"CONCURRENTLY"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_defs_sql</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""CREATE [OR REPLACE ...] TABLE|FUNCTION|... [IF NOT EXISTS] [schema.]name.</span>
+<span class="sd">    Matched on the words themselves, not on Pygments' classes, because</span>
+<span class="sd">    the (Transact-SQL) lexer it picks for .sql files is erratic about them:</span>
+<span class="sd">    TABLE comes out as a class name, REPLACE as a function, TYPE as a plain</span>
+<span class="sd">    name. Names are lowercased (see CASE_INSENSITIVE)."""</span>
+    <span class="n">defs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tok</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"CREATE"</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">in</span> <span class="n">SQL_CREATE_SKIP</span><span class="p">:</span>
+            <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">j</span> <span class="o">&gt;=</span> <span class="n">n</span> <span class="ow">or</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SQL_OBJECTS</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="n">SQL_OBJECTS</span><span class="p">[</span><span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()]</span>
+        <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">in</span> <span class="n">SQL_NAME_SKIP</span><span class="p">:</span>
+            <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="c1"># schema-qualified (public.users): the name is the last part</span>
+        <span class="k">while</span> <span class="n">j</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">"."</span> <span class="ow">and</span> <span class="n">IDENT_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">sig</span><span class="p">[</span><span class="n">j</span> <span class="o">+</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">):</span>
+            <span class="n">j</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="k">if</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span> <span class="ow">and</span> <span class="n">IDENT_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ON"</span><span class="p">,</span> <span class="s2">"AS"</span><span class="p">):</span>
+            <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">sig</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">kind</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">defs</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_defs_css</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Custom properties: `--red: #FF6B5E;` defines --red, `var(--red)`</span>
+<span class="sd">    refers to it. (Selectors aren't indexed - a class is "defined" by the</span>
+<span class="sd">    HTML that uses it as much as by the CSS that styles it.)"""</span>
+    <span class="n">defs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tok</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span> <span class="o">==</span> <span class="s2">"nv"</span> <span class="ow">and</span> <span class="n">CSS_VAR_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="p">)</span> <span class="ow">and</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span> <span class="o">==</span> <span class="s2">":"</span><span class="p">:</span>
+            <span class="n">defs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">tok</span><span class="p">,</span> <span class="s2">"property"</span><span class="p">,</span> <span class="s2">""</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">defs</span>
+
+
+<span class="n">RULES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"rust"</span><span class="p">:</span> <span class="n">_defs_rust</span><span class="p">,</span>
+    <span class="s2">"ts"</span><span class="p">:</span> <span class="n">_defs_ts</span><span class="p">,</span>
+    <span class="s2">"python"</span><span class="p">:</span> <span class="n">_defs_python</span><span class="p">,</span>
+    <span class="s2">"java"</span><span class="p">:</span> <span class="n">_defs_java</span><span class="p">,</span>
+    <span class="s2">"sql"</span><span class="p">:</span> <span class="n">_defs_sql</span><span class="p">,</span>
+    <span class="s2">"css"</span><span class="p">:</span> <span class="n">_defs_css</span><span class="p">,</span>
+    <span class="s2">"proto"</span><span class="p">:</span> <span class="n">_defs_proto</span><span class="p">,</span>
+    <span class="s2">"wgsl"</span><span class="p">:</span> <span class="n">_defs_wgsl</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="c1"># How a use of a name has to be written to refer to a definition of a</span>
+<span class="c1"># given kind ("shape" rules). Matching names alone drowns in false hits:</span>
+<span class="c1"># terminaal has a `fn path(&amp;self)`, so every local variable called `path`</span>
+<span class="c1"># (800+ of them) "referred" to it; egui code passes a `ui` parameter to</span>
+<span class="c1"># every function, and terminaal also has a `mod ui`; with an `enum Value {</span>
+<span class="c1"># String(..) }` in a repo, every `String` type referred to that. But the</span>
+<span class="c1"># syntax around a use usually says what it can be:</span>
+<span class="c1">#   q - only ever used qualified: `x.method()`, `Self::new()`,</span>
+<span class="c1">#       `Status::Active`, `api.posts` (see _qualified) - a bare name is a</span>
+<span class="c1">#       local variable, a field, or something else entirely</span>
+<span class="c1">#   n - the token right after it must start with one of these</span>
+<span class="c1">#   b - same, but only checked for a bare (unqualified) use: a bare Rust</span>
+<span class="c1">#       function is called (`path(..)`), a bare module is a path start</span>
+<span class="c1">#       (`ui::Theme`) - while a qualified one may also be imported</span>
+<span class="c1">#       (`use crate::util::path;`)</span>
+<span class="c1"># So in Rust `json!({..})` is a macro call and matches only a macro_rules!</span>
+<span class="c1"># definition, and `ui.label(..)` matches nothing. Kinds not listed match</span>
+<span class="c1"># any use (types and constants turn up in too many positions to pin down).</span>
+<span class="c1"># Java's methods aren't qualified-only: inside its class a method is</span>
+<span class="c1"># called bare (implicit `this`). These rules are written into the index</span>
+<span class="c1"># (as "shapes"), so code-nav.js applies exactly the same ones to a clicked</span>
+<span class="c1"># name as this module does to references.</span>
+<span class="n">SHAPES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"rust"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"variant"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+        <span class="s2">"method"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"n"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"("</span><span class="p">,</span> <span class="s2">"::&lt;"</span><span class="p">]},</span>
+        <span class="s2">"fn"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"("</span><span class="p">,</span> <span class="s2">"::&lt;"</span><span class="p">]},</span>
+        <span class="s2">"mod"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"b"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"::"</span><span class="p">]},</span>
+        <span class="s2">"macro"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"!"</span><span class="p">]},</span>
+    <span class="p">},</span>
+    <span class="s2">"ts"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"variant"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="s2">"method"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span> <span class="s2">"member"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}},</span>
+    <span class="s2">"python"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"method"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}},</span>
+<span class="p">}</span>
+<span class="n">DEFAULT_SHAPES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"variant"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"q"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shapes_for</span><span class="p">(</span><span class="n">family</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">SHAPES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">DEFAULT_SHAPES</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_qualified</span><span class="p">(</span><span class="n">prev</span><span class="p">:</span> <span class="n">Tok</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether a name is written qualified (`User::new`, `api.posts`),</span>
+<span class="sd">    judged by the significant token in front of it."""</span>
+    <span class="k">return</span> <span class="n">prev</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">prev</span><span class="o">.</span><span class="n">cls</span> <span class="ow">in</span> <span class="n">PUNCT_CLASSES</span> <span class="ow">and</span> <span class="n">prev</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">QUALIFIER_SEPARATORS</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_matches</span><span class="p">(</span><span class="n">kinds</span><span class="p">:</span> <span class="nb">set</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">qualified</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">nxt</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether a use of a name (qualified or not, followed by the token</span>
+<span class="sd">    text nxt) can refer to at least one of its definitions, of these</span>
+<span class="sd">    kinds - see SHAPES. Mirrored by usableDefs() in code-nav.js."""</span>
+    <span class="n">shapes</span> <span class="o">=</span> <span class="n">shapes_for</span><span class="p">(</span><span class="n">family</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">rule</span> <span class="o">=</span> <span class="n">shapes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">if</span> <span class="n">rule</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"q"</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">qualified</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="s2">"n"</span> <span class="ow">in</span> <span class="n">rule</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">nxt</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">rule</span><span class="p">[</span><span class="s2">"n"</span><span class="p">])):</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="s2">"b"</span> <span class="ow">in</span> <span class="n">rule</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">qualified</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">nxt</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">rule</span><span class="p">[</span><span class="s2">"b"</span><span class="p">])):</span>
+            <span class="k">continue</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="kc">False</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_ref_name</span><span class="p">(</span><span class="n">tok</span><span class="p">:</span> <span class="n">Tok</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The name a token would refer to, or None if it can't be a</span>
+<span class="sd">    reference at all (not an identifier in this family's sense)."""</span>
+    <span class="k">if</span> <span class="n">family</span> <span class="o">==</span> <span class="s2">"css"</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span> <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">cls</span> <span class="o">==</span> <span class="s2">"nv"</span> <span class="ow">and</span> <span class="n">CSS_VAR_RE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">tok</span><span class="o">.</span><span class="n">is_ident</span><span class="p">():</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">family</span> <span class="ow">in</span> <span class="n">CASE_INSENSITIVE</span> <span class="k">else</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_index</span><span class="p">(</span><span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">pages</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">highlighted_by_file</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Builds one project's code-navigation index.</span>
+
+<span class="sd">    files is the source browser's file list (in its order), pages maps each</span>
+<span class="sd">    file to its page's path relative to projects/ (what code-nav.js links</span>
+<span class="sd">    to), highlighted_by_file is the HTML shown for each file - exactly what</span>
+<span class="sd">    generate_source_pages already holds, fresh or reused.</span>
+
+<span class="sd">    The index (all of it plain JSON, kept compact - Klar-Stack has ~280</span>
+<span class="sd">    files):</span>
+<span class="sd">      format   - INDEX_FORMAT</span>
+<span class="sd">      files    - [[path, page, family or ""], ...]; everything else refers</span>
+<span class="sd">                 to files by their position in this list</span>
+<span class="sd">      ci       - families whose names are case-insensitive</span>
+<span class="sd">      shapes   - {family: SHAPES rules}, for the families in symbols - so</span>
+<span class="sd">                 code-nav.js decides what a clicked name can refer to by</span>
+<span class="sd">                 exactly the rules references were collected by</span>
+<span class="sd">      symbols  - {family: {name: {"d": [...], "r": [...]}}}, where</span>
+<span class="sd">                   d = definitions, [[file, line, kind, container, preview], ...]</span>
+<span class="sd">                   r = references, [[file, [line, line, ...]], ...]</span>
+<span class="sd">                 A line listed in r holds one or more uses of the name</span>
+<span class="sd">                 (not counting the definition itself). Previews for</span>
+<span class="sd">                 references aren't stored - there are far too many of them;</span>
+<span class="sd">                 code-nav.js reads them out of the page they're on.</span>
+<span class="sd">    Output order is deterministic (file order, then line order, names</span>
+<span class="sd">    sorted), so an unchanged project produces a byte-identical index and</span>
+<span class="sd">    the workflow has nothing to commit for it."""</span>
+    <span class="n">parsed</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">defs</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># family -&gt; name -&gt; [def rows]</span>
+    <span class="k">for</span> <span class="n">fi</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">files</span><span class="p">):</span>
+        <span class="n">family</span> <span class="o">=</span> <span class="n">family_for</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">tokenize</span><span class="p">(</span><span class="n">highlighted_by_file</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">family</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="n">tokens</span><span class="p">,</span> <span class="n">lines</span> <span class="o">=</span> <span class="n">result</span>
+        <span class="n">sig</span> <span class="o">=</span> <span class="n">significant</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
+        <span class="n">parsed</span><span class="p">[</span><span class="n">fi</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">tok</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">container</span> <span class="ow">in</span> <span class="n">RULES</span><span class="p">[</span><span class="n">family</span><span class="p">](</span><span class="n">sig</span><span class="p">):</span>
+            <span class="n">tok</span><span class="o">.</span><span class="n">is_def</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">family</span> <span class="ow">in</span> <span class="n">CASE_INSENSITIVE</span> <span class="k">else</span> <span class="n">tok</span><span class="o">.</span><span class="n">text</span>
+            <span class="n">preview</span> <span class="o">=</span> <span class="n">lines</span><span class="p">[</span><span class="n">tok</span><span class="o">.</span><span class="n">line</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">line</span> <span class="o">-</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">preview</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">PREVIEW_MAX</span><span class="p">:</span>
+                <span class="n">preview</span> <span class="o">=</span> <span class="n">preview</span><span class="p">[:</span><span class="n">PREVIEW_MAX</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="s2">"…"</span>
+            <span class="n">defs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">fi</span><span class="p">,</span> <span class="n">tok</span><span class="o">.</span><span class="n">line</span><span class="p">,</span> <span class="n">kind</span><span class="p">,</span> <span class="n">container</span><span class="p">,</span> <span class="n">preview</span><span class="p">])</span>
+
+    <span class="n">kinds</span> <span class="o">=</span> <span class="p">{</span><span class="n">family</span><span class="p">:</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="p">{</span><span class="n">row</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">}</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">rows</span> <span class="ow">in</span> <span class="n">names</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+             <span class="k">for</span> <span class="n">family</span><span class="p">,</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">defs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+
+    <span class="n">refs</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># family -&gt; name -&gt; {file: [lines]}</span>
+    <span class="k">for</span> <span class="n">fi</span><span class="p">,</span> <span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">sig</span><span class="p">)</span> <span class="ow">in</span> <span class="n">parsed</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">family_kinds</span> <span class="o">=</span> <span class="n">kinds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">family</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">family_kinds</span><span class="p">:</span>
+            <span class="k">continue</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">tok</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">sig</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">tok</span><span class="o">.</span><span class="n">is_def</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">_ref_name</span><span class="p">(</span><span class="n">tok</span><span class="p">,</span> <span class="n">family</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">family_kinds</span><span class="p">:</span>
+                <span class="k">continue</span>
+            <span class="n">qualified</span> <span class="o">=</span> <span class="n">_qualified</span><span class="p">(</span><span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">i</span> <span class="k">else</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">nxt</span> <span class="o">=</span> <span class="n">sig</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">text</span> <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">sig</span><span class="p">)</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_matches</span><span class="p">(</span><span class="n">family_kinds</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="n">family</span><span class="p">,</span> <span class="n">qualified</span><span class="p">,</span> <span class="n">nxt</span><span class="p">):</span>
+                <span class="k">continue</span>
+            <span class="n">by_file</span> <span class="o">=</span> <span class="n">refs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="n">lines_in_file</span> <span class="o">=</span> <span class="n">by_file</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">fi</span><span class="p">,</span> <span class="p">[])</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">lines_in_file</span> <span class="ow">or</span> <span class="n">lines_in_file</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="n">tok</span><span class="o">.</span><span class="n">line</span><span class="p">:</span>
+                <span class="n">lines_in_file</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">tok</span><span class="o">.</span><span class="n">line</span><span class="p">)</span>
+
+    <span class="n">symbols</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">family</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">defs</span><span class="p">):</span>
+        <span class="n">symbols</span><span class="p">[</span><span class="n">family</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">defs</span><span class="p">[</span><span class="n">family</span><span class="p">]):</span>
+            <span class="n">entry</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"d"</span><span class="p">:</span> <span class="n">defs</span><span class="p">[</span><span class="n">family</span><span class="p">][</span><span class="n">name</span><span class="p">]}</span>
+            <span class="n">by_file</span> <span class="o">=</span> <span class="n">refs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">by_file</span><span class="p">:</span>
+                <span class="n">entry</span><span class="p">[</span><span class="s2">"r"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[[</span><span class="n">fi</span><span class="p">,</span> <span class="n">by_file</span><span class="p">[</span><span class="n">fi</span><span class="p">]]</span> <span class="k">for</span> <span class="n">fi</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">by_file</span><span class="p">)]</span>
+            <span class="n">symbols</span><span class="p">[</span><span class="n">family</span><span class="p">][</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">entry</span>
+
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"format"</span><span class="p">:</span> <span class="n">INDEX_FORMAT</span><span class="p">,</span>
+        <span class="s2">"files"</span><span class="p">:</span> <span class="p">[[</span><span class="n">path</span><span class="p">,</span> <span class="n">pages</span><span class="p">[</span><span class="n">path</span><span class="p">],</span> <span class="n">family_for</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">]</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">files</span><span class="p">],</span>
+        <span class="s2">"ci"</span><span class="p">:</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">CASE_INSENSITIVE</span> <span class="k">if</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">],</span>
+        <span class="s2">"shapes"</span><span class="p">:</span> <span class="p">{</span><span class="n">f</span><span class="p">:</span> <span class="n">shapes_for</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">},</span>
+        <span class="s2">"symbols"</span><span class="p">:</span> <span class="n">symbols</span><span class="p">,</span>
+    <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">dump_index</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compact JSON (no indentation - it's only ever read by code-nav.js),</span>
+<span class="sd">    non-ASCII kept as-is (previews can contain any UTF-8)."""</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">))</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+</pre></div></td></tr></table></div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>
