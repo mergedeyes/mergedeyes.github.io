@@ -44,9 +44,14 @@ jobs:
       - name: Install dependencies
         run: pip install requests beautifulsoup4 pygments
 
+      # PYTHONDONTWRITEBYTECODE: the generator imports code_nav.py from
+      # .github/scripts/, which would otherwise leave a __pycache__ there.
+      # It's gitignored and never committed, but that folder is published
+      # file by file in the site's own source browser, so keep it clean.
       - name: Generate project pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PYTHONDONTWRITEBYTECODE: "1"
         run: python .github/scripts/generate_project_pages.py
 
       # .github/data/project-pages-cache.json is the change-skip build
@@ -64,6 +69,10 @@ jobs:
       # changed, so most runs commit nothing for it; and only those spans
       # are touched, so -X theirs in commit_and_push.sh can't clobber a
       # hand edit elsewhere in the file.
+      #
+      # 'projects/*.json' are the per-project code navigation indexes
+      # (<slug>-source-index.json, see code_nav.py), deletions included
+      # like the pages.
       - name: Commit generated pages
         run: |
-          .github/scripts/commit_and_push.sh "chore: regenerate project pages" 'projects/*.html' .github/data/project-pages-cache.json index.html
+          .github/scripts/commit_and_push.sh "chore: regenerate project pages" 'projects/*.html' 'projects/*.json' .github/data/project-pages-cache.json index.html

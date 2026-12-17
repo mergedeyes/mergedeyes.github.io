@@ -24,6 +24,10 @@ index.html that has a "Repository" link pointing at GitHub. Each page gets:
     Markdown files (.md/.markdown) are the exception: they're shown
     rendered, the same way as the README, instead of as highlighted
     source - links between them stay inside the source browser.
+    Code pages also get code navigation - linkable lines, and "go to
+    definition"/"find references" on identifiers across the whole
+    project - from a per-project symbol index (see code_nav.py) that
+    code-nav.js loads in the browser.
   - the site's own navbar (extracted from index.html, not hand-copied,
     so it can never drift out of sync with the real one)
 
@@ -77,6 +81,7 @@ the rate limit well past what these repos need, and would be required for
 private repos - not the case here, but no reason not to use it).
 """
 import fnmatch
+import hashlib
 import json
 import os
 import posixpath
@@ -94,6 +99,10 @@ from pygments.lexers import TextLexer, get_lexer_for_filename
 from pygments.style import Style
 from pygments.util import ClassNotFound
 from pygments.token import Comment, Keyword, Name, Operator, Punctuation, Token
+
+# Sits next to this file in .github/scripts/ - importable as-is, since
+# Python puts the running script's own directory first on sys.path.
+import code_nav
 
 # NOTE: this file lives at .github/scripts/generate_project_pages.py, but
 # it's invoked with the repo root as the working directory (see the
@@ -1120,14 +1129,19 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 
 # Shared by both the top-level <slug>-source.html page and each per-file
 # page under <slug>-source/ - {up}, {tree_html}, {project_href} differ by
-# how deep the page sits (0 vs 1 extra directory level).
+# how deep the page sits (0 vs 1 extra directory level). {code_nav_head}
+# and {code_nav_attrs} are empty on markdown pages; on code pages they
+# load code-nav.js and tell it which file this is and where the project's
+# symbol index is (see render_source_file_page). They're on the <section>
+# on purpose, not inside the code block or the head row: those are what
+# extract_highlighted slices the reused code back out of.
 SOURCE_PAGE_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{file_path} — {title} — Jan</title>
-  <link rel="stylesheet" href="{up}styles.css?v={asset_version}" />
+  <link rel="stylesheet" href="{up}styles.css?v={asset_version}" />{code_nav_head}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1135,7 +1149,7 @@ SOURCE_PAGE_TEMPLATE = """<!DOCTYPE html>
     {rail_html}
     {tree_html}
     <main class="main" id="main">
-      <section class="section source-page">
+      <section class="section source-page"{code_nav_attrs}>
         <p class="section__path">
           <a href="{up}index.html#projects" class="link">~/projects</a> /
           <a href="{project_href}" class="link">{repo}</a> / source
@@ -1236,18 +1250,31 @@ def render_commits_page(project: dict, rail_html: str, commit_cards_html: str) -
     )
 
 
-def render_source_file_page(project: dict, rail_html_for: dict, file_path: str, tree, up: str, project_href: str, highlighted: str) -> str:
+def render_source_file_page(project: dict, rail_html_for: dict, file_path: str, tree, up: str, project_href: str, highlighted: str, nav_index) -> str:
     """Renders one file's page - used both for the single-file case
     (up="../", project_href="<slug>.html") and for each file in the
     multi-file case (index page: up="../", tree base includes the
     subfolder; per-file pages: up="../../", tree base is empty since
     they're siblings). `highlighted` is already-resolved HTML (either
     freshly fetched or reused from the previous build - see
-    generate_source_pages), not fetched here."""
+    generate_source_pages), not fetched here. nav_index is the project's
+    symbol index as a path relative to projects/ (see
+    write_code_nav_index), or None if it has none.
+
+    Every code page loads code-nav.js, index or not: linkable line numbers
+    work on any file, symbols only where there's an index to look them up
+    in. Markdown pages are prose and get neither."""
     slug = project["repo"].lower()
     tree_base = "" if up == "../../" else f"{slug}-source/"
+    code_nav_head = code_nav_attrs = ""
     if is_markdown(file_path):
         highlighted = link_repo_files(highlighted, project, nested=(up == "../../"))
+    else:
+        code_nav_head = f'\n  <script src="{up}code-nav.js?v={ASSET_VERSION}" defer></script>'
+        code_nav_attrs = f' data-file="{html_escape(file_path)}"'
+        if nav_index:
+            index_href = nav_index if up == "../" else f"../{nav_index}"
+            code_nav_attrs += f' data-code-nav="{html_escape(index_href)}"'
     tree_html = ""
     if tree is not None:
         rendered = render_tree_html(tree, "", file_path, base=tree_base)
@@ -1266,7 +1293,34 @@ def render_source_file_page(project: dict, rail_html_for: dict, file_path: str, 
         project_href=project_href,
         highlighted=highlighted,
         asset_version=ASSET_VERSION,
+        code_nav_head=code_nav_head,
+        code_nav_attrs=code_nav_attrs,
     )
+
+
+def write_code_nav_index(project: dict, files: list, pages: dict, highlighted_by_file: dict, out_dir: Path):
+    """Writes the project's symbol index, projects/<slug>-source-index.json
+    (see code_nav.py for what's in it and how it's built), and returns
+    the path its pages load it by, relative to projects/ - or None, and
+    nothing written, when the project has nothing to navigate (only data
+    files and markdown, say). cleanup_stale_files then takes away an index
+    left over from an earlier run.
+
+    Rebuilt from scratch on every run from what the pages are showing
+    (fresh or reused alike), never cached: a change in one file can add
+    or remove references in any other. The output is deterministic, so a
+    run that changed nothing writes the same bytes and commits nothing.
+    The ?v= is a hash of the index itself rather than ASSET_VERSION (a
+    new one on every commit, i.e. every half hour from the visitor-count
+    bot alone), so browsers keep using a cached index until it actually
+    changes - for the bigger projects it's a few hundred KB."""
+    index = code_nav.build_index(files, pages, highlighted_by_file)
+    if not index["symbols"]:
+        return None
+    text = code_nav.dump_index(index)
+    path = out_dir / f"{project['repo'].lower()}-source-index.json"
+    path.write_text(text, encoding="utf-8")
+    return f"{path.name}?v={hashlib.sha256(text.encode('utf-8')).hexdigest()[:10]}"
 
 
 def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_html_nested: str, out_dir: Path, site_root: Path, blob_shas: dict, cached_files: dict, branch, markdown_current: bool) -> set:
@@ -1286,7 +1340,9 @@ def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_h
     Returns the set of resolved paths it wrote, so main() can tell
     cleanup_stale_files which files in projects/ are still current and
     which are leftovers from a data-source-file that's since been
-    removed or narrowed."""
+    removed or narrowed. That includes the project's symbol index for
+    code navigation (write_code_nav_index), built from the same resolved
+    content once every file's is known."""
     slug = project["repo"].lower()
     owner, repo = project["owner"], project["repo"]
     rail_html_for = {"../": rail_html_top, "../../": rail_html_nested}
@@ -1305,12 +1361,19 @@ def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_h
         stats["fetched"] += 1
         return fetch_source_html(owner, repo, file_path, branch)
 
+    def write_index(pages: dict, highlighted_by_file: dict):
+        nav_index = write_code_nav_index(project, files, pages, highlighted_by_file, out_dir)
+        if nav_index:
+            written.add((out_dir / nav_index.partition("?")[0]).resolve())
+        return nav_index
+
     if len(files) == 1:
         out_path = out_dir / f"{slug}-source.html"
         highlighted = get_highlighted(files[0], out_path)
+        nav_index = write_index({files[0]: out_path.name}, {files[0]: highlighted})
         page = render_source_file_page(
             project, rail_html_for, files[0], tree=None,
-            up="../", project_href=f"{slug}.html", highlighted=highlighted,
+            up="../", project_href=f"{slug}.html", highlighted=highlighted, nav_index=nav_index,
         )
         out_path.write_text(page, encoding="utf-8")
         written.add(out_path.resolve())
@@ -1326,10 +1389,17 @@ def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_h
     # reads each file's existing per-file page, which the loop below is
     # about to overwrite.
     highlighted_by_file = {f: get_highlighted(f, sub_dir / f"{safe_filename(f)}.html") for f in files}
+    # Every file's own page is the nested one - including the primary
+    # file's, so "go to definition" from anywhere lands on the same URL
+    # (code-nav.js stays on the top-level page for jumps within the
+    # primary file itself).
+    nav_index = write_index(
+        {f: f"{sub_dir.name}/{safe_filename(f)}.html" for f in files}, highlighted_by_file,
+    )
 
     index_page = render_source_file_page(
         project, rail_html_for, primary, tree=tree,
-        up="../", project_href=f"{slug}.html", highlighted=highlighted_by_file[primary],
+        up="../", project_href=f"{slug}.html", highlighted=highlighted_by_file[primary], nav_index=nav_index,
     )
     index_path = out_dir / f"{slug}-source.html"
     index_path.write_text(index_page, encoding="utf-8")
@@ -1340,6 +1410,7 @@ def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_h
         page = render_source_file_page(
             project, rail_html_for, file_path, tree=tree,
             up="../../", project_href=f"../{slug}.html", highlighted=highlighted_by_file[file_path],
+            nav_index=nav_index,
         )
         file_out = sub_dir / f"{safe_filename(file_path)}.html"
         file_out.write_text(page, encoding="utf-8")
@@ -1349,17 +1420,19 @@ def generate_source_pages(project: dict, files: list, rail_html_top: str, rail_h
 
 
 def cleanup_stale_files(projects_dir: Path, written: set, site_root: Path):
-    """Removes any *.html file under projects/ that this run didn't (re)write
-    - i.e. leftovers from a project card that got removed, or a
-    data-source-file attribute that got removed or narrowed to fewer files.
-    Nothing under projects/ is hand-authored (see repo-structure notes), so
-    anything not in `written` is safe to delete. Also removes any directory
-    (e.g. a now-empty <slug>-source/) left empty afterwards."""
+    """Removes any *.html or *.json file under projects/ that this run
+    didn't (re)write - i.e. leftovers from a project card that got removed,
+    or a data-source-file attribute that got removed or narrowed to fewer
+    files (the .json ones are the code navigation indexes, see
+    write_code_nav_index). Nothing under projects/ is hand-authored (see
+    repo-structure notes), so anything not in `written` is safe to delete.
+    Also removes any directory (e.g. a now-empty <slug>-source/) left empty
+    afterwards."""
     if not projects_dir.exists():
         return
 
     removed = []
-    for path in sorted(projects_dir.rglob("*.html")):
+    for path in sorted([*projects_dir.rglob("*.html"), *projects_dir.rglob("*.json")]):
         if path.resolve() not in written:
             path.unlink()
             removed.append(path)
