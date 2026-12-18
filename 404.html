@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <!-- Root-relative (leading "/"), unlike index.html: this page is served for
+       missing paths at any depth (see the <style> note below), and a relative
+       "favicon.ico" on /projects/foo/bar would ask for /projects/foo/favicon.ico
+       and get this very HTML back instead of an icon. The site lives at the
+       domain root (CNAME mergedcloud.de), so "/" is safe here. -->
+  <link rel="icon" href="/favicon.ico?v=20261218" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261218" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261218" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261218" />
 
   <title>404 — not found</title>
   <!-- Self-contained on purpose: GitHub Pages serves this file for ANY
