@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>src/app.rs — Terminaal — Jan</title>
-  <link rel="stylesheet" href="../../styles.css?v=9f36c78a" />
-  <script src="../../code-nav.js?v=9f36c78a" defer></script>
+  <link rel="stylesheet" href="../../styles.css?v=6b619ac8" />
+  <script src="../../code-nav.js?v=6b619ac8" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -66,7 +66,7 @@
 })();
 </script>
     <main class="main" id="main">
-      <section class="section source-page" data-file="src/app.rs" data-code-nav="../terminaal-source-index.json?v=052ed76025">
+      <section class="section source-page" data-file="src/app.rs" data-code-nav="../terminaal-source-index.json?v=f180597cba">
         <p class="section__path">
           <a href="../../index.html#projects" class="link">~/projects</a> /
           <a href="../terminaal.html" class="link">terminaal</a> / source
@@ -6633,7 +6633,23 @@
 <span class="normal">6556</span>
 <span class="normal">6557</span>
 <span class="normal">6558</span>
-<span class="normal">6559</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">//! Ties the window, GPU state, terminal sessions (one per tab), the</span>
+<span class="normal">6559</span>
+<span class="normal">6560</span>
+<span class="normal">6561</span>
+<span class="normal">6562</span>
+<span class="normal">6563</span>
+<span class="normal">6564</span>
+<span class="normal">6565</span>
+<span class="normal">6566</span>
+<span class="normal">6567</span>
+<span class="normal">6568</span>
+<span class="normal">6569</span>
+<span class="normal">6570</span>
+<span class="normal">6571</span>
+<span class="normal">6572</span>
+<span class="normal">6573</span>
+<span class="normal">6574</span>
+<span class="normal">6575</span></pre></div></td><td class="code"><div><pre><span></span><span class="sd">//! Ties the window, GPU state, terminal sessions (one per tab), the</span>
 <span class="sd">//! renderers and the egui sidebar together behind winit's</span>
 <span class="sd">//! `ApplicationHandler`.</span>
 <span class="sd">//!</span>
@@ -6660,6 +6676,8 @@
 <span class="k">use</span><span class="w"> </span><span class="n">winit</span><span class="p">::</span><span class="n">event</span><span class="p">::{</span><span class="n">ElementState</span><span class="p">,</span><span class="w"> </span><span class="n">MouseButton</span><span class="p">,</span><span class="w"> </span><span class="n">MouseScrollDelta</span><span class="p">,</span><span class="w"> </span><span class="n">StartCause</span><span class="p">,</span><span class="w"> </span><span class="n">WindowEvent</span><span class="p">};</span>
 <span class="k">use</span><span class="w"> </span><span class="n">winit</span><span class="p">::</span><span class="n">event_loop</span><span class="p">::{</span><span class="n">ActiveEventLoop</span><span class="p">,</span><span class="w"> </span><span class="n">ControlFlow</span><span class="p">,</span><span class="w"> </span><span class="n">EventLoopProxy</span><span class="p">};</span>
 <span class="k">use</span><span class="w"> </span><span class="n">winit</span><span class="p">::</span><span class="n">keyboard</span><span class="p">::{</span><span class="n">Key</span><span class="p">,</span><span class="w"> </span><span class="n">KeyLocation</span><span class="p">,</span><span class="w"> </span><span class="n">ModifiersState</span><span class="p">,</span><span class="w"> </span><span class="n">NamedKey</span><span class="p">};</span>
+<span class="cp">#[cfg(unix)]</span>
+<span class="k">use</span><span class="w"> </span><span class="n">winit</span><span class="p">::</span><span class="n">platform</span><span class="p">::</span><span class="n">startup_notify</span><span class="p">::{</span><span class="n">EventLoopExtStartupNotify</span><span class="p">,</span><span class="w"> </span><span class="n">WindowAttributesExtStartupNotify</span><span class="p">,</span><span class="w"> </span><span class="n">reset_activation_token_env</span><span class="p">};</span>
 <span class="cp">#[cfg(unix)]</span>
 <span class="k">use</span><span class="w"> </span><span class="n">winit</span><span class="p">::</span><span class="n">platform</span><span class="p">::</span><span class="n">wayland</span><span class="p">::</span><span class="n">WindowAttributesExtWayland</span><span class="p">;</span>
 <span class="cp">#[cfg(unix)]</span>
@@ -12472,6 +12490,15 @@
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">state</span><span class="p">.</span><span class="n">is_some</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="k">return</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">// What started Terminaal (launcher, dock) hands it a token that says</span>
+<span class="w">        </span><span class="c1">// the user asked for this window; the window passes it on to get the</span>
+<span class="w">        </span><span class="c1">// focus. It's good for one window: gone from the environment, so</span>
+<span class="w">        </span><span class="c1">// nothing Terminaal starts (`xdg-open`, the editor) takes it for its</span>
+<span class="w">        </span><span class="c1">// own.</span>
+<span class="w">        </span><span class="cp">#[cfg(unix)]</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">event_loop</span><span class="p">.</span><span class="n">read_token_from_env</span><span class="p">();</span>
+<span class="w">        </span><span class="cp">#[cfg(unix)]</span>
+<span class="w">        </span><span class="n">reset_activation_token_env</span><span class="p">();</span>
 <span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">quake</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">quake</span><span class="p">.</span><span class="n">take</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">toggle</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="n">proxy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">proxy</span><span class="p">.</span><span class="n">clone</span><span class="p">();</span>
 <span class="w">            </span><span class="n">toggle</span><span class="p">.</span><span class="n">listen</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">drop</span><span class="p">(</span><span class="n">proxy</span><span class="p">.</span><span class="n">send_event</span><span class="p">(</span><span class="n">UserEvent</span><span class="p">::</span><span class="n">QuakeToggle</span><span class="p">)));</span>
@@ -12512,6 +12539,11 @@
 <span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WindowAttributesExtWayland</span><span class="p">::</span><span class="n">with_name</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span><span class="w"> </span><span class="n">APP_ID</span><span class="p">,</span><span class="w"> </span><span class="n">APP_ID</span><span class="p">);</span>
 <span class="w">        </span><span class="cp">#[cfg(unix)]</span>
 <span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WindowAttributesExtX11</span><span class="p">::</span><span class="n">with_name</span><span class="p">(</span><span class="n">attrs</span><span class="p">,</span><span class="w"> </span><span class="n">APP_ID</span><span class="p">,</span><span class="w"> </span><span class="n">APP_ID</span><span class="p">);</span>
+<span class="w">        </span><span class="cp">#[cfg(unix)]</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">token</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">Some</span><span class="p">(</span><span class="n">token</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">attrs</span><span class="p">.</span><span class="n">with_activation_token</span><span class="p">(</span><span class="n">token</span><span class="p">),</span>
+<span class="w">            </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">attrs</span><span class="p">,</span>
+<span class="w">        </span><span class="p">};</span>
 <span class="w">        </span><span class="c1">// Without a layer shell the drop-down window can only ask: on top,</span>
 <span class="w">        </span><span class="c1">// along the top edge (X11 takes that, Wayland places it itself).</span>
 <span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">attrs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">quake</span><span class="p">.</span><span class="n">and_then</span><span class="p">(</span><span class="o">|</span><span class="p">()</span><span class="o">|</span><span class="w"> </span><span class="n">event_loop</span><span class="p">.</span><span class="n">primary_monitor</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
@@ -13197,6 +13229,6 @@
       </section>
     </main>
   </div>
-  <script src="../../script.js?v=9f36c78a"></script>
+  <script src="../../script.js?v=6b619ac8"></script>
 </body>
 </html>
